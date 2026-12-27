@@ -15,7 +15,7 @@ export const SITE = {
   email: 'info@tarotitalia.com',
   phone: '+39 379 103 82 53',
   whatsapp: `${WHATSAPP}?text=Buongiorno%20Maria%20Teresa%2C%20vorrei%20richiedere%20un%20consulto.`,
-  address: ['Tarot Italia', 'Via Crispi 37', '62100 Macerata'],
+  address: ['Tarot Italia dal 2012', 'Via Crispi 37', '62100 Macerata'],
   hours: 'Studio a Macerata, in Via Crispi 37, su appuntamento. Letture online ogni giorno, su prenotazione.',
   availability: 'Disponibile per nuove letture, online e dal vivo',
   socials: [
@@ -241,7 +241,7 @@ export const ABOUT = {
   timeline: [
     { years: 'Approfondimento', title: 'Scultura contemporanea', place: 'Studio e pratica' },
     { years: 'Approfondimento', title: 'Filosofia classica', place: 'Studio e ricerca' },
-    { years: 'Oggi', title: 'Operatore Olistico L. 4/2013', place: 'Tarot Italia' },
+    { years: 'Oggi', title: 'Operatore Olistico L. 4/2013', place: 'Tarot Italia dal 2012' },
   ],
 }
 
