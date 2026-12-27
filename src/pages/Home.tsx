@@ -18,7 +18,7 @@ function SectionHead({ id, index, label, title, action }: { id: string; index: s
     <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
       <div>
         <SectionLabel index={index}>{label}</SectionLabel>
-        <h2 id={id} className="font-display mt-4 text-5xl leading-[0.9] md:text-7xl">
+        <h2 id={id} className="font-display mt-4 text-[clamp(3rem,6vw,4.5rem)] leading-[0.9]">
           {title}
         </h2>
       </div>
@@ -88,14 +88,14 @@ export function Home() {
       </section>
 
       <section className="container-page pt-24 md:pt-32" aria-labelledby="studio-title">
-        <div className="grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
           <div>
             <SectionLabel index="03">Chi sono</SectionLabel>
-            <h2 id="studio-title" className="font-display mt-4 text-5xl leading-[0.9] text-balance md:text-6xl">
+            <h2 id="studio-title" className="font-display mt-4 text-[clamp(3rem,5vw,3.75rem)] leading-[0.9] text-balance">
               M. Teresa Rogani Tarologa e Cartomante
             </h2>
           </div>
-          <div className="md:pt-10">
+          <div className="lg:pt-10">
             <p className="max-w-xl text-xl leading-snug tracking-[-0.01em]">Unisco tarologia esoterica allo studio dell’ iconografia dei mazzi storici. Il mio ascolto è privo di giudizio e orientato alla ricerca di risposte pratiche, percorribili, che restituiscano al richiedente la totale libertà di azione.</p>
             <ul className="mt-6 border-t border-line">
               {ABOUT.recognition.map((r) => (
@@ -110,7 +110,7 @@ export function Home() {
             </ul>
           </div>
         </div>
-        <div className="mt-20 grid grid-cols-2 gap-6 md:grid-cols-4">
+        <div className="mt-20 grid grid-cols-2 gap-6 lg:grid-cols-4">
           {ABOUT.stats.map((s) => (
             <Stat key={s.label} {...s} />
           ))}

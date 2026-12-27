@@ -83,6 +83,10 @@
     color-scheme: light;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    scroll-padding-top: var(--nav-height);
+    scroll-padding-bottom: 5rem;
   }
   body {
     background: var(--color-paper);
@@ -93,6 +97,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
+    max-width: 100%;
     min-height: 100vh;
     min-height: 100svh;
     overflow-wrap: break-word;
@@ -100,6 +105,33 @@
   .flex > *,
   .grid > * {
     min-width: 0;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  a,
+  address,
+  code,
+  pre {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  img,
+  video,
+  iframe,
+  canvas {
+    max-width: 100%;
+    height: auto;
+  }
+  svg {
+    max-width: 100%;
+    height: auto;
   }
   button,
   input,

@@ -29,7 +29,7 @@ export function SectionLabel({ index, children, className }: { index?: string; c
 export function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div className="border-t border-ink pt-4">
-      <p className="font-display text-5xl leading-none md:text-6xl">{value}</p>
+      <p className="font-display text-[clamp(2.5rem,5vw,3.75rem)] leading-none">{value}</p>
       <p className="mt-2 text-sm text-muted">{label}</p>
     </div>
   )

@@ -235,7 +235,7 @@ export function Styleguide() {
             </ul>
             <div>
               <div className="flex h-48 items-center justify-center gap-6 overflow-hidden rounded-[var(--radius-lg)] bg-mist" key={replay}>
-                <motion.p className="font-display text-6xl" initial={{ opacity: 0, y: '40%' }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
+                <motion.p className="font-display text-[clamp(2.5rem,5vw,3.75rem)]" initial={{ opacity: 0, y: '40%' }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
                   tarot
                 </motion.p>
                 <motion.div className="h-28 w-40" initial={{ opacity: 0, x: '20%', rotate: 4 }} animate={{ opacity: 1, x: 0, rotate: 0 }} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}>

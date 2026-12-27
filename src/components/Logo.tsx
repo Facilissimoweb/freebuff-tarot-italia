@@ -25,7 +25,7 @@ export function Logo({ className, tone = 'ink' }: { className?: string; tone?: '
         alt={`${SITE.name} — logo`}
         width={40}
         height={40}
-        className="h-10 w-10 object-contain"
+        className="h-10 w-10 max-w-full object-contain"
         decoding="async"
       />
       <span className="flex flex-col leading-none">

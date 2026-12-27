@@ -57,7 +57,7 @@ export function HeroCarousel() {
               onMouseLeave={() => setPaused(false)}
               className="block focus-visible:outline-offset-[-12px]"
             >
-              <span className="block text-4xl font-semibold tracking-[-0.02em] text-ink sm:text-5xl md:text-6xl">
+              <span className="block text-[clamp(2.25rem,5vw,3.75rem)] font-semibold tracking-[-0.02em] text-ink">
                 {consulto.title}
               </span>
               <span className="mt-3 block text-sm text-muted">
@@ -76,14 +76,14 @@ export function HeroCarousel() {
       </p>
 
       {/* name and introduction */}
-      <div className="relative z-10 grid gap-6 px-4 pt-6 pb-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:px-6 md:pb-6">
+      <div className="relative z-10 grid gap-6 px-4 pt-6 pb-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:px-6 md:pb-6">
         <div className="flex flex-col justify-end gap-4">
           <img
             src={SITE.logo}
             alt={`Logo di ${SITE.name}`}
             width={875}
             height={875}
-            className="h-32 w-32 object-contain md:h-48 md:w-48"
+            className="h-32 w-32 max-w-full object-contain md:h-48 md:w-48"
             decoding="async"
           />
           <h1 className="font-display text-hero text-ink">
@@ -101,7 +101,7 @@ export function HeroCarousel() {
           </h1>
         </div>
         <motion.div
-          className="flex flex-col justify-end gap-3 md:-ml-[9%] md:pb-[0.9vw]"
+          className="flex flex-col justify-end gap-3 lg:-ml-[9%] lg:pb-[0.9vw]"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}

@@ -12,9 +12,9 @@ export function Contact() {
   return (
     <>
       <PageHeader eyebrow="Contatti" title="scrivimi la tua domanda" intro="Poche righe sono sufficienti. Leggo ogni richiesta personalmente e rispondo entro due giorni lavorativi." />
-      <section className="container-page grid gap-14 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+      <section className="container-page grid gap-14 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <EnquiryForm initialType={params.get('type') ?? undefined} />
-        <aside className="space-y-8 text-sm md:border-l md:border-line md:pl-10" aria-label="Recapiti">
+        <aside className="space-y-8 text-sm lg:border-l lg:border-line lg:pl-10" aria-label="Recapiti">
           <Tag tone="teal">{SITE.availability}</Tag>
           <ul className="space-y-3">
             <li>

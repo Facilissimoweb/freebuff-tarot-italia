@@ -55,7 +55,7 @@ export function Works() {
 
       <section className="container-page mt-24" aria-labelledby="tariffe-title">
         <SectionLabel>Tariffe · IVA inclusa</SectionLabel>
-        <h2 id="tariffe-title" className="font-display mt-4 text-5xl leading-[0.9] md:text-7xl">
+        <h2 id="tariffe-title" className="font-display mt-4 text-[clamp(3rem,6vw,4.5rem)] leading-[0.9]">
           i consulti
         </h2>
         <ul className="mt-10 grid gap-5 lg:grid-cols-2">
@@ -73,7 +73,7 @@ export function Works() {
               </div>
               <div className="mt-4 flex flex-col items-center gap-1 text-center">
                 <h3 className="text-2xl font-semibold tracking-[-0.03em] md:text-3xl">{t.title}</h3>
-                <p className="font-display text-5xl leading-none">€ {t.price}</p>
+                <p className="font-display text-[clamp(2.5rem,5vw,3rem)] leading-none">€ {t.price}</p>
               </div>
               <p className="mt-2 text-sm text-muted">{t.focus}</p>
               <div className="mt-5 space-y-3 leading-relaxed">
@@ -110,10 +110,10 @@ export function Works() {
       </section>
 
       <section className="container-page mt-24" aria-labelledby="faq-title">
-        <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
           <div>
             <SectionLabel>Domande & Metodo · 01 – 05</SectionLabel>
-            <h2 id="faq-title" className="font-display mt-4 text-5xl leading-[0.9] md:text-7xl">
+            <h2 id="faq-title" className="font-display mt-4 text-[clamp(3rem,6vw,4.5rem)] leading-[0.9]">
               domande frequenti
             </h2>
             <div className="mt-8 flex gap-3 rounded-[var(--radius-lg)] bg-teal-soft p-5 text-sm">
@@ -146,7 +146,7 @@ export function Works() {
       <section className="container-page mt-24">
         <div className="flex flex-col items-start justify-between gap-6 rounded-[var(--radius-xl)] bg-surface p-6 shadow-[var(--shadow-card)] md:flex-row md:items-center md:p-10">
           <div>
-            <p className="font-display text-4xl leading-none md:text-5xl">prenota il tuo consulto</p>
+            <p className="font-display text-[clamp(2.25rem,5vw,3rem)] leading-none">prenota il tuo consulto</p>
             <p className="mt-3 max-w-lg text-muted">
               Scrivimi per scegliere insieme durata e appuntamento: online in chiamata vocale riservata, oppure in studio a Macerata, in Via Crispi 37.
             </p>

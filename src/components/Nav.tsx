@@ -38,7 +38,7 @@ export function Nav() {
       <div className="flex h-16 items-center justify-between px-4 md:px-6">
         <Logo />
         <nav aria-label="Principale" className="hidden md:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex flex-wrap items-center gap-1 md:gap-2">
             {NAV.map((item) => (
               <li key={item.to}>
                 <NavLink
@@ -70,7 +70,7 @@ export function Nav() {
                   to={item.to}
                   end={item.to === '/'}
                   className={({ isActive }) =>
-                    cx('font-display flex min-h-14 items-center text-5xl leading-none', isActive ? 'text-ink' : 'text-muted hover:text-ink')
+                    cx('font-display flex min-h-14 items-center text-[clamp(2.5rem,8vw,3rem)] leading-none', isActive ? 'text-ink' : 'text-muted hover:text-ink')
                   }
                 >
                   {item.label.toLowerCase()}
