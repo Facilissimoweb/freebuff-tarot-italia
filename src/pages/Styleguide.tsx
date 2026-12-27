@@ -225,7 +225,7 @@ export function Styleguide() {
           <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <ul className="divide-y divide-line border-y border-line text-sm">
               {MOTION.map((m) => (
-                <li key={m.token} className="grid grid-cols-[5rem_5rem_minmax(0,1fr)] gap-3 py-2.5">
+                <li key={m.token} className="grid grid-cols-1 gap-3 py-2.5 md:grid-cols-[5rem_5rem_minmax(0,1fr)]">
                   <span className="font-medium">{m.name}</span>
                   <span className="font-mono text-muted">{m.v}</span>
                   <span className="text-muted">{m.use}</span>

@@ -58,7 +58,7 @@ export function SpecList({ items, className }: { items: { label: string; value: 
   return (
     <dl className={cx('divide-y divide-line border-y border-line', className)}>
       {items.map((i) => (
-        <div key={i.label} className="grid grid-cols-[7rem_minmax(0,1fr)] gap-4 py-3 text-sm">
+        <div key={i.label} className="grid grid-cols-1 gap-4 py-3 text-sm md:grid-cols-[7rem_minmax(0,1fr)]">
           <dt className="text-muted">{i.label}</dt>
           <dd className="text-ink">{i.value}</dd>
         </div>

@@ -68,8 +68,10 @@
   *,
   *::before,
   *::after {
+    box-sizing: border-box;
     corner-shape: squircle;
     border-color: var(--color-line);
+    overflow-wrap: break-word;
   }
   .round,
   .round::before,
@@ -93,6 +95,11 @@
     overflow-x: clip;
     min-height: 100vh;
     min-height: 100svh;
+    overflow-wrap: break-word;
+  }
+  .flex > *,
+  .grid > * {
+    min-width: 0;
   }
   button,
   input,

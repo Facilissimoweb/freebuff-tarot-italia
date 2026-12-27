@@ -53,7 +53,7 @@ function ConsultoCard({ consulto, index, onSelect }: { consulto: Consulto; index
               {consulto.minutes} min · {consulto.focus}
             </p>
           </div>
-          <span className="pt-0.5 text-sm whitespace-nowrap text-muted tabular-nums">€ {consulto.price}</span>
+          <span className="pt-0.5 text-sm text-muted tabular-nums">€ {consulto.price}</span>
         </div>
       </button>
     </article>
@@ -92,14 +92,14 @@ export function Home() {
           <div>
             <SectionLabel index="03">Chi sono</SectionLabel>
             <h2 id="studio-title" className="font-display mt-4 text-5xl leading-[0.9] text-balance md:text-6xl">
-              M. Teresa Rogani/Tarologa e Cartomante
+              M. Teresa Rogani Tarologa e Cartomante
             </h2>
           </div>
           <div className="md:pt-10">
             <p className="max-w-xl text-xl leading-snug tracking-[-0.01em]">Unisco tarologia esoterica allo studio dell’ iconografia dei mazzi storici. Il mio ascolto è privo di giudizio e orientato alla ricerca di risposte pratiche, percorribili, che restituiscano al richiedente la totale libertà di azione.</p>
             <ul className="mt-6 border-t border-line">
               {ABOUT.recognition.map((r) => (
-                <li key={r.title + r.year} className="grid grid-cols-[5rem_minmax(0,1fr)] gap-4 border-b border-line py-3 text-sm">
+                <li key={r.title + r.year} className="grid grid-cols-1 gap-4 border-b border-line py-3 text-sm md:grid-cols-[5rem_minmax(0,1fr)]">
                   <span className="text-muted tabular-nums">{r.year}</span>
                   <span>
                     <span className="block font-medium">{r.title}</span>

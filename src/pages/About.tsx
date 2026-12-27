@@ -39,7 +39,7 @@ export function About() {
           <SectionLabel index="01">Percorso</SectionLabel>
           <ol className="mt-6 border-t border-line">
             {ABOUT.timeline.map((t) => (
-              <li key={t.years} className="grid grid-cols-[8.5rem_minmax(0,1fr)] gap-4 border-b border-line py-4 text-sm">
+              <li key={t.years} className="grid grid-cols-1 gap-4 border-b border-line py-4 text-sm md:grid-cols-[8.5rem_minmax(0,1fr)]">
                 <span className="text-muted tabular-nums">{t.years}</span>
                 <span>
                   <span className="block font-medium">{t.title}</span>
@@ -53,7 +53,7 @@ export function About() {
           <SectionLabel index="02">Formazione e tappe</SectionLabel>
           <ul className="mt-6 border-t border-line">
             {ABOUT.recognition.map((r) => (
-              <li key={r.title + r.year} className="grid grid-cols-[5rem_minmax(0,1fr)] gap-4 border-b border-line py-4 text-sm">
+              <li key={r.title + r.year} className="grid grid-cols-1 gap-4 border-b border-line py-4 text-sm md:grid-cols-[5rem_minmax(0,1fr)]">
                 <span className="text-muted tabular-nums">{r.year}</span>
                 <span>
                   <span className="block font-medium">{r.title}</span>
