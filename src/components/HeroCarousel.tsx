@@ -2,7 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 
-import { FEATURED, SITE } from '../data'
+import { CONSULTI, SITE } from '../data'
 import { Dots } from './Dots'
 import { ProductRender } from './ProductRender'
 
@@ -14,13 +14,14 @@ const INTERVAL = 6500
  * one-line introduction beside it.
  */
 export function HeroCarousel() {
+  const items = CONSULTI.tariffs
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
   const reduce = useReducedMotion()
   const timer = useRef<number | undefined>(undefined)
-  const project = FEATURED[index]
+  const consulto = items[index]
 
-  const go = useCallback((i: number) => setIndex((i + FEATURED.length) % FEATURED.length), [])
+  const go = useCallback((i: number) => setIndex((i + items.length) % items.length), [items.length])
 
   useEffect(() => {
     if (paused || reduce) return
@@ -31,7 +32,7 @@ export function HeroCarousel() {
   return (
     <section
       aria-roledescription="carousel"
-      aria-label="Letture in evidenza"
+      aria-label="Consulti in evidenza"
       className="relative flex flex-col overflow-hidden md:h-svh md:min-h-[720px]"
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
@@ -44,7 +45,7 @@ export function HeroCarousel() {
       <div className="relative h-[330px] flex-none sm:h-[440px] md:h-auto md:min-h-[360px] md:flex-1">
         <AnimatePresence initial={false}>
           <motion.div
-            key={project.slug}
+            key={consulto.id}
             className="absolute inset-0"
             initial={{ opacity: 0, x: '6%', rotate: 2 }}
             animate={{ opacity: 1, x: 0, rotate: 0 }}
@@ -52,14 +53,14 @@ export function HeroCarousel() {
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
           >
             <Link
-              to={`/letture/${project.slug}`}
+              to="/letture"
               onMouseEnter={() => setPaused(true)}
               onMouseLeave={() => setPaused(false)}
               className="group absolute inset-x-[-6%] top-[-4%] bottom-[-6%] block rounded-[var(--radius-lg)] focus-visible:outline-offset-[-12px] md:inset-x-[3%] md:top-[-9%]"
             >
-              <span className="sr-only">{`Vai a ${project.title}, ${project.client}`}</span>
+              <span className="sr-only">{`Vai a ${consulto.title}`}</span>
               <div className="h-full w-full animate-float">
-                <ProductRender kind={project.kind} tone={project.tone} angle={project.views[0].angle} mark={project.mark} photo={project.heroPhoto ?? project.views[0].photo} focus />
+                <ProductRender kind="puck" tone={consulto.tone} angle={0} mark={consulto.title} photo={consulto.photo} focus />
               </div>
             </Link>
           </motion.div>
@@ -67,10 +68,10 @@ export function HeroCarousel() {
       </div>
 
       <div className="relative z-10 -mt-3 flex justify-center">
-        <Dots count={FEATURED.length} index={index} onSelect={go} labels={FEATURED.map((p) => p.title)} />
+        <Dots count={items.length} index={index} onSelect={go} labels={items.map((c) => c.title)} />
       </div>
       <p className="sr-only" aria-live="polite">
-        {`Lettura ${index + 1} di ${FEATURED.length}: ${project.title}, ${project.tagline}`}
+        {`Consulto ${index + 1} di ${items.length}: ${consulto.title}`}
       </p>
 
       {/* name and introduction */}

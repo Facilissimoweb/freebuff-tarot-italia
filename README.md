@@ -17,7 +17,6 @@ bun run typecheck
 
 - **`src/data.ts` contiene tutti i testi, le letture, gli articoli e le foto.**
   - `SITE`: nome, introduzione, contatti reali (email, telefono, WhatsApp, studio a Macerata).
-  - `PROJECTS`: le 6 letture. `featured: true` mette una lettura in evidenza in home.
   - `SERVICES`, `PROCESS`, `ENGAGEMENTS`, `ABOUT`, `POSTS`: le altre pagine.
   - `PROJECT_TYPES`, `BUDGETS`, `TIMELINES`: le scelte del modulo di contatto.
 - **Immagini.** Passano tutte da `PHOTOS` in `src/data.ts`. I file attuali in

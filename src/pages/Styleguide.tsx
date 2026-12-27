@@ -11,10 +11,9 @@ import { Field, FormMessage, Input, Select, Textarea } from '../components/Field
 import { Monogram } from '../components/Logo'
 import { Lightbox } from '../components/Overlay'
 import { ProductRender } from '../components/ProductRender'
-import { ProjectCard, ProjectRow } from '../components/ProjectCard'
 import { Segmented } from '../components/Segmented'
 import { useToast } from '../components/Toast'
-import { PROJECTS, TONES, type RenderKind, type ToneKey } from '../data'
+import { TONES, type RenderKind, type ToneKey } from '../data'
 import { cx } from '../lib/cx'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
@@ -124,7 +123,11 @@ export function Styleguide() {
   const [seg, setSeg] = useState<'grid' | 'list'>('grid')
   const [dot, setDot] = useState(0)
   const [lightbox, setLightbox] = useState<number | null>(null)
-  const views = PROJECTS[0].views
+  const LIGHTBOX_VIEWS = [
+    { kind: 'puck' as RenderKind, tone: 'teal' as ToneKey, angle: -14, caption: 'Disegno con profondità di campo' },
+    { kind: 'speaker' as RenderKind, tone: 'sand' as ToneKey, angle: -8, caption: 'Lettura sentimentale' },
+    { kind: 'lamp' as RenderKind, tone: 'coral' as ToneKey, angle: 0, caption: 'Lettura lavoro e carriera' },
+  ]
   const variants: ButtonVariant[] = ['solid', 'outline', 'ghost']
   const sizes: ButtonSize[] = ['sm', 'md', 'lg']
 
@@ -379,14 +382,6 @@ export function Styleguide() {
         </Section>
 
         <Section id="content" title="contenuti">
-          <div className="grid gap-6 md:grid-cols-3">
-            <ProjectCard project={PROJECTS[0]} index={0} />
-            <ProjectCard project={PROJECTS[1]} index={1} force="hover" />
-            <ProjectCard project={PROJECTS[2]} index={2} force="focus" />
-          </div>
-          <ul className="mt-10">
-            <ProjectRow project={PROJECTS[3]} index={3} />
-          </ul>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             <Stat value="2.000+" label="Letture svolte" />
             <SpecList
@@ -433,8 +428,8 @@ export function Styleguide() {
           <p className="text-sm text-muted">Il menu a cassetto si apre dal bottone menu sotto i 768px. Entrambi trattengono il focus, si chiudono con Esc e restituiscono il focus.</p>
         </Section>
       </div>
-      <Lightbox open={lightbox != null} index={lightbox ?? 0} count={views.length} onIndex={setLightbox} onClose={() => setLightbox(null)} caption={views[lightbox ?? 0].caption}>
-        {lightbox != null && <ProductRender kind={views[lightbox].kind} tone={views[lightbox].tone} angle={views[lightbox].angle} label={views[lightbox].caption} />}
+      <Lightbox open={lightbox != null} index={lightbox ?? 0} count={LIGHTBOX_VIEWS.length} onIndex={setLightbox} onClose={() => setLightbox(null)} caption={LIGHTBOX_VIEWS[lightbox ?? 0].caption}>
+        {lightbox != null && <ProductRender kind={LIGHTBOX_VIEWS[lightbox].kind} tone={LIGHTBOX_VIEWS[lightbox].tone} angle={LIGHTBOX_VIEWS[lightbox].angle} label={LIGHTBOX_VIEWS[lightbox].caption} />}
       </Lightbox>
     </>
   )
