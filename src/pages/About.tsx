@@ -2,7 +2,6 @@ import { ArrowRight } from 'lucide-react'
 
 import { PageHeader, SectionLabel, Stat } from '../components/Bits'
 import { ButtonLink } from '../components/Button'
-import { ProductRender } from '../components/ProductRender'
 import { Reveal } from '../components/Reveal'
 import { ABOUT, SITE } from '../data'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
@@ -15,10 +14,10 @@ export function About() {
       <section className="container-page grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
         <Reveal>
           <figure>
-            <div className="aspect-[3/4] overflow-hidden rounded-[var(--radius-xl)] bg-mist">
-              <ProductRender kind="card" tone="ivory" angle={0} label="Ritratto di Maria Teresa Rogani, lettrice di tarocchi" />
+            <div className="aspect-[3/4] overflow-hidden rounded-[var(--radius-xl)] bg-mist flex items-center justify-center p-8">
+              <img src="/images/logo.jpeg" alt="Logo di Tarot Italia dal 2012" className="max-h-full max-w-full object-contain" decoding="async" />
             </div>
-            <figcaption className="mt-3 text-sm text-muted">{SITE.designer}, lettrice di tarocchi</figcaption>
+            <figcaption className="mt-3 text-sm text-muted">Logo di {SITE.name}</figcaption>
           </figure>
         </Reveal>
         <div className="space-y-6 md:pt-6">

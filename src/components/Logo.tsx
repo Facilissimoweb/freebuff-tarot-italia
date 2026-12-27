@@ -18,8 +18,16 @@ export function Logo({ className, tone = 'ink' }: { className?: string; tone?: '
     <Link
       to="/"
       aria-label={`${SITE.name}, home`}
-      className={cx('inline-flex min-h-10 items-center rounded-[var(--radius-xs)]', tone === 'ink' ? 'text-ink' : 'text-paper', className)}
+      className={cx('inline-flex min-h-10 items-center gap-2 rounded-[var(--radius-xs)]', tone === 'ink' ? 'text-ink' : 'text-paper', className)}
     >
+      <img
+        src="/images/logo.jpeg"
+        alt={`${SITE.name} — logo`}
+        width={40}
+        height={40}
+        className="h-10 w-10 object-contain"
+        decoding="async"
+      />
       <span className="flex flex-col leading-none">
         <span className="font-display text-[15px] font-bold tracking-[-0.04em]">
           TAROT ITALIA<sup className="text-[0.6em]">®</sup>
