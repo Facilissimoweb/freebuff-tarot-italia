@@ -51,11 +51,7 @@ const FAQ_JSONLD = {
 }
 
 export function Faq() {
-  useDocumentTitle({
-    title: 'FAQ',
-    description: 'Domande frequenti su metodo, deontologia e svolgimento dei consulti di Tarot Italia.',
-    jsonLd: FAQ_JSONLD,
-  })
+  useDocumentTitle('FAQ', 'Domande frequenti su metodo, deontologia e svolgimento dei consulti di Tarot Italia.', FAQ_JSONLD)
 
   return (
     <>

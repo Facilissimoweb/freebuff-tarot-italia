@@ -61,7 +61,7 @@ function ConsultoCard({ consulto, index, onSelect }: { consulto: Consulto; index
 }
 
 export function Home() {
-  useDocumentTitle({ description: 'Letture di tarocchi online e dal vivo con Maria Teresa Rogani, per fare chiarezza e ritrovare la tua direzione.' })
+  useDocumentTitle(undefined, 'Letture di tarocchi online e dal vivo con Maria Teresa Rogani, per fare chiarezza e ritrovare la tua direzione.')
   const [selected, setSelected] = useState<Consulto | null>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
   useFocusTrap(!!selected, dialogRef, () => setSelected(null))
