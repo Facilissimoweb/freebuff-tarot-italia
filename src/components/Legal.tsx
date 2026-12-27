@@ -1,0 +1,19 @@
+import { PageHeader } from './Bits'
+
+export function LegalPage({ title, intro, children }: { title: string; intro?: string; children: React.ReactNode }) {
+  return (
+    <>
+      <PageHeader eyebrow="Informazioni legali" title={title} intro={intro} />
+      <article className="container-page max-w-3xl pb-24 text-[15px] leading-relaxed">{children}</article>
+    </>
+  )
+}
+
+export function LegalSection({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="mt-12">
+      <h2 className="text-2xl font-semibold tracking-[-0.02em]">{title}</h2>
+      <div className="mt-4 space-y-4 text-muted">{children}</div>
+    </section>
+  )
+}

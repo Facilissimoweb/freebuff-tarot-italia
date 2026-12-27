@@ -73,7 +73,17 @@ export function Footer() {
         <p>
           © {new Date().getFullYear()} {SITE.name}. Maria Teresa Rogani, lettrice di tarocchi.
         </p>
-        <p>Letture online e dal vivo, {SITE.city}</p>
+        <nav aria-label="Legale" className="flex flex-wrap gap-x-5">
+          <Link to="/privacy" className="link-underline inline-flex min-h-10 items-center">
+            Privacy e cookie
+          </Link>
+          <Link to="/termini-di-servizio" className="link-underline inline-flex min-h-10 items-center">
+            Termini di servizio
+          </Link>
+          <Link to="/disclaimer" className="link-underline inline-flex min-h-10 items-center">
+            Disclaimer
+          </Link>
+        </nav>
       </div>
     </footer>
   )

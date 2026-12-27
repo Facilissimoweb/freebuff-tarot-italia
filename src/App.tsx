@@ -7,6 +7,9 @@ import { Nav } from './components/Nav'
 import { ToastProvider } from './components/Toast'
 import { About } from './pages/About'
 import { Article } from './pages/Article'
+import { Disclaimer } from './pages/Disclaimer'
+import { Privacy } from './pages/Privacy'
+import { Terms } from './pages/Terms'
 import { Contact } from './pages/Contact'
 import { Home } from './pages/Home'
 import { Journal } from './pages/Journal'
@@ -43,6 +46,9 @@ function Pages() {
           <Route path="diario" element={<Journal />} />
           <Route path="diario/:slug" element={<Article />} />
           <Route path="contatti" element={<Contact />} />
+          <Route path="privacy" element={<Privacy />} />
+          <Route path="termini-di-servizio" element={<Terms />} />
+          <Route path="disclaimer" element={<Disclaimer />} />
           <Route path="styleguide" element={<Styleguide />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
