@@ -5,7 +5,7 @@ import { ProductRender } from '../components/ProductRender'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function NotFound({ what = 'pagina' }: { what?: string }) {
-  useDocumentTitle('Non trovata')
+  useDocumentTitle('Non trovata', 'Pagina non trovata su tarotitalia.com.')
   return (
     <section className="container-page flex min-h-[80svh] flex-col justify-end pt-28 pb-6">
       <div className="mx-auto h-64 w-full max-w-2xl md:h-80" aria-hidden>

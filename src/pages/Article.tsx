@@ -12,7 +12,7 @@ import { NotFound } from './NotFound'
 export function Article() {
   const { slug } = useParams()
   const post = POSTS.find((p) => p.slug === slug)
-  useDocumentTitle(post?.title ?? 'Nota non trovata')
+  useDocumentTitle(post?.title ?? 'Nota non trovata', post?.excerpt)
   if (!post) return <NotFound what="nota" />
   const others = POSTS.filter((p) => p.slug !== post.slug).slice(0, 2)
   return (

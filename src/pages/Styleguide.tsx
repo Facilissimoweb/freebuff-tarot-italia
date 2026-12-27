@@ -117,7 +117,7 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 }
 
 export function Styleguide() {
-  useDocumentTitle('Guida di stile')
+  useDocumentTitle('Guida di stile', 'Guida di stile del sito Tarot Italia.')
   const toast = useToast()
   const [replay, setReplay] = useState(0)
   const [seg, setSeg] = useState<'grid' | 'list'>('grid')

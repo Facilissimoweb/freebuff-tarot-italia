@@ -7,7 +7,7 @@ import { ABOUT, SITE } from '../data'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function About() {
-  useDocumentTitle('Chi sono')
+  useDocumentTitle('Chi sono', 'Chi è Maria Teresa Rogani, tarologa e operatrice olistica a Macerata: percorso, metodo e riconoscimenti.')
   return (
     <>
       <PageHeader eyebrow={`Chi sono · ${SITE.name}`} title={ABOUT.headline.toLowerCase()} />

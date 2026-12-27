@@ -2,7 +2,7 @@ import { LegalPage, LegalSection } from '../components/Legal'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function Terms() {
-  useDocumentTitle('Termini di servizio')
+  useDocumentTitle('Termini di servizio', 'Termini di servizio di Tarot Italia.')
 
   return (
     <LegalPage title="termini e condizioni di vendita" intro="Condizioni di vendita e di servizio per i consulti, i contenuti digitali e i beni di Tarot Italia.">

@@ -9,7 +9,7 @@ import { pad } from '../lib/format'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function Works() {
-  useDocumentTitle('Letture')
+  useDocumentTitle('Letture', 'Tariffe e schede dei consulti di tarocchi: lettura breve, essenziale, evolutiva e sessione integrata.')
 
   return (
     <>

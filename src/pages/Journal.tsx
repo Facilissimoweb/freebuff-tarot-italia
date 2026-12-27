@@ -23,7 +23,7 @@ export function PostCover({ post, className }: { post: Post; className?: string 
 }
 
 export function Journal() {
-  useDocumentTitle('Diario')
+  useDocumentTitle('Diario', 'Articoli e aggiornamenti di Maria Teresa Rogani sui tarocchi, il simbolismo e la lettura.')
   const [topic, setTopic] = useState<string | null>(null)
   const [query, setQuery] = useState('')
   const q = query.trim().toLowerCase()

@@ -7,7 +7,7 @@ import { SITE } from '../data'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function Contact() {
-  useDocumentTitle('Contatti')
+  useDocumentTitle('Contatti', 'Contatta Tarot Italia per prenotare un consulto online o dal vivo a Macerata.')
   const [params] = useSearchParams()
   return (
     <>

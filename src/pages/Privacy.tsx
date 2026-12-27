@@ -2,7 +2,7 @@ import { LegalPage, LegalSection } from '../components/Legal'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function Privacy() {
-  useDocumentTitle('Informativa sulla privacy')
+  useDocumentTitle('Informativa sulla privacy', 'Informativa sulla privacy e sui cookie di tarotitalia.com, in conformità al GDPR.')
 
   return (
     <LegalPage title="informativa sulla privacy" intro="Come tratto i dati personali raccolti su tarotitalia.com, in conformità al GDPR.">

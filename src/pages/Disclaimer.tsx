@@ -2,7 +2,7 @@ import { LegalPage, LegalSection } from '../components/Legal'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function Disclaimer() {
-  useDocumentTitle('Disclaimer legale')
+  useDocumentTitle('Disclaimer legale', 'Disclaimer legale, deontologia e limiti del servizio olistico.')
 
   return (
     <LegalPage title="disclaimer legale" intro="Deontologia, limiti del servizio e responsabilità. Pratiche olistiche disciplinate dalla Legge 4/2013.">

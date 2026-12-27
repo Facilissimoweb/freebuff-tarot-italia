@@ -1,39 +1,70 @@
 import { PageHeader } from '../components/Bits'
+import { CONSULTI } from '../data'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
-const FAQS = [
+type FaqItem = { category?: string; q: string; a: string }
+
+const HOMEPAGE_FAQS: FaqItem[] = [
   {
-    q: 'How do Tarot Italia cards read the present and foresee the future?',
-    a: 'In the Tarot Italia method the Arcana illuminate current dynamics and trace predictive lines of future developments. Predictive reading identifies scenarios, opportunities and upcoming junctions while always respecting your free will, so you can make lucid, conscious choices.',
+    category: 'Approccio olistico',
+    q: 'Come le carte di Tarot Italia leggono il presente e prevedono il futuro?',
+    a: 'Nel metodo Tarot Italia gli Arcani illuminano le dinamiche attuali e tracciano linee predittive di sviluppo futuro. La lettura predittiva individua scenari, opportunità e snodi in arrivo rispettando sempre il tuo libero arbitrio, così puoi fare scelte lucide e consapevoli.',
   },
   {
-    q: 'What is the scope of a Holistic Practitioner under Italian Law 4/2013?',
-    a: 'Maria Teresa Rogani works as a Holistic Practitioner under Law 4/2013 on non-organised professions. Counselling offers empathic listening, symbolic and predictive reading and stimuli for inner awareness, without ever replacing doctors, psychotherapists, psychiatrists or legal advisers.',
+    category: 'Ruolo professionale',
+    q: 'Qual è il campo di azione di un Operatore Olistico ai sensi della Legge 4/2013?',
+    a: 'Maria Teresa Rogani opera come Operatore Olistico ai sensi della Legge 4/2013 sulle professioni non organizzate. Il counselling offre ascolto empatico, lettura simbolica e predittiva e stimoli per la consapevolezza interiore, senza mai sostituire medici, psicoterapeuti, psichiatri o consulenti legali.',
   },
   {
-    q: 'Which requests are excluded for professional ethics?',
-    a: 'No medical diagnoses or indications, no prognoses on illness or death, and no binding legal or financial advice. Magical rituals, bindings or promises of guaranteed results are categorically excluded.',
+    category: 'Codice deontologico',
+    q: 'Quali richieste sono escluse per deontologia professionale?',
+    a: 'Nessuna diagnosi o indicazione medica, nessuna prognosi su malattia o morte, nessun consiglio legale o finanziario vincolante. Sono categoricamente esclusi rituali magici, legamenti o promesse di risultati garantiti.',
   },
   {
-    q: 'How should I prepare for a 20, 45, 60 or 90-minute reading?',
-    a: 'Bring one or more clear questions about your present path or future developments — professional, creative or relational. Online readings happen exclusively as a private voice call: after booking you will receive connection details or the Via Crispi 37 address in Macerata for an in-person meeting.',
+    category: 'Svolgimento del consulto',
+    q: 'Come mi preparo a una lettura di 20, 45, 60 o 90 minuti?',
+    a: 'Porta con te una o più domande chiare sul tuo percorso presente o sugli sviluppi futuri — professionali, creativi o relazionali. Le letture online avvengono esclusivamente in chiamata vocale privata: dopo la prenotazione riceverai i dati di connessione o l’indirizzo di Via Crispi 37 a Macerata per un incontro in studio.',
   },
   {
-    q: 'Do themes shared in the meeting stay confidential?',
-    a: 'Yes. Every dialogue respects maximum professional confidentiality: sessions are neither recorded nor shared with third parties, and booking data are processed solely to manage the appointment.',
+    category: 'Riservatezza',
+    q: 'I temi condivisi durante l’incontro restano riservati?',
+    a: 'Sì. Ogni dialogo rispetta la massima riservatezza professionale: le sessioni non vengono registrate né condivise con terzi, e i dati di prenotazione sono trattati unicamente per gestire l’appuntamento.',
   },
-] as const
+]
+
+const READING_FAQS: FaqItem[] = CONSULTI.faq.map((f) => ({
+  category: f.category,
+  q: f.question,
+  a: f.answer,
+}))
+
+const FAQS: FaqItem[] = [...HOMEPAGE_FAQS, ...READING_FAQS]
+
+const FAQ_JSONLD = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+}
 
 export function Faq() {
-  useDocumentTitle('FAQ')
+  useDocumentTitle({
+    title: 'FAQ',
+    description: 'Domande frequenti su metodo, deontologia e svolgimento dei consulti di Tarot Italia.',
+    jsonLd: FAQ_JSONLD,
+  })
 
   return (
     <>
-      <PageHeader eyebrow="Domande frequenti" title="faq" intro="Essential clarifications on the holistic method, ethical boundaries and how sessions unfold." />
+      <PageHeader eyebrow="Domande frequenti" title="faq" intro="Chiarimenti sul metodo olistico, i confini deontologici e lo svolgimento dei consulti." />
       <article className="container-page max-w-3xl space-y-10 pb-24">
         {FAQS.map((f) => (
           <section key={f.q}>
-            <h2 className="text-xl font-semibold tracking-[-0.02em]">{f.q}</h2>
+            {f.category && <p className="text-xs text-muted">{f.category}</p>}
+            <h2 className="mt-1 text-xl font-semibold tracking-[-0.02em]">{f.q}</h2>
             <p className="mt-3 leading-relaxed text-muted">{f.a}</p>
           </section>
         ))}
