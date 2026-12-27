@@ -9,7 +9,7 @@ Chi sono, Diario (articoli), Contatti e una guida di stile su `/styleguide`.
 ```sh
 bun install
 bun run dev        # http://localhost:5302 (Vite + Worker in workerd)
-bun run build      # dist/client (file statici) + dist/designer_portfolio/index.js (Worker)
+bun run build      # dist/client (file statici) + dist/tarot_italia/index.js (Worker)
 bun run typecheck
 ```
 

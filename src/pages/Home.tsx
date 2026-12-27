@@ -1,6 +1,9 @@
-import { ArrowUpRight, BadgeCheck } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { ArrowUpRight, BadgeCheck, Check, X } from 'lucide-react'
 import { SectionLabel, Stat, Tag } from '../components/Bits'
-import { ArrowLink } from '../components/Button'
+import { ArrowLink, buttonClass } from '../components/Button'
+import { useFocusTrap } from '../components/Overlay'
 import { HeroCarousel } from '../components/HeroCarousel'
 import { ProductRender } from '../components/ProductRender'
 import { Reveal } from '../components/Reveal'
@@ -24,11 +27,11 @@ function SectionHead({ id, index, label, title, action }: { id: string; index: s
   )
 }
 
-/** Un consulto come card: stessa forma delle card delle letture. */
-function ConsultoCard({ consulto, index }: { consulto: Consulto; index: number }) {
+/** Un consulto come card: apre una scheda con i dettagli, non WhatsApp direttamente. */
+function ConsultoCard({ consulto, index, onSelect }: { consulto: Consulto; index: number; onSelect: (c: Consulto) => void }) {
   return (
     <article className="group relative">
-      <a href={whatsappBooking(consulto)} target="_blank" rel="noreferrer" className="block rounded-[var(--radius-lg)]">
+      <button type="button" onClick={() => onSelect(consulto)} className="block w-full rounded-[var(--radius-lg)] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ink">
         <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)]" style={{ background: TONES[consulto.tone].well }}>
           <div className="absolute inset-[8%] transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out-soft)] group-hover:scale-[1.04] group-hover:-rotate-1">
             <ProductRender kind={consulto.kind} tone={consulto.tone} />
@@ -52,13 +55,16 @@ function ConsultoCard({ consulto, index }: { consulto: Consulto; index: number }
           </div>
           <span className="pt-0.5 text-sm whitespace-nowrap text-muted tabular-nums">€ {consulto.price}</span>
         </div>
-      </a>
+      </button>
     </article>
   )
 }
 
 export function Home() {
   useDocumentTitle()
+  const [selected, setSelected] = useState<Consulto | null>(null)
+  const dialogRef = useRef<HTMLDivElement>(null)
+  useFocusTrap(!!selected, dialogRef, () => setSelected(null))
   return (
     <>
       <HeroCarousel />
@@ -75,7 +81,7 @@ export function Home() {
         <div className="grid gap-x-6 gap-y-12 md:grid-cols-2">
           {CONSULTI.tariffs.map((t, i) => (
             <Reveal key={t.id} delay={(i % 2) * 0.08}>
-              <ConsultoCard consulto={t} index={i} />
+              <ConsultoCard consulto={t} index={i} onSelect={setSelected} />
             </Reveal>
           ))}
         </div>
@@ -111,6 +117,68 @@ export function Home() {
         </div>
         <p className="mt-16 text-sm text-muted">{CLIENTS_LINE}</p>
       </section>
+
+      {selected && createPortal(
+        <div className="fixed inset-0 z-[90]">
+          <div className="absolute inset-0 bg-scrim/40 backdrop-blur-[2px]" onClick={() => setSelected(null)} />
+          <div className="flex min-h-full items-center justify-center p-4">
+            <div
+              ref={dialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="consulto-detail-title"
+              tabIndex={-1}
+              className="w-full max-w-2xl rounded-[var(--radius-xl)] bg-paper p-6 shadow-[var(--shadow-float)] focus:outline-none md:p-8 max-h-[90svh] overflow-y-auto"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-sm text-muted">{selected.minutes} min · {selected.focus}</p>
+                  <h2 id="consulto-detail-title" className="font-display mt-2 text-4xl leading-none">
+                    {selected.title}
+                  </h2>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="font-display text-4xl leading-none">€ {selected.price}</span>
+                  <button type="button" aria-label="Chiudi scheda" onClick={() => setSelected(null)} className="inline-flex size-10 items-center justify-center rounded-full text-muted hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+                    <X className="size-5" aria-hidden />
+                  </button>
+                </div>
+              </div>
+              {selected.recommended && (
+                <Tag tone="teal" className="mt-4">
+                  <BadgeCheck className="size-3.5" aria-hidden /> Il più scelto
+                </Tag>
+              )}
+              <div className="mt-5 space-y-3 leading-relaxed">
+                {selected.paragraphs.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+              <ul className="mt-6 space-y-2 border-t border-line pt-5 text-sm">
+                {selected.includes.map((it) => (
+                  <li key={it} className="flex gap-2.5">
+                    <Check className="mt-0.5 size-4 shrink-0 text-teal-deep" aria-hidden />
+                    <span>{it}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 text-sm text-muted">{CONSULTI.payment}</p>
+              <div className="mt-8">
+                <a
+                  href={whatsappBooking(selected)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={buttonClass('solid', 'lg')}
+                >
+                  <span>Prenota su WhatsApp · {selected.minutes} min</span>
+                  <ArrowUpRight className="size-4" aria-hidden />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>,
+        document.body,
+      )}
     </>
   )
 }
