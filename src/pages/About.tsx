@@ -2,8 +2,9 @@ import { ArrowRight } from 'lucide-react'
 
 import { PageHeader, SectionLabel, Stat } from '../components/Bits'
 import { ButtonLink } from '../components/Button'
+import { ProductRender } from '../components/ProductRender'
 import { Reveal } from '../components/Reveal'
-import { ABOUT, PHOTOS, SITE } from '../data'
+import { ABOUT, SITE } from '../data'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function About() {
@@ -15,7 +16,7 @@ export function About() {
         <Reveal>
           <figure>
             <div className="aspect-[3/4] overflow-hidden rounded-[var(--radius-xl)] bg-mist">
-              <img src={PHOTOS.portrait.src} alt={PHOTOS.portrait.alt} className="h-full w-full object-cover" />
+              <ProductRender kind="card" tone="ivory" angle={0} label="Ritratto di Maria Teresa Rogani, lettrice di tarocchi" />
             </div>
             <figcaption className="mt-3 text-sm text-muted">{SITE.designer}, lettrice di tarocchi</figcaption>
           </figure>

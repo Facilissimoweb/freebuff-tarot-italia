@@ -31,7 +31,7 @@ function ConsultoCard({ consulto, index }: { consulto: Consulto; index: number }
       <a href={whatsappBooking(consulto)} target="_blank" rel="noreferrer" className="block rounded-[var(--radius-lg)]">
         <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)]" style={{ background: TONES[consulto.tone].well }}>
           <div className="absolute inset-[8%] transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out-soft)] group-hover:scale-[1.04] group-hover:-rotate-1">
-            <ProductRender kind="puck" tone={consulto.tone} photo={consulto.photo} />
+            <ProductRender kind={consulto.kind} tone={consulto.tone} />
           </div>
           <span className="absolute top-4 left-4 text-xs font-medium text-muted tabular-nums">{pad(index + 1)}</span>
           {consulto.recommended && (

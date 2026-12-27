@@ -60,7 +60,7 @@ export function HeroCarousel() {
             >
               <span className="sr-only">{`Vai a ${consulto.title}`}</span>
               <div className="h-full w-full animate-float">
-                <ProductRender kind="puck" tone={consulto.tone} angle={0} mark={consulto.title} photo={consulto.photo} focus />
+                <ProductRender kind={consulto.kind} tone={consulto.tone} angle={0} mark={consulto.title} focus />
               </div>
             </Link>
           </motion.div>

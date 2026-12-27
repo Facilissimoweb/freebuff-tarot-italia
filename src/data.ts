@@ -43,46 +43,10 @@ export const NAV = [
 ] as const
 
 // ---------------------------------------------------------------------------
-// Fotografie. Ogni foto del sito passa da PHOTOS: punta `src` alle tue immagini
-// in public/images/ (o a un indirizzo web) e aggiorna il testo alternativo.
-// Le immagini presenti sono segnaposto del template: sostituiscile con le tue.
-// `cutout: true` indica un'immagine su sfondo trasparente: viene mostrata intera.
+// Disegni geometrici. Il sito non usa fotografie: ogni vista mostra un disegno
+// SVG in linea con lo stile, con motivi che richiamano i tarocchi.
 
-export type Photo = { src: string; alt: string; cutout?: boolean }
-
-export const PHOTOS = {
-  portrait: { src: '/images/portrait.webp', alt: 'Ritratto di Maria Teresa Rogani, lettrice di tarocchi', cutout: false },
-  'pebble-hero': { src: '/images/pebble-hero.webp', alt: 'Immagine segnaposto del template, da sostituire con una foto di tarocchi', cutout: true },
-  'pebble-teal': { src: '/images/pebble-teal.webp', alt: 'Immagine segnaposto del template, da sostituire', cutout: true },
-  'pebble-graphite': { src: '/images/pebble-graphite.webp', alt: 'Immagine segnaposto del template, da sostituire', cutout: true },
-  'pebble-sand': { src: '/images/pebble-sand.webp', alt: 'Immagine segnaposto del template, da sostituire', cutout: true },
-  'hum-sand': { src: '/images/hum-sand.webp', alt: 'Immagine segnaposto del template, da sostituire', cutout: true },
-  'hum-graphite': { src: '/images/hum-graphite.webp', alt: 'Immagine segnaposto del template, da sostituire', cutout: true },
-  'hum-sage': { src: '/images/hum-sage.webp', alt: 'Immagine segnaposto del template, da sostituire', cutout: true },
-  'cove-coral': { src: '/images/cove-coral.webp', alt: 'Immagine segnaposto del template, da sostituire', cutout: true },
-  'cove-ivory': { src: '/images/cove-ivory.webp', alt: 'Immagine segnaposto del template, da sostituire', cutout: true },
-  'cove-sage': { src: '/images/cove-sage.webp', alt: 'Immagine segnaposto del template, da sostituire', cutout: true },
-  'tern-graphite': { src: '/images/tern-graphite.webp', alt: 'Immagine segnaposto del template, da sostituire', cutout: true },
-  'tern-ivory': { src: '/images/tern-ivory.webp', alt: 'Immagine segnaposto del template, da sostituire', cutout: true },
-  'tern-teal': { src: '/images/tern-teal.webp', alt: 'Immagine segnaposto del template, da sostituire', cutout: true },
-  'drift-sage': { src: '/images/drift-sage.webp', alt: 'Immagine segnaposto del template, da sostituire', cutout: true },
-  'drift-ivory': { src: '/images/drift-ivory.webp', alt: 'Immagine segnaposto del template, da sostituire', cutout: true },
-  'nook-ivory': { src: '/images/nook-ivory.webp', alt: 'Immagine segnaposto del template, da sostituire', cutout: true },
-  'nook-graphite': { src: '/images/nook-graphite.webp', alt: 'Immagine segnaposto del template, da sostituire', cutout: true },
-  'ridge-graphite': { src: '/images/ridge-graphite.webp', alt: 'Immagine segnaposto del template, da sostituire', cutout: true },
-  'ridge-ivory': { src: '/images/ridge-ivory.webp', alt: 'Immagine segnaposto del template, da sostituire', cutout: true },
-  'journal-clay': { src: '/images/journal-clay.webp', alt: 'Immagine segnaposto del template, da sostituire', cutout: false },
-  'journal-dark': { src: '/images/journal-dark.webp', alt: 'Immagine segnaposto del template, da sostituire', cutout: false },
-  'journal-harbour': { src: '/images/journal-harbour.webp', alt: 'Immagine segnaposto del template, da sostituire', cutout: false },
-  'journal-studio': { src: '/images/journal-studio.webp', alt: 'Immagine segnaposto del template, da sostituire', cutout: false },
-} as const satisfies Record<string, Photo>
-export type PhotoKey = keyof typeof PHOTOS
-
-// ---------------------------------------------------------------------------
-// Schede delle letture. Le forme disegnate (puck, speaker, lamp, dial) sono
-// segnaposto grafici del template; ogni vista può mostrare una foto di PHOTOS.
-
-export type RenderKind = 'puck' | 'speaker' | 'lamp' | 'dial'
+export type RenderKind = 'puck' | 'speaker' | 'lamp' | 'dial' | 'card' | 'pentacle'
 export type ToneKey = 'teal' | 'sand' | 'coral' | 'graphite' | 'sage' | 'ivory'
 
 /** Palette di colori: luce, base, ombra, scuro, fondo. */
@@ -108,8 +72,8 @@ export type Consulto = {
   focus: string
   /** Colore del fondo della card. */
   tone: ToneKey
-  /** Foto della card: segnaposto finché non arriva quella vera. */
-  photo: PhotoKey
+  /** Disegno geometrico della card (motivo tarocco). */
+  kind: RenderKind
   paragraphs: string[]
   includes: string[]
   recommended?: boolean
@@ -120,7 +84,6 @@ export const CONSULTI = {
   intro:
     'Quattro durate calibrate per profondità differenti. In ogni sessione leggo Arcani Maggiori e Minori: online in chiamata vocale riservata, oppure di persona a Macerata (Via Crispi 37) su appuntamento — il Consulto Breve è solo online.',
   notes: ['Consulti online solo in modalità chiamata vocale', '78 Arcani Maggiori e Minori', 'Nessuna conoscenza richiesta'],
-  image: { src: '/images/consulti-desk.jpg', alt: 'Mazzo di tarocchi con dettagli in oro e quaderno su pietra scura' },
   welcome: {
     kicker: 'Benvenuto e Accoglimento · Dal Caos al Cosmos',
     heading: 'Ti accolgo esattamente dove ti trovi, senza giudizio né risposte meccaniche.',
@@ -149,7 +112,7 @@ export const CONSULTI = {
       price: 22,
       focus: 'Solo chiamata vocale WhatsApp',
       tone: 'teal',
-      photo: 'pebble-teal',
+      kind: 'card',
       paragraphs: [
         'Una domanda precisa, una lettura mirata, chiarezza immediata.',
         'Quando hai un dubbio puntuale che richiede attenzione — su una relazione, su un’attesa o su una scelta vicina — e desideri comprendere con lucidità cosa si sta muovendo prima di agire.',
@@ -167,7 +130,7 @@ export const CONSULTI = {
       price: 49,
       focus: 'Vocale o Studio Macerata (Via Crispi 37)',
       tone: 'sand',
-      photo: 'hum-sand',
+      kind: 'pentacle',
       paragraphs: [
         'Per fare ordine quando hai due o tre questioni aperte e vuoi orientare bene le tue energie.',
         'Quando una risposta veloce non basta perché gli ambiti coinvolti sono più d’uno — ad esempio affetti e lavoro, oppure una decisione importante da prendere con equilibrio e senza fretta.',
@@ -185,7 +148,7 @@ export const CONSULTI = {
       price: 79,
       focus: 'Vocale o Studio Macerata (Via Crispi 37)',
       tone: 'coral',
-      photo: 'cove-coral',
+      kind: 'card',
       paragraphs: [
         'Per comprendere le radici di ciò che vivi e ritrovare una direzione consapevole.',
         'Quando avverti che una dinamica si ripete — nelle relazioni, nel percorso professionale o nelle scelte personali — e desideri osservare con onestà sia il contesto esterno sia il tuo spazio di azione.',
@@ -204,7 +167,7 @@ export const CONSULTI = {
       price: 99,
       focus: 'Vocale o Studio Macerata (Via Crispi 37)',
       tone: 'graphite',
-      photo: 'tern-graphite',
+      kind: 'pentacle',
       paragraphs: [
         'Un’ora e mezza dedicata a rimettere insieme tutti i fili e guardare con respiro al percorso che ti attende.',
         'Ideale quando stai chiudendo una fase impegnativa, iniziando un nuovo capitolo o senti il bisogno di esplorare insieme relazioni, lavoro, risorse personali e direzione generale senza frammentare il lavoro.',
@@ -318,7 +281,7 @@ export type Post = {
   date: string
   readMinutes: number
   topic: 'Arcani' | 'Pratica' | 'Diario'
-  cover: { photo: PhotoKey } | { kind: RenderKind; tone: ToneKey; angle: number }
+  cover: { kind: RenderKind; tone: ToneKey; angle: number }
   body: string[]
 }
 
@@ -330,7 +293,7 @@ export const POSTS: Post[] = [
     date: '2026-10-14',
     readMinutes: 4,
     topic: 'Arcani',
-    cover: { photo: 'journal-clay' },
+    cover: { kind: 'card', tone: 'sand', angle: -6 },
     body: [
       'La Torre è la carta che fa più paura quando esce in una lettura. Un fulmine, una corona che cade, due persone che precipitano: l’immagine è forte e nessuno la vorrebbe vedere.',
       'Ma guardiamola da vicino. La Torre non annuncia una disgrazia: mostra qualcosa che crolla perché era già fragile. Una convinzione, un ruolo, una relazione che ci stava stretta.',
@@ -345,7 +308,7 @@ export const POSTS: Post[] = [
     date: '2026-08-02',
     readMinutes: 3,
     topic: 'Pratica',
-    cover: { photo: 'journal-dark' },
+    cover: { kind: 'pentacle', tone: 'graphite', angle: 0 },
     body: [
       'Le carte rispondono a ciò che chiediamo. Per questo la domanda conta più di ogni altra cosa.',
       'Evito le domande con un sì o un no: chiudono il discorso e non lasciano spazio alle sfumature. Una domanda come «Che cosa mi sta allontanando da questa persona?» apre più di «Ci lasceremo?».',
@@ -360,7 +323,7 @@ export const POSTS: Post[] = [
     date: '2026-05-20',
     readMinutes: 4,
     topic: 'Diario',
-    cover: { photo: 'journal-harbour' },
+    cover: { kind: 'card', tone: 'teal', angle: 8 },
     body: [
       'All’inizio ero scettica: pensavo che una lettura vera potesse esistere solo allo stesso tavolo.',
       'Poi è arrivata una chiamata da una signora che viveva lontano e che aveva bisogno di una parola di chiarezza. Abbiamo parlato un’ora. Alla fine mi ha detto: «È come se fosse stata qui».',
@@ -375,7 +338,7 @@ export const POSTS: Post[] = [
     date: '2026-02-11',
     readMinutes: 3,
     topic: 'Pratica',
-    cover: { photo: 'journal-studio' },
+    cover: { kind: 'pentacle', tone: 'sage', angle: -4 },
     body: [
       'Chi si avvicina ai tarocchi mi chiede sempre quale mazzo comprare per primo.',
       'La mia risposta è poco romantica: prendi quello che ti fa venire voglia di guardarlo. Se un mazzo ti annoia, non ci passerai tempo.',

@@ -1,15 +1,10 @@
-import { useId, useState, type ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 
-import { PHOTOS, TONES, type Photo, type PhotoKey, type RenderKind, type ToneKey } from '../data'
+import { TONES, type RenderKind, type ToneKey } from '../data'
 import { cx } from '../lib/cx'
 
 type Tone = (typeof TONES)[ToneKey]
 
-/** Sharp from the middle out, soft at the left edge, like a shallow lens. */
-const FOCUS_MASK = 'linear-gradient(100deg, transparent 6%, #000 38%, #000 88%, rgba(0,0,0,0.6) 100%)'
-/** Fades the top edge so a cable leaving the frame never runs under the nav. */
-const TOP_FADE = 'linear-gradient(180deg, transparent 9%, #000 26%)'
-const focusStyle = (mask: string) => ({ maskImage: mask, WebkitMaskImage: mask, maskComposite: 'intersect' }) as const
 
 /**
  * A product image. Pass `photo` to show an image from PHOTOS: a cut-out is shown
@@ -24,7 +19,6 @@ export function ProductRender({
   mark,
   focus = false,
   label,
-  photo,
   className,
 }: {
   kind: RenderKind
@@ -33,38 +27,11 @@ export function ProductRender({
   mark?: string
   focus?: boolean
   label?: string
-  photo?: PhotoKey
   className?: string
 }) {
   const raw = useId()
   const id = 'r' + raw.replace(/[^a-zA-Z0-9]/g, '')
   const t = TONES[tone]
-  const [failed, setFailed] = useState<string | null>(null)
-  if (photo && failed !== photo) {
-    const p: Photo = PHOTOS[photo]
-    const onError = () => setFailed(photo)
-    const loading = focus ? 'eager' : 'lazy'
-    if (!p.cutout) {
-      return <img src={p.src} alt={label ?? p.alt} onError={onError} className={cx('h-full w-full object-cover', className)} loading={loading} decoding="async" />
-    }
-    const img = 'absolute inset-0 h-full w-full object-contain'
-    return (
-      <div role={label ? 'img' : undefined} aria-label={label} className={cx('relative h-full w-full', className)}>
-        {focus && <img src={p.src} alt="" aria-hidden onError={onError} className={cx(img, 'blur-[14px]')} style={focusStyle(TOP_FADE)} loading="eager" decoding="async" />}
-        <img
-          src={p.src}
-          alt={label ? '' : p.alt}
-          aria-hidden={label ? true : undefined}
-          onError={onError}
-          className={img}
-          style={focus ? focusStyle(`${FOCUS_MASK}, ${TOP_FADE}`) : undefined}
-          loading={loading}
-          fetchPriority={focus ? 'high' : undefined}
-          decoding="async"
-        />
-      </div>
-    )
-  }
   const Body = BODIES[kind]
   const body = <Body id={id} t={t} mark={mark} />
   return (
@@ -344,4 +311,108 @@ function Dial({ id, t, mark }: BodyProps) {
   )
 }
 
-const BODIES: Record<RenderKind, (p: BodyProps) => ReactNode> = { puck: Puck, speaker: Speaker, lamp: Lamp, dial: Dial }
+/** A tarot card: a rounded rectangle with a decorative border and a central symbol. */
+function Card({ id, t, mark }: BodyProps) {
+  return (
+    <g>
+      <defs>
+        <linearGradient id={`${id}-cardbg`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={t.well} />
+          <stop offset="1" stopColor={t.light} />
+        </linearGradient>
+        <linearGradient id={`${id}-cardrim`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor={t.light} />
+          <stop offset="1" stopColor={t.deep} />
+        </linearGradient>
+      </defs>
+      {/* shadow */}
+      <rect x="392" y="34" width="420" height="692" rx="26" fill="#000" opacity="0.14" filter={`url(#${id}-soft)`} />
+      {/* card body */}
+      <rect x="370" y="20" width="420" height="692" rx="26" fill={`url(#${id}-cardbg)`} stroke={`url(#${id}-cardrim)`} strokeWidth="6" />
+      {/* inner frame */}
+      <rect x="392" y="42" width="376" height="648" rx="14" fill="none" stroke={t.shade} strokeOpacity="0.5" strokeWidth="2" />
+      {/* corner ornaments */}
+      {[[404, 54], [756, 54], [404, 678], [756, 678]].map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r="6" fill={t.base} opacity="0.7" />
+      ))}
+      {/* central sun */}
+      <g transform="translate(580 330)">
+        <circle cx="0" cy="0" r="74" fill={t.base} opacity="0.25" />
+        <circle cx="0" cy="0" r="46" fill={`url(#${id}-cardrim)`} />
+        <circle cx="0" cy="0" r="26" fill={t.light} />
+        {Array.from({ length: 12 }).map((_, i) => {
+          const a = (i / 12) * Math.PI * 2
+          return (
+            <line
+              key={i}
+              x1={Math.cos(a) * 52}
+              y1={Math.sin(a) * 52}
+              x2={Math.cos(a) * 92}
+              y2={Math.sin(a) * 92}
+              stroke={t.deep}
+              strokeWidth="4"
+              strokeLinecap="round"
+            />
+          )
+        })}
+      </g>
+      {/* crescent moon */}
+      <path d="M 500 470 A 60 60 0 1 1 500 590 A 46 46 0 1 0 500 470 Z" fill={t.shade} opacity="0.85" />
+      {/* stars */}
+      {[[640, 500], [680, 540], [620, 560]].map(([x, y], i) => (
+        <polygon
+          key={i}
+          points={`${x},${y - 8} ${x + 3},${y - 2} ${x + 9},${y - 2} ${x + 4},${y + 2} ${x + 6},${y + 8} ${x},${y + 4} ${x - 6},${y + 8} ${x - 4},${y + 2} ${x - 9},${y - 2} ${x - 3},${y - 2}`}
+          fill={t.deep}
+          opacity="0.7"
+        />
+      ))}
+      <Mark x={580} y={660} fill={t.deep} size={26}>
+        {mark}
+      </Mark>
+    </g>
+  )
+}
+
+/** A pentacle: a pentagram inside a circle, evoking the suit of pentacles. */
+function Pentacle({ id, t, mark }: BodyProps) {
+  const pts = Array.from({ length: 5 }).map((_, i) => {
+    const a = (i / 5) * Math.PI * 2 - Math.PI / 2
+    return { x: 600 + Math.cos(a) * 230, y: 380 + Math.sin(a) * 230 }
+  })
+  const inner = Array.from({ length: 5 }).map((_, i) => {
+    const a = (i / 5) * Math.PI * 2 - Math.PI / 2 + Math.PI / 5
+    return { x: 600 + Math.cos(a) * 100, y: 380 + Math.sin(a) * 100 }
+  })
+  const star = [0, 2, 4, 1, 3].map((i) => pts[i]).concat([pts[0]])
+  return (
+    <g>
+      <defs>
+        <radialGradient id={`${id}-ring`} cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor={t.light} />
+          <stop offset="1" stopColor={t.shade} />
+        </radialGradient>
+      </defs>
+      <circle cx="600" cy="380" r="260" fill="none" stroke={t.deep} strokeOpacity="0.3" strokeWidth="2" />
+      <circle cx="600" cy="380" r="250" fill={`url(#${id}-ring)`} opacity="0.25" />
+      <circle cx="600" cy="380" r="240" fill="none" stroke={t.base} strokeWidth="6" />
+      <circle cx="600" cy="380" r="220" fill="none" stroke={t.shade} strokeOpacity="0.4" strokeWidth="2" strokeDasharray="6 8" />
+      <path
+        d={star.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ')}
+        fill="none"
+        stroke={t.deep}
+        strokeWidth="6"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      />
+      {inner.map((p, i) => (
+        <circle key={i} cx={p.x} cy={p.y} r="6" fill={t.deep} opacity="0.7" />
+      ))}
+      <Mark x={600} y={660} fill={t.deep} size={26}>
+        {mark}
+      </Mark>
+    </g>
+  )
+}
+
+const BODIES: Record<RenderKind, (p: BodyProps) => ReactNode> = { puck: Puck, speaker: Speaker, lamp: Lamp, dial: Dial, card: Card, pentacle: Pentacle }

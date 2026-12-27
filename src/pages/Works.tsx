@@ -2,6 +2,7 @@ import { ArrowRight, BadgeCheck, Check, ChevronDown, Clock, ShieldCheck } from '
 
 import { PageHeader, SectionLabel, Tag } from '../components/Bits'
 import { buttonClass, ButtonLink } from '../components/Button'
+import { ProductRender } from '../components/ProductRender'
 import { Reveal, RevealItem } from '../components/Reveal'
 import { CONSULTI, whatsappBooking } from '../data'
 import { pad } from '../lib/format'
@@ -37,8 +38,8 @@ export function Works() {
             <p className="mt-5 leading-relaxed">{CONSULTI.welcome.body}</p>
             <p className="mt-4 leading-relaxed text-muted">{CONSULTI.welcome.body2}</p>
           </Reveal>
-          <Reveal delay={0.08} className="relative min-h-64 lg:min-h-full">
-            <img src={CONSULTI.image.src} alt={CONSULTI.image.alt} loading="lazy" className="absolute inset-0 size-full object-cover" />
+          <Reveal delay={0.08} className="relative min-h-64 overflow-hidden rounded-[var(--radius-xl)] bg-mist lg:min-h-full">
+            <ProductRender kind="card" tone="teal" angle={-8} label="Mazzo di tarocchi con dettagli in oro" className="absolute inset-0 size-full p-6" />
           </Reveal>
         </div>
         <ol className="mt-6 grid gap-6 md:grid-cols-3">

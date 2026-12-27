@@ -13,7 +13,6 @@ import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function PostCover({ post, className }: { post: Post; className?: string }) {
   const c = post.cover
-  if ('photo' in c) return <ProductRender kind="puck" tone="ivory" photo={c.photo} className={className} />
   return (
     <div className={className} style={{ background: TONES[c.tone].well }}>
       <div className="h-full w-full p-[10%]">
