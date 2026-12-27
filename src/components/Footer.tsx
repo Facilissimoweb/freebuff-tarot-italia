@@ -38,6 +38,11 @@ export function Footer() {
                 Guida di stile
               </Link>
             </li>
+            <li>
+              <Link to="/faq" className="link-underline inline-flex min-h-10 min-w-10 items-center text-sm">
+                FAQ
+              </Link>
+            </li>
           </ul>
         </nav>
         <div className="text-sm">

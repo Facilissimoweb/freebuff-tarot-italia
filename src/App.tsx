@@ -9,6 +9,7 @@ import { ToastProvider } from './components/Toast'
 import { About } from './pages/About'
 import { Article } from './pages/Article'
 import { Disclaimer } from './pages/Disclaimer'
+import { Faq } from './pages/Faq'
 import { Privacy } from './pages/Privacy'
 import { Terms } from './pages/Terms'
 import { Contact } from './pages/Contact'
@@ -50,6 +51,7 @@ function Pages() {
           <Route path="privacy" element={<Privacy />} />
           <Route path="termini-di-servizio" element={<Terms />} />
           <Route path="disclaimer" element={<Disclaimer />} />
+          <Route path="faq" element={<Faq />} />
           <Route path="styleguide" element={<Styleguide />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
