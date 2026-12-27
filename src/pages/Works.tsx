@@ -60,8 +60,8 @@ export function Works() {
         </h2>
         <ul className="mt-10 grid gap-5 lg:grid-cols-2">
           {CONSULTI.tariffs.map((t) => (
-            <RevealItem key={t.id} className="flex flex-col rounded-[var(--radius-xl)] bg-surface p-6 shadow-[var(--shadow-card)] md:p-8">
-              <div className="flex flex-wrap items-center justify-between gap-3">
+            <RevealItem key={t.id} className="flex min-w-0 flex-col rounded-[var(--radius-xl)] bg-surface p-6 shadow-[var(--shadow-card)] md:p-8">
+              <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
                 <p className="inline-flex items-center gap-2 text-sm text-muted">
                   <Clock className="size-4" aria-hidden /> {t.minutes} min · IVA inclusa
                 </p>

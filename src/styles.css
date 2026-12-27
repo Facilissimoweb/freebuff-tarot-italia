@@ -90,7 +90,9 @@
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
     overflow-x: clip;
+    touch-action: manipulation;
     min-height: 100vh;
     min-height: 100svh;
   }
