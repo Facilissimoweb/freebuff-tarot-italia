@@ -29,6 +29,16 @@ export function buttonClass(variant: ButtonVariant = 'solid', size: ButtonSize =
   return cx(base, variants[variant], sizes[size], className)
 }
 
+/** Class string for the multiline, centered WhatsApp booking buttons. */
+export function whatsappBookingClass(size: ButtonSize = 'lg', className?: string) {
+  return cx(
+    'relative inline-flex select-none flex-col items-center justify-center gap-1 whitespace-normal rounded-full font-medium tracking-[-0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-out-soft)] active:scale-[0.98] data-[force=pressed]:scale-[0.98] disabled:pointer-events-none disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40',
+    variants.whatsapp,
+    size === 'lg' ? 'h-auto px-7 py-3 text-[15px]' : sizes[size],
+    className,
+  )
+}
+
 type Common = { variant?: ButtonVariant; size?: ButtonSize; icon?: ReactNode; iconRight?: ReactNode; force?: Force }
 
 export function Button({

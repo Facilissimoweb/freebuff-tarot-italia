@@ -1,7 +1,7 @@
 import { ArrowRight, BadgeCheck, Check, ChevronDown, Clock, ShieldCheck } from 'lucide-react'
 
 import { PageHeader, SectionLabel, Tag, WhatsAppIcon } from '../components/Bits'
-import { buttonClass, ButtonLink } from '../components/Button'
+import { ButtonLink, whatsappBookingClass } from '../components/Button'
 import { ProductRender } from '../components/ProductRender'
 import { Reveal, RevealItem } from '../components/Reveal'
 import { CONSULTI, whatsappBooking } from '../data'
@@ -94,10 +94,13 @@ export function Works() {
                   href={whatsappBooking(t)}
                   target="_blank"
                   rel="noreferrer"
-                  className={buttonClass('whatsapp', 'lg')}
+                  className={whatsappBookingClass('lg')}
                 >
-                  <WhatsAppIcon className="size-4" aria-hidden />
-                  <span>Prenota {t.title}</span>
+                  <span className="inline-flex items-center gap-2">
+                    <WhatsAppIcon className="size-4" aria-hidden />
+                    Prenota
+                  </span>
+                  <span className="text-center">{t.title}</span>
                 </a>
               </div>
             </RevealItem>
