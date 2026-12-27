@@ -80,7 +80,7 @@ export function Services() {
                 <p className="text-sm text-muted">{e.length}</p>
                 <p className="font-display mt-8 text-4xl">{e.price}</p>
                 <p className="mt-3 flex-1 text-sm text-muted">{e.body}</p>
-                <ButtonLink to={`/contatti?type=${encodeURIComponent(e.title === 'Lettura singola' ? 'Lettura generale' : 'Non so ancora')}`} variant="outline" size="sm" className="mt-6 self-start" iconRight={<ArrowRight className="size-4" aria-hidden />}>
+                <ButtonLink to={`/contatti?type=${encodeURIComponent('Non so ancora')}`} variant="outline" size="sm" className="mt-6 self-start" iconRight={<ArrowRight className="size-4" aria-hidden />}>
                   Richiedi
                 </ButtonLink>
               </li>

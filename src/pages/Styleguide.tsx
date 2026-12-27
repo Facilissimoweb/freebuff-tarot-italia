@@ -330,7 +330,7 @@ export function Styleguide() {
             <Field label="Menu a tendina" optional>
               <Select defaultValue="">
                 <option value="">Scegli una voce</option>
-                <option>Lettura generale</option>
+                <option>Consulto Essenziale</option>
               </Select>
             </Field>
             <Field label="Area di testo" className="md:col-span-2">

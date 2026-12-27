@@ -331,6 +331,148 @@ export const PROJECTS: Project[] = [
 export const FEATURED = PROJECTS.filter((p) => p.featured)
 
 // ---------------------------------------------------------------------------
+// Consulti: tariffe, metodo e domande frequenti (pagina /letture).
+// Testi reali da tarotitalia.com/consulti.
+
+export type Consulto = {
+  id: string
+  title: string
+  minutes: number
+  price: number
+  /** Dove si svolge il consulto. */
+  focus: string
+  paragraphs: string[]
+  includes: string[]
+  recommended?: boolean
+}
+
+export const CONSULTI = {
+  kicker: 'Tariffario trasparente · Chiamata vocale e studio',
+  intro:
+    'Quattro durate calibrate per profondità differenti. In ogni sessione leggo Arcani Maggiori e Minori: online in chiamata vocale riservata, oppure di persona a Macerata (Via Crispi 37) su appuntamento — il Consulto Breve è solo online.',
+  notes: ['Consulti online solo in modalità chiamata vocale', '78 Arcani Maggiori e Minori', 'Nessuna conoscenza richiesta'],
+  image: { src: '/images/consulti-desk.jpg', alt: 'Mazzo di tarocchi con dettagli in oro e quaderno su pietra scura' },
+  welcome: {
+    kicker: 'Benvenuto e Accoglimento · Dal Caos al Cosmos',
+    heading: 'Ti accolgo esattamente dove ti trovi, senza giudizio né risposte meccaniche.',
+    body: 'Che tu arrivi con una domanda immediata e sincera — anche semplice o legata agli affetti, come «Mi pensa?» — o con il bisogno di fare chiarezza su un passaggio complesso, i miei consulti nascono per trasformare il caos in cosmos. Integro la lettura viva della cartomanzia pura con la tarologia evolutiva attraverso tutti i 78 Arcani, Maggiori e Minori.',
+    body2: 'Non è richiesta alcuna conoscenza preliminare delle carte: ti guido passo dopo passo tra archetipi, motivazioni e chiavi di lettura pratiche perché tu possa uscire con una visione rinnovata e riprendere in mano le redini del tuo percorso. I consulti online si svolgono esclusivamente in modalità chiamata vocale, per favorire ascolto profondo e concentrazione.',
+    pillars: [
+      {
+        title: 'Dal Caos al Cosmos',
+        body: 'Un approccio ibrido tra cartomanzia pura e tarologia evolutiva: anche da una domanda diretta come «Mi pensa?» emergono dinamiche profonde e chiavi di lettura lucide.',
+      },
+      {
+        title: 'Ascolto Solo in Chiamata Vocale',
+        body: 'Online le sessioni avvengono esclusivamente a voce per custodire intimità, silenzio interiore e attenzione piena sui simboli dei 78 Arcani.',
+      },
+      {
+        title: 'Una Visione Rinnovata',
+        body: 'Non risposte rigide né sentenze: esci dal consulto con tracce pratiche, consapevolezza e orientamento concreto per riprendere le redini del tuo cammino.',
+      },
+    ],
+  },
+  tariffs: [
+    {
+      id: '20m',
+      title: 'Consulto Breve',
+      minutes: 20,
+      price: 22,
+      focus: 'Solo chiamata vocale WhatsApp',
+      paragraphs: [
+        'Una domanda precisa, una lettura mirata, chiarezza immediata.',
+        'Quando hai un dubbio puntuale che richiede attenzione — su una relazione, su un’attesa o su una scelta vicina — e desideri comprendere con lucidità cosa si sta muovendo prima di agire.',
+      ],
+      includes: [
+        'Ci concentriamo su un unico tema attraverso i 78 Arcani, andando all’essenza con ascolto e precisione',
+        'Dopo: una visione chiara della situazione e 2–3 indicazioni pratiche via WhatsApp o email',
+        'Indicato se desideri fare luce su una singola questione in modo rapido e accessibile (non adatto a più temi insieme)',
+      ],
+    },
+    {
+      id: '45m',
+      title: 'Consulto Essenziale',
+      minutes: 45,
+      price: 49,
+      focus: 'Vocale o Studio Macerata (Via Crispi 37)',
+      paragraphs: [
+        'Per fare ordine quando hai due o tre questioni aperte e vuoi orientare bene le tue energie.',
+        'Quando una risposta veloce non basta perché gli ambiti coinvolti sono più d’uno — ad esempio affetti e lavoro, oppure una decisione importante da prendere con equilibrio e senza fretta.',
+      ],
+      includes: [
+        'Osserviamo le situazioni collegate tra loro, mettendo a fuoco dinamiche, ostacoli e possibilità concrete del presente',
+        'Dopo: una sintesi scritta dei punti principali emersi, da rileggere con calma',
+        'Indicato se cerchi chiarezza concreta su più aspetti della quotidianità in un tempo raccolto ed equilibrato',
+      ],
+    },
+    {
+      id: '60m',
+      title: 'Consulto Evolutivo Completo',
+      minutes: 60,
+      price: 79,
+      focus: 'Vocale o Studio Macerata (Via Crispi 37)',
+      paragraphs: [
+        'Per comprendere le radici di ciò che vivi e ritrovare una direzione consapevole.',
+        'Quando avverti che una dinamica si ripete — nelle relazioni, nel percorso professionale o nelle scelte personali — e desideri osservare con onestà sia il contesto esterno sia il tuo spazio di azione.',
+      ],
+      includes: [
+        'Un’ora intera, senza fretta, per approfondire le cause profonde, riconoscere i punti ciechi e individuare le strade più autentiche',
+        'Dopo: una sintesi della lettura insieme a tracce di riflessione pratiche per le settimane successive',
+        'Indicato se desideri una lettura profonda e rispettosa che ti accompagni a scegliere con consapevolezza e autonomia',
+      ],
+      recommended: true,
+    },
+    {
+      id: '90m',
+      title: 'Sessione Integrata',
+      minutes: 90,
+      price: 99,
+      focus: 'Vocale o Studio Macerata (Via Crispi 37)',
+      paragraphs: [
+        'Un’ora e mezza dedicata a rimettere insieme tutti i fili e guardare con respiro al percorso che ti attende.',
+        'Ideale quando stai chiudendo una fase impegnativa, iniziando un nuovo capitolo o senti il bisogno di esplorare insieme relazioni, lavoro, risorse personali e direzione generale senza frammentare il lavoro.',
+      ],
+      includes: [
+        'Un incontro ampio e approfondito che abbraccia più ambiti della vita e definisce le priorità dei prossimi mesi',
+        'Dopo: riscontro scritto entro 48 ore su un canale riservato, per fissare i passaggi chiave a mente serena',
+        'Indicato se desideri un lavoro completo in un unico spazio dedicato, con il miglior equilibrio tra tempo, profondità e investimento',
+      ],
+    },
+  ] satisfies Consulto[],
+  faq: [
+    {
+      category: 'Metodo Ibrido',
+      question: 'Che differenza c’è tra la cartomanzia tradizionale e il mio metodo?',
+      answer: 'La cartomanzia tradizionale cerca spesso risposte meccaniche e a tenuta stagna (sì, no, quando). Il mio approccio è un ibrido che integra sia la cartomanzia pura che la tarologia evolutiva: utilizzo i 78 Arcani (tra Maggiori e Minori) non per inchiodarti a un futuro immobile, ma per trasformare il caos in cosmos, dando alla stesa una piega molto più riflessiva e profonda rispetto all’immediatezza di una risposta statica.',
+    },
+    {
+      category: 'Domande e Affetti',
+      question: 'Ha senso fare una domanda semplice o legata agli affetti, come «Mi pensa?»',
+      answer: 'Assolutamente sì. Spesso si parte da un interrogativo immediato o impulsivo tipico della cartomanzia per scavare in profondità. Da una domanda sugli affetti inizio a tracciare dinamiche, motivazioni e chiavi di lettura per nulla banali, restituendo alla situazione una prospettiva riflessiva e la sua reale complessità.',
+    },
+    {
+      category: 'I 78 Arcani',
+      question: 'Qual è il ruolo dei 78 Arcani durante una sessione?',
+      answer: 'I 78 Arcani — comprensivi sia di Arcani Maggiori che di Minori — agiscono come icone, archetipi e specchi della tua interiorità. Non sono entità che decidono per te, ma messaggeri e narratori che ti accompagnano nell’esplorazione della tua narrazione più autentica, in uno spazio sicuro e privo di giudizio.',
+    },
+    {
+      category: 'Esito del Consulto',
+      question: 'Cosa devo aspettarmi alla fine di una consulenza?',
+      answer: 'Di uscire con una visione rinnovata. Più che risposte preconfezionate, riceverai tracce, chiavi di lettura e consapevolezze pratiche per rimettere ordine nel tuo vissuto e riprendere in mano le redini del tuo percorso con maggiore chiarezza.',
+    },
+    {
+      category: 'Svolgimento e Accoglienza',
+      question: 'Come si svolge la lettura, e mi serve una conoscenza preliminare?',
+      answer: 'Non è richiesta alcuna conoscenza preliminare della simbologia o del linguaggio degli arcani. Lavoro integrando la lettura viva della cartomanzia con un percorso di riflessione profonda: ti accolgo esattamente dove ti trovi, guidandoti passo dopo passo attraverso le immagini per decifrare la tua storia. I consulti online avvengono esclusivamente in modalità chiamata vocale.',
+    },
+  ],
+  ethics:
+    'Ogni consulto offre una lettura chiara del presente e delle tendenze future nel rispetto del libero arbitrio. Nessuna promessa miracolistica o sostituzione di pareri medici e legali.',
+  payment:
+    'Non si paga su questa pagina: «Scegli e prenota» apre il modulo contatti. Dopo la richiesta ti indico come pagare online in modo sicuro (Stripe), con rate Klarna se disponibili sul totale.',
+} as const
+
+// ---------------------------------------------------------------------------
 // Servizi e percorso
 
 export const SERVICES = [
@@ -485,8 +627,8 @@ export const POST_TOPICS = ['Arcani', 'Pratica', 'Diario'] as const
 // ---------------------------------------------------------------------------
 // Scelte del modulo di contatto (condivise con la validazione del Worker)
 
-export const PROJECT_TYPES = ['Lettura generale', 'Lettura sentimentale', 'Lettura lavoro e carriera', 'Cerchio dell’anno', 'Lettura online', 'Lettura dal vivo', 'Non so ancora'] as const
-export const BUDGETS = ['Online, in videochiamata', 'Dal vivo', 'Non so ancora'] as const
+export const PROJECT_TYPES = ['Consulto Breve', 'Consulto Essenziale', 'Consulto Evolutivo Completo', 'Sessione Integrata', 'Non so ancora'] as const
+export const BUDGETS = ['Chiamata vocale online', 'Studio a Macerata', 'Non so ancora'] as const
 export const TIMELINES = ['Prima possibile', 'Entro due settimane', 'Entro un mese', 'Sto ancora pensando'] as const
 
 export const CLIENTS_LINE = 'Di questo parliamo durante una lettura: con riservatezza e senza giudizio.'

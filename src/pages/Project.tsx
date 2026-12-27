@@ -149,7 +149,7 @@ export function ProjectPage() {
         </Link>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
           <ArrowLink to="/letture">Torna a tutte le letture</ArrowLink>
-          <ButtonLink to={`/contatti?type=${encodeURIComponent('Lettura generale')}`}>Prenota una lettura</ButtonLink>
+          <ButtonLink to={`/contatti?type=${encodeURIComponent('Non so ancora')}`}>Prenota una lettura</ButtonLink>
         </div>
       </nav>
 
