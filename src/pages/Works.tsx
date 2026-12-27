@@ -1,101 +1,151 @@
-import { Heart, LayoutGrid, Rows3 } from 'lucide-react'
-import { AnimatePresence, motion } from 'motion/react'
-import { useSearchParams } from 'react-router'
+import { ArrowRight, BadgeCheck, Check, ChevronDown, Clock, ShieldCheck } from 'lucide-react'
 
-import { EmptyState, PageHeader } from '../components/Bits'
-import { Button } from '../components/Button'
-import { Chip } from '../components/Chip'
-import { ProjectCard, ProjectRow } from '../components/ProjectCard'
-import { Segmented } from '../components/Segmented'
-import { CATEGORIES, PROJECTS, type Category } from '../data'
-import { KEYS, useAppreciated, useStored } from '../lib/storage'
+import { PageHeader, SectionLabel, Tag } from '../components/Bits'
+import { ButtonLink } from '../components/Button'
+import { Reveal, RevealItem } from '../components/Reveal'
+import { CONSULTI } from '../data'
+import { pad } from '../lib/format'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function Works() {
   useDocumentTitle('Letture')
-  const [params, setParams] = useSearchParams()
-  const [view, setView] = useStored<'grid' | 'list'>(KEYS.worksView, 'grid')
-  const { list: appreciated } = useAppreciated()
-  const rawCategory = params.get('category')
-  const category = (CATEGORIES as readonly string[]).includes(rawCategory ?? '') ? (rawCategory as Category) : null
-  const onlyLiked = params.get('appreciated') === '1'
-
-  const update = (next: { category?: Category | null; appreciated?: boolean }) => {
-    const p = new URLSearchParams(params)
-    if ('category' in next) next.category ? p.set('category', next.category) : p.delete('category')
-    if ('appreciated' in next) next.appreciated ? p.set('appreciated', '1') : p.delete('appreciated')
-    setParams(p, { replace: true })
-  }
-
-  const shown = PROJECTS.filter((p) => (!category || p.category === category) && (!onlyLiked || appreciated.includes(p.slug)))
 
   return (
     <>
-      <PageHeader
-        eyebrow={`${PROJECTS.length} letture, online e dal vivo`}
-        title="letture"
-        intro="Le letture che offro: amore, lavoro, crescita personale e il consulto annuale. Ogni incontro si può fare online o dal vivo, su appuntamento."
-      />
-      <div className="container-page">
-        <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-y border-line py-3">
-          <div role="group" aria-label="Filtra per argomento" className="scrollbar-none -mx-1 flex gap-2 overflow-x-auto px-1 py-1">
-            <Chip selected={!category} count={PROJECTS.length} onClick={() => update({ category: null })}>
-              Tutte
-            </Chip>
-            {CATEGORIES.map((c) => (
-              <Chip key={c} selected={category === c} count={PROJECTS.filter((p) => p.category === c).length} onClick={() => update({ category: c })}>
-                {c}
-              </Chip>
-            ))}
-            <Chip selected={onlyLiked} count={appreciated.length} onClick={() => update({ appreciated: !onlyLiked })}>
-              <Heart className="size-3.5" aria-hidden />
-              Salvate
-            </Chip>
-          </div>
-          <Segmented
-            label="Vista"
-            value={view}
-            onChange={setView}
-            options={[
-              { value: 'grid', label: <span className="sr-only">Griglia</span>, icon: <LayoutGrid className="size-4" aria-hidden /> },
-              { value: 'list', label: <span className="sr-only">Elenco</span>, icon: <Rows3 className="size-4" aria-hidden /> },
-            ]}
-          />
+      <PageHeader eyebrow={CONSULTI.kicker} title="letture" intro={CONSULTI.intro}>
+        <ul className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+          {CONSULTI.notes.map((n, i) => (
+            <li key={n} className="flex items-center gap-3">
+              {i > 0 && (
+                <span aria-hidden className="text-faint">
+                  ·
+                </span>
+              )}
+              {n}
+            </li>
+          ))}
+        </ul>
+      </PageHeader>
+
+      <section className="container-page" aria-labelledby="welcome-title">
+        <div className="grid overflow-hidden rounded-[var(--radius-xl)] bg-surface shadow-[var(--shadow-card)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+          <Reveal className="p-6 md:p-10">
+            <SectionLabel>{CONSULTI.welcome.kicker}</SectionLabel>
+            <h2 id="welcome-title" className="mt-4 text-2xl leading-tight font-semibold tracking-[-0.03em] md:text-3xl">
+              {CONSULTI.welcome.heading}
+            </h2>
+            <p className="mt-5 leading-relaxed">{CONSULTI.welcome.body}</p>
+            <p className="mt-4 leading-relaxed text-muted">{CONSULTI.welcome.body2}</p>
+          </Reveal>
+          <Reveal delay={0.08} className="relative min-h-64 lg:min-h-full">
+            <img src={CONSULTI.image.src} alt={CONSULTI.image.alt} loading="lazy" className="absolute inset-0 size-full object-cover" />
+          </Reveal>
         </div>
+        <ol className="mt-6 grid gap-6 md:grid-cols-3">
+          {CONSULTI.welcome.pillars.map((p, i) => (
+            <RevealItem key={p.title} delay={i * 0.06} className="border-t border-ink pt-4">
+              <span className="text-sm text-muted tabular-nums">{pad(i + 1)}</span>
+              <p className="mt-3 text-lg font-semibold tracking-[-0.02em]">{p.title}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted">{p.body}</p>
+            </RevealItem>
+          ))}
+        </ol>
+      </section>
 
-        <p className="sr-only" role="status">
-          {shown.length} {shown.length === 1 ? 'lettura mostrata' : 'letture mostrate'}
-        </p>
+      <section className="container-page mt-24" aria-labelledby="tariffe-title">
+        <SectionLabel>Tariffe · IVA inclusa</SectionLabel>
+        <h2 id="tariffe-title" className="font-display mt-4 text-5xl leading-[0.9] md:text-7xl">
+          i consulti
+        </h2>
+        <ul className="mt-10 grid gap-5 lg:grid-cols-2">
+          {CONSULTI.tariffs.map((t) => (
+            <RevealItem key={t.id} className="flex flex-col rounded-[var(--radius-xl)] bg-surface p-6 shadow-[var(--shadow-card)] md:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="inline-flex items-center gap-2 text-sm text-muted">
+                  <Clock className="size-4" aria-hidden /> {t.minutes} min · IVA inclusa
+                </p>
+                {t.recommended && (
+                  <Tag tone="teal">
+                    <BadgeCheck className="size-3.5" aria-hidden /> Il più scelto
+                  </Tag>
+                )}
+              </div>
+              <div className="mt-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+                <h3 className="text-2xl font-semibold tracking-[-0.03em] md:text-3xl">{t.title}</h3>
+                <p className="font-display text-5xl leading-none">€ {t.price}</p>
+              </div>
+              <p className="mt-2 text-sm text-muted">{t.focus}</p>
+              <div className="mt-5 space-y-3 leading-relaxed">
+                {t.paragraphs.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+              <ul className="mt-6 flex-1 space-y-2 border-t border-line pt-5 text-sm">
+                {t.includes.map((it) => (
+                  <li key={it} className="flex gap-2.5">
+                    <Check className="mt-0.5 size-4 shrink-0 text-teal-deep" aria-hidden />
+                    <span>{it}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8">
+                <ButtonLink to={`/contatti?type=${encodeURIComponent(t.title)}`} size="lg" iconRight={<ArrowRight className="size-4" aria-hidden />}>
+                  Scegli e prenota · {t.minutes} min
+                </ButtonLink>
+              </div>
+            </RevealItem>
+          ))}
+        </ul>
+        <p className="mt-6 text-sm text-muted">{CONSULTI.payment}</p>
+      </section>
 
-        {shown.length === 0 ? (
-          <EmptyState
-            icon={<Heart className="size-5" aria-hidden />}
-            title={onlyLiked ? 'Nessuna lettura salvata' : 'Nessuna lettura qui'}
-            body={onlyLiked ? 'Tocca il cuore su una lettura per ritrovarla qui. Le tue scelte restano in questo browser.' : 'Prova un altro argomento.'}
-            action={
-              <Button variant="outline" onClick={() => update({ category: null, appreciated: false })}>
-                Mostra tutte le letture
-              </Button>
-            }
-          />
-        ) : view === 'grid' ? (
-          <motion.div layout className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            <AnimatePresence mode="popLayout">
-              {shown.map((p) => (
-                <motion.div key={p.slug} layout initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}>
-                  <ProjectCard project={p} index={PROJECTS.indexOf(p)} />
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
-        ) : (
-          <ul>
-            {shown.map((p) => (
-              <ProjectRow key={p.slug} project={p} index={PROJECTS.indexOf(p)} />
+      <section className="container-page mt-24" aria-labelledby="faq-title">
+        <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
+          <div>
+            <SectionLabel>Domande & Metodo · 01 – 05</SectionLabel>
+            <h2 id="faq-title" className="font-display mt-4 text-5xl leading-[0.9] md:text-7xl">
+              domande frequenti
+            </h2>
+            <div className="mt-8 flex gap-3 rounded-[var(--radius-lg)] bg-teal-soft p-5 text-sm">
+              <ShieldCheck className="mt-0.5 size-5 shrink-0 text-teal-deep" aria-hidden />
+              <p>
+                <span className="font-semibold">Impegno etico. </span>
+                {CONSULTI.ethics}
+              </p>
+            </div>
+          </div>
+          <div className="divide-y divide-line border-y border-line">
+            {CONSULTI.faq.map((f, i) => (
+              <details key={f.question} name="consulti-faq" className="group py-5" open={i === 0}>
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 [&::-webkit-details-marker]:hidden">
+                  <span>
+                    <span className="block text-xs text-muted">
+                      {pad(i + 1)} · {f.category}
+                    </span>
+                    <span className="mt-1 block text-lg font-semibold tracking-[-0.02em]">{f.question}</span>
+                  </span>
+                  <ChevronDown className="mt-1 size-5 shrink-0 text-muted transition-transform duration-[var(--duration-fast)] group-open:rotate-180" aria-hidden />
+                </summary>
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{f.answer}</p>
+              </details>
             ))}
-          </ul>
-        )}
-      </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="container-page mt-24">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-[var(--radius-xl)] bg-surface p-6 shadow-[var(--shadow-card)] md:flex-row md:items-center md:p-10">
+          <div>
+            <p className="font-display text-4xl leading-none md:text-5xl">prenota il tuo consulto</p>
+            <p className="mt-3 max-w-lg text-muted">
+              Scrivimi per scegliere insieme durata e appuntamento: online in chiamata vocale riservata, oppure in studio a Macerata, in Via Crispi 37.
+            </p>
+          </div>
+          <ButtonLink to="/contatti" size="lg" iconRight={<ArrowRight className="size-4" aria-hidden />}>
+            Contattami
+          </ButtonLink>
+        </div>
+      </section>
     </>
   )
 }
