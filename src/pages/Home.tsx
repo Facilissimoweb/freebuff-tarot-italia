@@ -120,8 +120,8 @@ export function Home() {
 
       {selected && createPortal(
         <div className="fixed inset-0 z-[90]">
-          <div className="absolute inset-0 bg-scrim/40 backdrop-blur-[2px]" onClick={() => setSelected(null)} />
-          <div className="flex min-h-full items-center justify-center p-4">
+          <div className="absolute inset-0 z-0 bg-scrim/40 backdrop-blur-[2px]" onClick={() => setSelected(null)} />
+          <div className="relative z-10 flex min-h-full items-center justify-center p-4">
             <div
               ref={dialogRef}
               role="dialog"
