@@ -1,0 +1,125 @@
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+
+import { REVIEWS, type Review } from '../data'
+
+const INTERVAL = 7000
+
+/** Renders 5 gold stars. */
+function Stars({ count = 5 }: { count?: number }) {
+  return (
+    <div className="flex gap-1 text-amber-500" aria-label={`${count} stelle su 5`}>
+      {Array.from({ length: count }).map((_, i) => (
+        <svg key={i} viewBox="0 0 20 20" className="size-4 fill-current" aria-hidden>
+          <path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9L10 1.5z" />
+        </svg>
+      ))}
+    </div>
+  )
+}
+
+/** A single review card. */
+function ReviewCard({ review }: { review: Review }) {
+  return (
+    <figure className="flex h-full flex-col justify-between gap-6 rounded-[var(--radius-xl)] bg-surface p-8 shadow-[var(--shadow-card)] md:p-10">
+      <div>
+        <div className="flex items-center justify-between gap-4">
+          <span className="inline-flex items-center gap-2 rounded-full bg-mist px-3 py-1 text-xs font-medium text-muted">
+            <svg viewBox="0 0 24 24" className="size-3.5" aria-hidden>
+              <path
+                fill="currentColor"
+                d="M21.35 11.1h-9.17v2.73h5.27c-.23 1.4-1.48 4.1-5.27 4.1-3.17 0-5.76-2.62-5.76-5.83s2.59-5.83 5.76-5.83c1.8 0 3 .77 3.69 1.43l2.51-2.43C16.6 3.72 14.75 3 12.18 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c5.2 0 8.64-3.65 8.64-8.8 0-.6-.07-1.05-.15-1.5z"
+              />
+            </svg>
+            Recensione Google
+          </span>
+          <Stars count={review.stars ?? 5} />
+        </div>
+        <blockquote className="mt-6 font-display text-2xl leading-snug tracking-[-0.01em] text-ink md:text-3xl">
+          “{review.text}”
+        </blockquote>
+      </div>
+      <figcaption className="flex items-end justify-between gap-4 border-t border-line pt-5">
+        <div>
+          <p className="text-base font-semibold tracking-[-0.02em]">{review.author}</p>
+          <p className="text-sm text-muted">{review.date}</p>
+        </div>
+        <p className="text-xs text-muted">Google · 5/5</p>
+      </figcaption>
+    </figure>
+  )
+}
+
+export function ReviewsCarousel() {
+  const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const reduce = useReducedMotion()
+  const timer = useRef<number | undefined>(undefined)
+  const total = REVIEWS.length
+
+  const go = useCallback((i: number) => setIndex((i + total) % total), [total])
+
+  useEffect(() => {
+    if (paused || reduce) return
+    timer.current = window.setTimeout(() => go(index + 1), INTERVAL)
+    return () => window.clearTimeout(timer.current)
+  }, [index, paused, reduce, go])
+
+  const review = REVIEWS[index]
+
+  return (
+    <div
+      className="relative"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
+    >
+      <div className="overflow-hidden">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={index}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <ReviewCard review={review} />
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      <div className="mt-6 flex items-center justify-center gap-4">
+        <button
+          type="button"
+          onClick={() => go(index - 1)}
+          aria-label="Recensione precedente"
+          className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:bg-mist"
+        >
+          <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+            <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+
+        <p className="min-w-[8rem] text-center text-sm text-muted tabular-nums">
+          {index + 1} / {total}
+        </p>
+
+        <button
+          type="button"
+          onClick={() => go(index + 1)}
+          aria-label="Recensione successiva"
+          className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:bg-mist"
+        >
+          <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+            <path d="M9 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <p className="mt-3 text-center text-xs text-muted">
+        valutazione media 5/5 su Google
+      </p>
+    </div>
+  )
+}

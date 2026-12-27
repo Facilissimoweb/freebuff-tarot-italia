@@ -3,14 +3,14 @@ import { SectionLabel, Stat, Tag } from '../components/Bits'
 import { ArrowLink, ButtonLink } from '../components/Button'
 import { HeroCarousel } from '../components/HeroCarousel'
 import { ProductRender } from '../components/ProductRender'
-import { ProjectCard } from '../components/ProjectCard'
 import { Reveal } from '../components/Reveal'
-import { ABOUT, CLIENTS_LINE, CONSULTI, PROJECTS, SERVICES, TONES, whatsappBooking, type Consulto } from '../data'
+import { ReviewsCarousel } from '../components/ReviewsCarousel'
+import { ABOUT, CLIENTS_LINE, CONSULTI, SERVICES, TONES, whatsappBooking, type Consulto } from '../data'
 import { pad } from '../lib/format'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 /** Titolo di sezione: numero, etichetta, titolo grande e link a destra. */
-function SectionHead({ id, index, label, title, action }: { id: string; index: string; label: string; title: string; action: { to: string; text: string } }) {
+function SectionHead({ id, index, label, title, action }: { id: string; index: string; label: string; title: string; action: { to: string; text: string; external?: boolean } }) {
   return (
     <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
       <div>
@@ -19,7 +19,7 @@ function SectionHead({ id, index, label, title, action }: { id: string; index: s
           {title}
         </h2>
       </div>
-      <ArrowLink to={action.to}>{action.text}</ArrowLink>
+      <ArrowLink to={action.to} external={action.external}>{action.text}</ArrowLink>
     </div>
   )
 }
@@ -59,20 +59,15 @@ function ConsultoCard({ consulto, index }: { consulto: Consulto; index: number }
 
 export function Home() {
   useDocumentTitle()
-  const selected = PROJECTS.slice(0, 4)
   return (
     <>
       <HeroCarousel />
 
-      <section className="container-page pt-24 md:pt-32" aria-labelledby="selected-title">
-        <SectionHead id="selected-title" index="01" label="Letture in evidenza" title="le mie letture" action={{ to: '/letture', text: `Tutte le ${PROJECTS.length} letture` }} />
-        <div className="grid gap-x-6 gap-y-12 md:grid-cols-2">
-          {selected.map((p, i) => (
-            <Reveal key={p.slug} delay={(i % 2) * 0.08}>
-              <ProjectCard project={p} index={i} size="lg" />
-            </Reveal>
-          ))}
-        </div>
+      <section className="container-page pt-24 md:pt-32" aria-labelledby="reviews-title">
+        <SectionHead id="reviews-title" index="01" label="Recensioni Google" title="cosa dicono di me" action={{ to: 'https://www.google.com/maps/search/?api=1&query=Tarot%20Italia%20Via%20Crispi%2037%20Macerata', text: 'Vedi tutte su Google', external: true }} />
+        <Reveal>
+          <ReviewsCarousel />
+        </Reveal>
       </section>
 
       <section className="container-page pt-24 md:pt-32" aria-labelledby="consulenze-title">

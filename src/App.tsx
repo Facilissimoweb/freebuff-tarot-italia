@@ -11,7 +11,6 @@ import { Contact } from './pages/Contact'
 import { Home } from './pages/Home'
 import { Journal } from './pages/Journal'
 import { NotFound } from './pages/NotFound'
-import { ProjectPage } from './pages/Project'
 import { Services } from './pages/Services'
 import { Styleguide } from './pages/Styleguide'
 import { Works } from './pages/Works'
@@ -41,7 +40,6 @@ function Pages() {
         <Routes location={location}>
           <Route index element={<Home />} />
           <Route path="letture" element={<Works />} />
-          <Route path="letture/:slug" element={<ProjectPage />} />
           <Route path="servizi" element={<Services />} />
           <Route path="chi-sono" element={<About />} />
           <Route path="diario" element={<Journal />} />

@@ -96,251 +96,6 @@ export const TONES: Record<ToneKey, { name: string; light: string; base: string;
   ivory: { name: 'Avorio', light: '#fbf8f1', base: '#e8e1d2', shade: '#c4b9a4', deep: '#8f8470', well: '#f5f4f0' },
 }
 
-export type View = { kind: RenderKind; tone: ToneKey; angle: number; caption: string; photo?: PhotoKey }
-
-export const CATEGORIES = ['Amore e relazioni', 'Lavoro e carriera', 'Crescita personale', 'Consulto annuale'] as const
-export type Category = (typeof CATEGORIES)[number]
-
-export type Project = {
-  slug: string
-  title: string
-  tagline: string
-  /** Modalità dell'incontro: online, dal vivo o entrambe. */
-  client: string
-  /** Durata dell'incontro, per esempio «60 min». */
-  year: string
-  category: Category
-  kind: RenderKind
-  tone: ToneKey
-  /** Parola incisa nel disegno segnaposto. */
-  mark: string
-  role: string[]
-  materials: string[]
-  duration: string
-  summary: string
-  challenge: string
-  approach: string
-  outcome: string
-  stats: { value: string; label: string }[]
-  process: { title: string; body: string }[]
-  views: View[]
-  heroPhoto?: PhotoKey
-  award?: string
-  featured?: boolean
-}
-
-export const PROJECTS: Project[] = [
-  {
-    slug: 'lettura-generale',
-    title: 'Lettura generale',
-    tagline: 'Una fotografia del momento che stai vivendo, per capire dove sei e dove vuoi andare.',
-    client: 'Online e dal vivo',
-    year: '60 min',
-    category: 'Crescita personale',
-    kind: 'puck',
-    tone: 'teal',
-    mark: 'tarot',
-    role: ['Un colloquio iniziale', 'Stesura di dieci carte', 'Consigli pratici'],
-    materials: ['Tarocchi di Marsiglia', 'Arcani Maggiori', 'Arcani Minori'],
-    duration: 'Su appuntamento, tutto l’anno',
-    summary: 'La lettura ideale quando senti che qualcosa sta cambiando e vuoi vedere la situazione con più chiarezza. Partiamo da te e da ciò che ti sta a cuore.',
-    challenge: 'Molte persone arrivano con una sensazione difficile da spiegare: qualcosa non torna, ma non sanno dirlo. La lettura generale serve a mettere ordine e a dare parole a quello che c’è già.',
-    approach: 'Apriamo con una breve conversazione. Poi stendo le carte e le leggo insieme a te, una per una, senza fretta. Ti lascio spazio per le domande e per quello che le carte muovono in te.',
-    outcome: 'Esci dalla lettura con una visione più chiara, due o tre punti concreti su cui lavorare e un riassunto scritto, se lo desideri.',
-    stats: [
-      { value: '10', label: 'Carte stese' },
-      { value: '60', label: 'Minuti di ascolto' },
-      { value: '100%', label: 'Riservatezza' },
-    ],
-    process: [
-      { title: 'Prima della lettura', body: 'Mi racconti in due righe cosa ti porta qui.' },
-      { title: 'La stesura', body: 'Mischio e stendo le carte davanti a te, anche in videochiamata.' },
-      { title: 'La lettura', body: 'Leggiamo insieme le carte e rispondiamo alle tue domande.' },
-    ],
-    views: [
-      { kind: 'puck', tone: 'teal', angle: -14, caption: 'Lettura generale in studio', photo: 'pebble-teal' },
-      { kind: 'puck', tone: 'graphite', angle: 8, caption: 'Le carte sul tavolo', photo: 'pebble-graphite' },
-      { kind: 'puck', tone: 'sand', angle: -4, caption: 'Appunti e consigli finali', photo: 'pebble-sand' },
-    ],
-    heroPhoto: 'pebble-hero',
-    award: 'Consigliata per i momenti di cambiamento',
-    featured: true,
-  },
-  {
-    slug: 'lettura-sentimentale',
-    title: 'Lettura sentimentale',
-    tagline: 'Per chi vuole capire meglio una relazione, un incontro o un momento del cuore.',
-    client: 'Online e dal vivo',
-    year: '60 min',
-    category: 'Amore e relazioni',
-    kind: 'speaker',
-    tone: 'sand',
-    mark: 'amore',
-    role: ['Domande su amore e relazioni', 'Stesura di sette carte', 'Consigli per il cuore'],
-    materials: ['Tarocchi Rider-Waite', 'Arcani Maggiori', 'Carte rovesciate'],
-    duration: 'Su appuntamento, tutto l’anno',
-    summary: 'Quando una storia pesa, quando una storia nasce o quando vorresti sapere dove sta andando: le carte offrono uno sguardo onesto sui sentimenti.',
-    challenge: 'In amore è facile rimanere bloccati tra speranza e paura. Si arriva spesso con una domanda precisa: «Mi ama?», «Ha senso continuare?», «Ho sbagliato qualcosa?».',
-    approach: 'Le carte non dicono chi vincerà. Mostrano come stai, come sta l’altra persona e cosa può aiutare la relazione. Lavoriamo su una o due domande, con delicatezza e senza giudizio.',
-    outcome: 'Porti a casa una lettura chiara dei tuoi sentimenti e di quelli dell’altra persona, e qualche passo pratico per vivere la relazione con più serenità.',
-    stats: [
-      { value: '7', label: 'Carte stese' },
-      { value: '60', label: 'Minuti di ascolto' },
-      { value: '0', label: 'Giudizi' },
-    ],
-    process: [
-      { title: 'La domanda', body: 'Mettiamo a fuoco cosa vuoi capire davvero.' },
-      { title: 'Le carte', body: 'Sette carte per te, per l’altra persona e per la relazione.' },
-      { title: 'Il confronto', body: 'Rileggiamo insieme i punti emersi, con calma.' },
-    ],
-    views: [
-      { kind: 'speaker', tone: 'sand', angle: -8, caption: 'Lettura sentimentale', photo: 'hum-sand' },
-      { kind: 'speaker', tone: 'graphite', angle: 6, caption: 'Le carte della relazione', photo: 'hum-graphite' },
-      { kind: 'speaker', tone: 'sage', angle: -2, caption: 'Appunti per il cuore', photo: 'hum-sage' },
-    ],
-    award: 'Spesso scelta nei momenti di crisi e nei nuovi inizi',
-    featured: true,
-  },
-  {
-    slug: 'lettura-lavoro',
-    title: 'Lettura lavoro e carriera',
-    tagline: 'Per scelte di lavoro, cambi di percorso e progetti che vogliono prendere forma.',
-    client: 'Online e dal vivo',
-    year: '60 min',
-    category: 'Lavoro e carriera',
-    kind: 'lamp',
-    tone: 'coral',
-    mark: 'lavoro',
-    role: ['Analisi della situazione', 'Stesura di otto carte', 'Consigli pratici'],
-    materials: ['Tarocchi di Marsiglia', 'Arcani Maggiori', 'Arcani Minori'],
-    duration: 'Su appuntamento, tutto l’anno',
-    summary: 'Cambiare lavoro, aprire un’attività o capire perché il presente non ti basta più: le carte aiutano a leggere le tue risorse e i tuoi blocchi.',
-    challenge: 'Nel lavoro le decisioni pesano. Si cerca una direzione, ma si teme di perdere sicurezze che magari non sono più così solide.',
-    approach: 'Partiamo dalla situazione attuale: cosa fai, cosa vorresti, cosa ti ferma. Le carte mostrano opportunità, ostacoli e il passo successivo più sensato per te.',
-    outcome: 'Una mappa chiara delle tue opzioni, con tempi e priorità, per decidere con più consapevolezza.',
-    stats: [
-      { value: '8', label: 'Carte stese' },
-      { value: '60', label: 'Minuti di ascolto' },
-      { value: '2-3', label: 'Obiettivi concreti' },
-    ],
-    process: [
-      { title: 'La situazione', body: 'Racconti dove sei ora e cosa non ti convince.' },
-      { title: 'Le opportunità', body: 'Le carte mostrano risorse, ostacoli e strade possibili.' },
-      { title: 'I prossimi passi', body: 'Scegliamo insieme due o tre azioni concrete.' },
-    ],
-    views: [
-      { kind: 'lamp', tone: 'coral', angle: 0, caption: 'Lettura lavoro e carriera', photo: 'cove-coral' },
-      { kind: 'lamp', tone: 'ivory', angle: -6, caption: 'Le opportunità sul tavolo', photo: 'cove-ivory' },
-      { kind: 'lamp', tone: 'sage', angle: 4, caption: 'I prossimi passi', photo: 'cove-sage' },
-    ],
-    award: 'Ideale per cambi di lavoro e nuovi progetti',
-    featured: true,
-  },
-  {
-    slug: 'cerchio-dell-anno',
-    title: 'Cerchio dell’anno',
-    tagline: 'Dodici mesi, dodici carte: un incontro più lungo per attraversare l’anno che verrà.',
-    client: 'Online e dal vivo',
-    year: '90 min',
-    category: 'Consulto annuale',
-    kind: 'dial',
-    tone: 'graphite',
-    mark: 'anno',
-    role: ['Un mese per ogni carta', 'Stesura di dodici carte', 'Appunti da conservare'],
-    materials: ['Tarocchi Rider-Waite', 'Arcani Maggiori', 'Tema dell’anno'],
-    duration: 'Su appuntamento, tutto l’anno',
-    summary: 'Il consulto più ampio che offro: una carta per ogni mese, un tema centrale e le domande che accompagnano l’anno.',
-    challenge: 'Spesso si desidera uno sguardo d’insieme, non solo su un problema singolo. Si vuole sapere dove concentrare le energie, cosa aspettarsi e quando muoversi.',
-    approach: 'Stendiamo dodici carte in cerchio, una per ogni mese. Leggiamo un tema centrale per l’anno, poi mese per mese. Ti accompagno con domande e riflessioni per ogni passaggio.',
-    outcome: 'Ricevi gli appunti completi della lettura, da rileggere quando vuoi durante l’anno, e un’idea delle tue priorità.',
-    stats: [
-      { value: '12', label: 'Carte, una per mese' },
-      { value: '90', label: 'Minuti di ascolto' },
-      { value: '1', label: 'Tema centrale' },
-    ],
-    process: [
-      { title: 'Il tema dell’anno', body: 'Una carta guida riassume il periodo che hai davanti.' },
-      { title: 'Mese per mese', body: 'Leggiamo le dodici carte in cerchio, una alla volta.' },
-      { title: 'Gli appunti', body: 'Ti lascio il riassunto completo, da rileggere durante l’anno.' },
-    ],
-    views: [
-      { kind: 'dial', tone: 'graphite', angle: -10, caption: 'Cerchio dell’anno', photo: 'tern-graphite' },
-      { kind: 'dial', tone: 'ivory', angle: 6, caption: 'Il tema centrale', photo: 'tern-ivory' },
-      { kind: 'dial', tone: 'teal', angle: -2, caption: 'I dodici mesi', photo: 'tern-teal' },
-    ],
-    award: 'Consigliata a fine anno o a ogni nuovo inizio',
-    featured: true,
-  },
-  {
-    slug: 'lettura-online',
-    title: 'Lettura online',
-    tagline: 'La stessa cura della lettura dal vivo, comodamente da casa tua, in videochiamata.',
-    client: 'Online, in videochiamata',
-    year: '60 min',
-    category: 'Crescita personale',
-    kind: 'puck',
-    tone: 'sage',
-    mark: 'online',
-    role: ['Videochiamata uno a uno', 'Carte mostrate da vicino', 'Riassunto su richiesta'],
-    materials: ['Tarocchi di Marsiglia', 'Piattaforma a tua scelta', 'Collegamento protetto'],
-    duration: 'Online, tutto l’anno',
-    summary: 'Basta una connessione stabile e un posto tranquillo. Le carte le stendo io davanti alla webcam, così vedi ogni passaggio.',
-    challenge: 'Non tutti hanno vicino una lettrice di fiducia o possono spostarsi. E allora perché rinunciare a un incontro vero?',
-    approach: 'Fissiamo l’appuntamento e ti invio il link. Durante la chiamata stendo le carte come in studio, te le mostro da vicino e leggiamo insieme. Se vuoi, prendi appunti.',
-    outcome: 'Una lettura completa, senza spostamenti, con la possibilità di rivedere i punti principali con calma.',
-    stats: [
-      { value: '0', label: 'Spostamenti' },
-      { value: '60', label: 'Minuti di ascolto' },
-      { value: '1', label: 'Link personale' },
-    ],
-    process: [
-      { title: 'Appuntamento', body: 'Scegliamo insieme giorno e ora, ti invio il link.' },
-      { title: 'In videochiamata', body: 'Stendo le carte davanti alla webcam e le leggiamo insieme.' },
-      { title: 'Dopo', body: 'Ti lascio i punti principali della lettura.' },
-    ],
-    views: [
-      { kind: 'puck', tone: 'teal', angle: -14, caption: 'Lettura online in videochiamata', photo: 'pebble-teal' },
-      { kind: 'puck', tone: 'sage', angle: 8, caption: 'Le carte davanti alla webcam', photo: 'pebble-sand' },
-    ],
-    award: 'Perfetta se vivi lontano o hai poco tempo',
-  },
-  {
-    slug: 'lettura-dal-vivo',
-    title: 'Lettura dal vivo',
-    tagline: 'Un incontro di persona, a tu per tu, con la calma e la vicinanza delle carte sul tavolo.',
-    client: 'Dal vivo, su appuntamento',
-    year: '60 min',
-    category: 'Crescita personale',
-    kind: 'speaker',
-    tone: 'ivory',
-    mark: 'dal vivo',
-    role: ['Incontro a tu per tu', 'Carte e appunti dal vivo', 'Spazio alle domande'],
-    materials: ['Tarocchi di Marsiglia', 'Carte sul tavolo', 'Ambiente riservato'],
-    duration: 'Dal vivo, su appuntamento',
-    summary: 'Per chi ama il contatto diretto: ci sediamo allo stesso tavolo, guardiamo le carte da vicino e facciamo insieme il percorso.',
-    challenge: 'Alcune domande vogliono un incontro vero. Il valore di una lettura dal vivo sta anche nel silenzio, nello sguardo e nel tempo che ci prendiamo.',
-    approach: 'Ci incontriamo in un luogo tranquillo, su appuntamento. Dopo un breve colloquio stendo le carte e le leggo con te. Puoi fare domande in ogni momento.',
-    outcome: 'Una lettura intensa e personale, con la possibilità di portare a casa appunti scritti.',
-    stats: [
-      { value: '60', label: 'Minuti di ascolto' },
-      { value: '1:1', label: 'Incontro personale' },
-      { value: '100%', label: 'Riservatezza' },
-    ],
-    process: [
-      { title: 'L’appuntamento', body: 'Concordiamo giorno, ora e luogo dell’incontro.' },
-      { title: 'Al tavolo', body: 'Ci sediamo insieme e stendo le carte davanti a te.' },
-      { title: 'La lettura', body: 'Leggiamo le carte e rispondiamo alle tue domande.' },
-    ],
-    views: [
-      { kind: 'speaker', tone: 'ivory', angle: 4, caption: 'Lettura dal vivo a tu per tu', photo: 'drift-ivory' },
-      { kind: 'speaker', tone: 'sage', angle: -6, caption: 'Le carte sul tavolo', photo: 'drift-sage' },
-    ],
-    award: 'Per chi preferisce il contatto di persona',
-  },
-]
-
-export const FEATURED = PROJECTS.filter((p) => p.featured)
-
 // ---------------------------------------------------------------------------
 // Consulti: tariffe, metodo e domande frequenti (pagina /letture).
 // Testi reali da tarotitalia.com/consulti.
@@ -510,9 +265,9 @@ export const SERVICES = [
     items: ['Appuntamento concordato', 'Incontro a tu per tu', 'Appunti da portare a casa'],
   },
   {
-    title: 'Cerchio dell’anno',
-    body: 'Una lettura lunga dedicata all’anno che verrà: dodici carte, dodici mesi, un tema centrale.',
-    items: ['Dodici carte in cerchio', 'Un tema per l’anno', 'Appunti completi'],
+    title: 'Sessione Integrata',
+    body: 'Un’ora e mezza dedicata a rimettere insieme tutti i fili e guardare con respiro al percorso che ti attende.',
+    items: ['Un incontro ampio e approfondito che abbraccia più ambiti della vita', 'Riscontro scritto entro 48 ore su un canale riservato', 'Priorità dei prossimi mesi'],
   },
   {
     title: 'Serate ed eventi',
@@ -530,8 +285,8 @@ export const PROCESS = [
 ]
 
 export const ENGAGEMENTS = [
-  { title: 'Lettura singola', price: '60 min', length: 'Online o dal vivo', body: 'Una lettura uno a uno su una o due domande, con appunti finali.' },
-  { title: 'Cerchio dell’anno', price: '90 min', length: 'Online o dal vivo', body: 'Dodici carte per dodici mesi, con un tema centrale e gli appunti completi.' },
+  { title: 'Consulto Evolutivo Completo', price: '60 min', length: 'Online o dal vivo', body: 'Una lettura uno a uno su una o due domande, con appunti finali.' },
+  { title: 'Sessione Integrata', price: '90 min', length: 'Online o dal vivo', body: 'Un incontro ampio e approfondito che abbraccia più ambiti della vita, con riscontro scritto entro 48 ore.' },
   { title: 'Serata per gruppi', price: 'Su misura', length: 'Fino a 8 persone', body: 'Una serata di tarocchi dal vivo per amiche, feste o piccoli gruppi.' },
 ]
 
@@ -655,3 +410,32 @@ export const BUDGETS = ['Chiamata vocale online', 'Studio a Macerata', 'Non so a
 export const TIMELINES = ['Prima possibile', 'Entro due settimane', 'Entro un mese', 'Sto ancora pensando'] as const
 
 export const CLIENTS_LINE = 'Di questo parliamo durante una lettura: con riservatezza e senza giudizio.'
+
+export type Review = {
+  author: string
+  date: string
+  text: string
+  stars?: number
+}
+
+export const REVIEWS: Review[] = [
+  { author: 'Caterina Ercoli', date: '27 settembre 2026', stars: 5, text: 'Un\'esperienza che ti cambia la prospettiva! ⭐⭐⭐⭐⭐ La lettura è stata di una precisione impressionante: ha colto aspetti della mia situazione che non avevo detto a nessuno. Non si tratta di "prevedere il futuro", ma di un vero e proprio percorso di consapevolezza. La cartomante, Teresa, è fantastica.. di un\'empatia, una dolcezza e una professionalità rare. Mi ha trasmesso una serenità enorme e mi ha dato i consigli giusti per affrontare un momento di grande confusione. Il sito è intuitivo, serio e velocissimo. Consigliatissimo! Grazie di cuore ❤️' },
+  { author: 'Anna Moriconi', date: '30 agosto 2026', stars: 5, text: 'Una professionista attenta e sempre disponibile, la consiglio a chi come me ha scoperto da poco il mondo dei tarocchi :)' },
+  { author: 'zoe di giacomo', date: '10 agosto 2026', stars: 5, text: 'Teresa è una grandissima professionista del mestiere, gentile e disponibile. La consultazione è stata molto interessante e precisa, Teresa nei suoi modi e con la sua voce suave fornisce interpretazioni dettagliate e capaci di guidarti al fin di far quadrare ciò che ti dà pensiero. ☺️' },
+  { author: 'Maureen', date: '14 luglio 2026', stars: 5, text: 'Ho fatto una consulenza con Teresa, mi sono trovata benissimo, lei sa leggere oltre, a livello molto più profondo, scende nel tuo sé interiore, ti aiuta a guardarti dentro e dare una lettura completa della tua vita, ti accompagna in un viaggio di introspezione molto emozionante. Tornerò sicuramente ❤️' },
+  { author: 'Martina Rossetti', date: '11 luglio 2026', stars: 5, text: 'Sei una persona speciale e bravissima unica tvtb' },
+  { author: 'Giuseppina Frassino', date: '4 gennaio 2026', stars: 5, text: 'Bellissima esperienza, grazie!!!' },
+  { author: 'Maria Cristina Lombardo', date: '3 gennaio 2026', stars: 5, text: 'Teresa è stata gentilissima nei miei confronti, pronta ad ascoltarmi e a darmi qualunque risposta io volessi. Mi ha fatta sentire molto a mio agio🥰' },
+  { author: 'Francesca D\'Emma', date: '30 settembre 2025', stars: 5, text: 'Persona seria e competente, le ho dato 5 stelle perché consiglio vivamente un consulto con lei!' },
+  { author: 'Elisa Salutari', date: '2 settembre 2025', stars: 5, text: 'Teresa è una persona meravigliosa. Fin da subito mi sono sentita in sintonia con lei… È empatica, sa ascoltare e soprattutto non ti fa sentire giudicata. Dalle sue letture si percepisce gli anni di esperienza e sa sicuramente darti più strade e più visioni sulla propria situazione. Esperienza sicuramente da rifare 🥰 Teresa è indubbiamente la persona più affidabile anche per chi non ha mai conosciuto il mondo dei tarocchi e ci si vuole interfacciare 🫶🏻' },
+  { author: 'Adela Vasile', date: '30 agosto 2025', stars: 5, text: 'Ho conosciuto Teresa ieri sera, abbiamo iniziato a chiacchierare di questioni sentimentali e lei mi ha proposto di interrogare le carte. Molte cose che lei mi ha detto corrispondevano a quanto mi stesse accadendo e sono tornata a casa con il desiderio di verificare le altre. Sicura tornerò da lei, mi è sembrata molto brava.' },
+  { author: 'Martina Canesin', date: '27 agosto 2025', stars: 5, text: 'Professionalità, umanità e personale tecnicamente ineccepibile.' },
+  { author: 'ELENA ANGELINI', date: '23 agosto 2025', stars: 5, text: 'Con lei mi sono sentita a mio agio: ascolta con attenzione e riesce a leggere i tarocchi con precisione e sensibilità. Le sue parole arrivano con delicatezza, senza giudicare. Un consulto sincero, umano e illuminante in un momento incerto' },
+  { author: 'Fabbrica d\'Ideali', date: '22 agosto 2025', stars: 5, text: 'Ho contattato oggi Teresa per caso e il caso ha voluto che ci incontrassimo proprio oggi! Siamo entrate subito in sintonia e lei è stata molto precisa sulla sua lettura utilizzando diversi metodi! Mi ha ascoltata attentamente e mi ha dato anche consigli su come affrontare le situazioni! Sicuramente da provare 🌸' },
+  { author: 'Ilaria', date: '3 maggio 2025', stars: 5, text: 'Professionista seria e preparata. Molto consigliata.' },
+  { author: 'Silvia Scagnetti', date: '13 aprile 2025', stars: 5, text: 'Seria, profonda, brava. Ti accompagna per mano nel viaggio della tua vita, dei tuoi sentimenti e delle tue emozioni più profonde. Assolutamente la consiglio!!!!' },
+  { author: 'cecilia massetani', date: '10 aprile 2025', stars: 5, text: 'Lettura molto esplicativa, ambiente ed energia accogliente e tranquillo. Esperienza da rifare assolutamente! ❤️✨' },
+  { author: 'Leonardo Sperandini', date: '10 aprile 2025', stars: 5, text: 'Teresa è stata eccezionale! La sua lettura delle carte è stata incredibilmente precisa e dettagliata, dandomi una visione chiara della mia situazione. Ho apprezzato molto la sua professionalità, empatia e capacità di ascolto. Non solo ha interpretato le carte, ma mi ha anche offerto consigli pratici e spunti di riflessione utili. La consiglio vivamente a chi cerca una cartomante seria e competente.' },
+  { author: 'Valentina Sodano', date: '4 febbraio 2025', stars: 5, text: 'Ottima cartomante sia per problemi sentimentali e lavorativi. Disponibile e simpatica. La consiglio vivamente! Grazie Teresa' },
+  { author: 'Laurie Capasso', date: '1 febbraio 2025', stars: 5, text: 'Seria e professionale. Disponibile all\'ascolto e vera. Consiglio!' },
+] as const
