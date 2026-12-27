@@ -37,7 +37,6 @@ export function whatsappBooking(consulto: { title: string; minutes: number; pric
 export const NAV = [
   { label: 'Home', to: '/' },
   { label: 'Letture', to: '/letture' },
-  { label: 'Servizi', to: '/servizi' },
   { label: 'Chi sono', to: '/chi-sono' },
   { label: 'Diario', to: '/diario' },
   { label: 'Contatti', to: '/contatti' },
@@ -274,20 +273,6 @@ export const SERVICES = [
     body: 'Tarocchi dal vivo per gruppi di amiche, feste private o piccoli eventi.',
     items: ['Fino a 8 persone', 'Letture brevi a turno', 'Data da concordare'],
   },
-]
-
-export const PROCESS = [
-  { title: 'Ascolto', weeks: 'Prima dell’incontro', body: 'Mi racconti cosa ti porta qui e quale domanda hai a cuore.' },
-  { title: 'Le carte', weeks: 'Primi minuti', body: 'Mischio e stendo il mazzo, davanti a te o davanti alla webcam.' },
-  { title: 'La lettura', weeks: 'Cuore dell’incontro', body: 'Leggiamo insieme le carte, una per una, senza fretta.' },
-  { title: 'Il dialogo', weeks: 'Sempre', body: 'Fai domande e colleghiamo le carte alla tua vita reale.' },
-  { title: 'Dopo', weeks: 'Quando vuoi', body: 'Porti a casa appunti o consigli pratici da rileggere con calma.' },
-]
-
-export const ENGAGEMENTS = [
-  { title: 'Consulto Evolutivo Completo', price: '60 min', length: 'Online o dal vivo', body: 'Una lettura uno a uno su una o due domande, con appunti finali.' },
-  { title: 'Sessione Integrata', price: '90 min', length: 'Online o dal vivo', body: 'Un incontro ampio e approfondito che abbraccia più ambiti della vita, con riscontro scritto entro 48 ore.' },
-  { title: 'Serata per gruppi', price: 'Su misura', length: 'Fino a 8 persone', body: 'Una serata di tarocchi dal vivo per amiche, feste o piccoli gruppi.' },
 ]
 
 // ---------------------------------------------------------------------------

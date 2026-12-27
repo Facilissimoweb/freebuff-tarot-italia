@@ -1,6 +1,6 @@
-import { ArrowRight, ArrowUpRight, BadgeCheck } from 'lucide-react'
+import { ArrowUpRight, BadgeCheck } from 'lucide-react'
 import { SectionLabel, Stat, Tag } from '../components/Bits'
-import { ArrowLink, ButtonLink } from '../components/Button'
+import { ArrowLink } from '../components/Button'
 import { HeroCarousel } from '../components/HeroCarousel'
 import { ProductRender } from '../components/ProductRender'
 import { Reveal } from '../components/Reveal'
@@ -99,9 +99,6 @@ export function Home() {
                 </li>
               ))}
             </ul>
-            <ButtonLink to="/servizi" variant="outline" className="mt-10" iconRight={<ArrowRight className="size-4" aria-hidden />}>
-              Come lavoro
-            </ButtonLink>
           </div>
         </div>
         <div className="mt-20 grid grid-cols-2 gap-6 md:grid-cols-4">
