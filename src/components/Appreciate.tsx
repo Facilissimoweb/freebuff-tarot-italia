@@ -13,7 +13,7 @@ export function AppreciateButton({ slug, title, variant = 'pill', force }: { slu
     <button
       type="button"
       aria-pressed={on}
-      aria-label={variant === 'icon' ? `Appreciate ${title}` : undefined}
+      aria-label={variant === 'icon' ? `Salva ${title}` : undefined}
       data-force={force}
       onClick={(e) => {
         e.preventDefault()
@@ -29,7 +29,7 @@ export function AppreciateButton({ slug, title, variant = 'pill', force }: { slu
       <motion.span key={String(on)} initial={{ scale: on ? 0.6 : 1 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 500, damping: 18 }} className="inline-flex">
         <Heart className={cx('size-4', on && 'fill-current')} aria-hidden />
       </motion.span>
-      {variant === 'pill' && <span>{on ? 'Appreciated' : 'Appreciate'}</span>}
+      {variant === 'pill' && <span>{on ? 'Salvata' : 'Salva'}</span>}
     </button>
   )
 }

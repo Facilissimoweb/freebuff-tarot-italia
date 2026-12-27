@@ -13,7 +13,7 @@ export function ProjectCard({ project, index, size = 'md', force, className }: {
   const tone = TONES[project.tone]
   return (
     <article className={cx('group relative', className)}>
-      <Link to={`/works/${project.slug}`} data-force={force === 'focus' ? 'focus' : undefined} className="block rounded-[var(--radius-lg)]">
+      <Link to={`/letture/${project.slug}`} data-force={force === 'focus' ? 'focus' : undefined} className="block rounded-[var(--radius-lg)]">
         <div
           className={cx('relative overflow-hidden rounded-[var(--radius-lg)]', size === 'lg' ? 'aspect-[4/3]' : 'aspect-[5/4]')}
           style={{ background: tone.well }}
@@ -53,7 +53,7 @@ export function ProjectRow({ project, index }: { project: Project; index: number
   const tone = TONES[project.tone]
   return (
     <li className="group border-t border-line last:border-b">
-      <Link to={`/works/${project.slug}`} className="grid grid-cols-[3rem_minmax(0,1fr)_auto] items-center gap-4 py-4 md:grid-cols-[4rem_minmax(0,2fr)_minmax(0,1.4fr)_minmax(0,1fr)_4rem_5rem]">
+      <Link to={`/letture/${project.slug}`} className="grid grid-cols-[3rem_minmax(0,1fr)_auto] items-center gap-4 py-4 md:grid-cols-[4rem_minmax(0,2fr)_minmax(0,1.4fr)_minmax(0,1fr)_4rem_5rem]">
         <span className="text-sm text-muted tabular-nums">{pad(index + 1)}</span>
         <span className="font-display text-3xl leading-none transition-transform duration-[var(--duration-base)] group-hover:translate-x-1 md:text-4xl">{project.title.toLowerCase()}</span>
         <span className="hidden text-sm text-muted md:block">{project.client}</span>

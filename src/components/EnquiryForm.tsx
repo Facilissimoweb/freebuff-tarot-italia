@@ -9,11 +9,11 @@ import { Button } from './Button'
 import { Chip } from './Chip'
 import { Field, FormMessage, Input, Select, Textarea } from './Field'
 
-const EMPTY: EnquiryInput = { name: '', email: '', company: '', projectType: '', budget: '', timeline: '', message: '' }
+const EMPTY: EnquiryInput = { name: '', email: '', phone: '', projectType: '', budget: '', timeline: '', message: '' }
 
 /**
- * The new-project enquiry. The draft is saved in this browser as you type and
- * cleared when the Worker accepts it.
+ * La richiesta di lettura. La bozza viene salvata in questo browser mentre
+ * scrivi e cancellata quando il Worker accetta la richiesta.
  */
 export function EnquiryForm({ initialType }: { initialType?: string }) {
   const [draft, setDraft] = useStored<EnquiryInput>(KEYS.enquiryDraft, EMPTY)
@@ -57,7 +57,7 @@ export function EnquiryForm({ initialType }: { initialType?: string }) {
       if (res.fieldErrors) focusFirstError(res.fieldErrors)
       return
     }
-    setStatus({ tone: 'success', text: `Thanks, ${v.name.split(' ')[0]}. Your enquiry reference is ${res.data.reference}. We reply within two working days.` })
+    setStatus({ tone: 'success', text: `Grazie, ${v.name.split(' ')[0]}. Il riferimento della tua richiesta è ${res.data.reference}. Ti rispondo entro due giorni lavorativi.` })
     setDraft(EMPTY)
   }
 
@@ -68,28 +68,28 @@ export function EnquiryForm({ initialType }: { initialType?: string }) {
       <div className="space-y-6">
         <FormMessage tone="success">{status.text}</FormMessage>
         <Button variant="outline" onClick={() => setStatus(null)}>
-          Send another enquiry
+          Invia un’altra richiesta
         </Button>
       </div>
     )
   }
 
   return (
-    <form ref={form} onSubmit={submit} noValidate className="space-y-6" aria-label="New project enquiry">
+    <form ref={form} onSubmit={submit} noValidate className="space-y-6" aria-label="Richiesta di lettura">
       {status && <FormMessage tone="error">{status.text}</FormMessage>}
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Your name" error={errors.name}>
+        <Field label="Il tuo nome" error={errors.name}>
           <Input name="name" autoComplete="name" value={v.name} onChange={(e) => set('name')(e.target.value)} />
         </Field>
         <Field label="Email" error={errors.email}>
           <Input name="email" type="email" autoComplete="email" value={v.email} onChange={(e) => set('email')(e.target.value)} />
         </Field>
-        <Field label="Company" optional error={errors.company}>
-          <Input name="company" autoComplete="organization" value={v.company} onChange={(e) => set('company')(e.target.value)} />
+        <Field label="Telefono" optional error={errors.phone}>
+          <Input name="phone" type="tel" autoComplete="tel" value={v.phone} onChange={(e) => set('phone')(e.target.value)} />
         </Field>
-        <Field label="Project type" error={errors.projectType}>
+        <Field label="Tipo di lettura" error={errors.projectType}>
           <Select name="projectType" value={v.projectType} onChange={(e) => set('projectType')(e.target.value)}>
-            <option value="">Choose one</option>
+            <option value="">Scegli una voce</option>
             {PROJECT_TYPES.map((t) => (
               <option key={t}>{t}</option>
             ))}
@@ -97,7 +97,7 @@ export function EnquiryForm({ initialType }: { initialType?: string }) {
         </Field>
       </div>
       <fieldset aria-describedby={errors.budget ? 'budget-error' : undefined}>
-        <legend className="mb-2 text-sm font-medium">Budget</legend>
+        <legend className="mb-2 text-sm font-medium">Modalità</legend>
         <div className="flex flex-wrap gap-2">
           {BUDGETS.map((b) => (
             <Chip key={b} name="budget" selected={v.budget === b} onClick={() => set('budget')(b)}>
@@ -111,20 +111,20 @@ export function EnquiryForm({ initialType }: { initialType?: string }) {
           </p>
         )}
       </fieldset>
-      <Field label="Timeline" error={errors.timeline}>
+      <Field label="Quando" error={errors.timeline}>
         <Select name="timeline" value={v.timeline} onChange={(e) => set('timeline')(e.target.value)}>
-          <option value="">Choose one</option>
+          <option value="">Scegli una voce</option>
           {TIMELINES.map((t) => (
             <option key={t}>{t}</option>
           ))}
         </Select>
       </Field>
-      <Field label="About the product" hint="What is it, who is it for, and where are you now?" error={errors.message}>
+      <Field label="La tua domanda o il tuo messaggio" hint="Racconta in poche righe cosa ti porta qui. Tutto è riservato." error={errors.message}>
         <Textarea name="message" value={v.message} onChange={(e) => set('message')(e.target.value)} />
       </Field>
       <div className="flex flex-wrap items-center gap-3">
         <Button type="submit" size="lg" loading={busy} iconRight={<ArrowRight className="size-4" aria-hidden />}>
-          Send enquiry
+          Invia richiesta
         </Button>
         {hasDraft && (
           <Button
@@ -135,10 +135,10 @@ export function EnquiryForm({ initialType }: { initialType?: string }) {
               setErrors({})
             }}
           >
-            Clear form
+            Svuota il modulo
           </Button>
         )}
-        <p className="text-xs text-muted">{hasDraft ? 'Your draft is saved in this browser.' : 'We reply within two working days.'}</p>
+        <p className="text-xs text-muted">{hasDraft ? 'La bozza è salvata in questo browser.' : 'Ti rispondo entro due giorni lavorativi.'}</p>
       </div>
     </form>
   )

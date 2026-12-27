@@ -4,8 +4,8 @@ import { ButtonLink } from '../components/Button'
 import { ProductRender } from '../components/ProductRender'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
-export function NotFound({ what = 'page' }: { what?: string }) {
-  useDocumentTitle('Not found')
+export function NotFound({ what = 'pagina' }: { what?: string }) {
+  useDocumentTitle('Non trovata')
   return (
     <section className="container-page flex min-h-[80svh] flex-col justify-end pt-28 pb-6">
       <div className="mx-auto h-64 w-full max-w-2xl md:h-80" aria-hidden>
@@ -13,17 +13,17 @@ export function NotFound({ what = 'page' }: { what?: string }) {
       </div>
       <div className="mt-10 grid gap-6 md:grid-cols-2 md:items-end">
         <h1 className="font-display text-hero">
-          <span className="block">four oh</span>
-          <span className="block">four</span>
+          <span className="block">quattro</span>
+          <span className="block">zero quattro</span>
         </h1>
         <div className="space-y-5 md:pb-3">
-          <p className="max-w-xs text-[15px] leading-snug font-medium">This {what} has been turned upside down, or it never left the sketchbook.</p>
+          <p className="max-w-xs text-[15px] leading-snug font-medium">Questa {what} è capovolta, oppure non è mai uscita dal mazzo.</p>
           <div className="flex flex-wrap gap-3">
             <ButtonLink to="/" iconRight={<ArrowRight className="size-4" aria-hidden />}>
-              Back home
+              Torna alla home
             </ButtonLink>
-            <ButtonLink to="/works" variant="outline">
-              See the works
+            <ButtonLink to="/letture" variant="outline">
+              Vedi le letture
             </ButtonLink>
           </div>
         </div>

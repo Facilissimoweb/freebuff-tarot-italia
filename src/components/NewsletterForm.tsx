@@ -7,7 +7,7 @@ import { validateSubscribe } from '../shared/validation'
 import { Button } from './Button'
 import { Field, FormMessage, Input } from './Field'
 
-/** The studio notes signup in the footer. Remembers a successful signup. */
+/** Iscrizione alle novità nel piè di pagina. Ricorda un'iscrizione riuscita. */
 export function NewsletterForm() {
   const [subscribed, setSubscribed] = useStored<string | null>(KEYS.subscribed, null)
   const [email, setEmail] = useState('')
@@ -30,20 +30,20 @@ export function NewsletterForm() {
   if (subscribed) {
     return (
       <FormMessage tone="success">
-        Thanks. Studio notes will go to {subscribed}.{' '}
+        Grazie. Le novità arriveranno a {subscribed}.{' '}
         <button type="button" className="link-underline min-h-10 font-medium underline-offset-2" onClick={() => setSubscribed(null)}>
-          Use another address
+          Usa un altro indirizzo
         </button>
       </FormMessage>
     )
   }
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-3 sm:flex-row sm:items-start">
-      <Field label="Email for studio notes" error={error} className="flex-1">
-        <Input type="email" autoComplete="email" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} />
+      <Field label="Email per le novità" error={error} className="flex-1">
+        <Input type="email" autoComplete="email" placeholder="nome@esempio.it" value={email} onChange={(e) => setEmail(e.target.value)} />
       </Field>
       <Button type="submit" loading={busy} iconRight={<ArrowRight className="size-4" aria-hidden />} className="sm:mt-[26px]">
-        Subscribe
+        Iscriviti
       </Button>
     </form>
   )

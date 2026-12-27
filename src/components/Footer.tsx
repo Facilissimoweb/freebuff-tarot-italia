@@ -10,19 +10,19 @@ export function Footer() {
       <div className="container-page grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)]">
         <div className="max-w-md md:col-span-2 lg:col-span-1">
           <p className="font-display text-5xl leading-[0.85]">
-            have a product
+            hai una domanda
             <br />
-            in mind?
+            da fare alle carte?
           </p>
-          <ArrowLink to="/contact" className="mt-5">
-            Start a project
+          <ArrowLink to="/contatti" className="mt-5">
+            Prenota una lettura
           </ArrowLink>
           <div className="mt-8">
             <NewsletterForm />
           </div>
         </div>
-        <nav aria-label="Footer">
-          <p className="mb-3 text-sm text-muted">Site</p>
+        <nav aria-label="Piè di pagina">
+          <p className="mb-3 text-sm text-muted">Sito</p>
           <ul className="grid grid-cols-2 gap-x-6">
             {NAV.map((n) => (
               <li key={n.to}>
@@ -33,13 +33,13 @@ export function Footer() {
             ))}
             <li>
               <Link to="/styleguide" className="link-underline inline-flex min-h-10 min-w-10 items-center text-sm">
-                Style guide
+                Guida di stile
               </Link>
             </li>
           </ul>
         </nav>
         <div className="text-sm">
-          <p className="mb-3 text-muted">Studio</p>
+          <p className="mb-3 text-muted">Contatti</p>
           <address className="not-italic leading-relaxed">
             {SITE.address.map((l) => (
               <span key={l} className="block">
@@ -50,6 +50,14 @@ export function Footer() {
           <a href={`mailto:${SITE.email}`} className="link-underline mt-3 inline-flex min-h-10 items-center">
             {SITE.email}
           </a>
+          <div className="mt-1 flex flex-wrap gap-x-5">
+            <a href={`tel:${SITE.phone.replace(/\s/g, '')}`} className="link-underline inline-flex min-h-10 items-center">
+              {SITE.phone}
+            </a>
+            <a href={SITE.whatsapp} target="_blank" rel="noreferrer" className="link-underline inline-flex min-h-10 items-center">
+              WhatsApp
+            </a>
+          </div>
           <ul className="mt-2 flex flex-wrap gap-x-5">
             {SITE.socials.map((s) => (
               <li key={s.label}>
@@ -63,9 +71,9 @@ export function Footer() {
       </div>
       <div className="container-page flex flex-wrap items-center justify-between gap-2 border-t border-line py-5 text-xs text-muted">
         <p>
-          © {new Date().getFullYear()} {SITE.name}. All products shown are studio concepts.
+          © {new Date().getFullYear()} {SITE.name}. Maria Teresa Rogani, lettrice di tarocchi.
         </p>
-        <p>{SITE.city}, the Netherlands</p>
+        <p>Letture online e dal vivo, {SITE.city}</p>
       </div>
     </footer>
   )

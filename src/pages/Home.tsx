@@ -18,12 +18,12 @@ export function Home() {
       <section className="container-page pt-24 md:pt-32" aria-labelledby="selected-title">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <SectionLabel index="01">Selected works</SectionLabel>
+            <SectionLabel index="01">Letture in evidenza</SectionLabel>
             <h2 id="selected-title" className="font-display mt-4 text-5xl leading-[0.9] md:text-7xl">
-              recent products
+              le mie letture
             </h2>
           </div>
-          <ArrowLink to="/works">All {PROJECTS.length} projects</ArrowLink>
+          <ArrowLink to="/letture">Tutte le {PROJECTS.length} letture</ArrowLink>
         </div>
         <div className="grid gap-x-6 gap-y-12 md:grid-cols-2">
           {selected.map((p, i) => (
@@ -37,7 +37,7 @@ export function Home() {
       <section className="container-page pt-24 md:pt-32" aria-labelledby="studio-title">
         <div className="grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
           <div>
-            <SectionLabel index="02">Studio</SectionLabel>
+            <SectionLabel index="02">Chi sono</SectionLabel>
             <h2 id="studio-title" className="font-display mt-4 text-5xl leading-[0.9] text-balance md:text-6xl">
               {ABOUT.headline.toLowerCase()}
             </h2>
@@ -52,8 +52,8 @@ export function Home() {
                 </li>
               ))}
             </ul>
-            <ButtonLink to="/services" variant="outline" className="mt-10" iconRight={<ArrowRight className="size-4" aria-hidden />}>
-              How we work
+            <ButtonLink to="/servizi" variant="outline" className="mt-10" iconRight={<ArrowRight className="size-4" aria-hidden />}>
+              Come lavoro
             </ButtonLink>
           </div>
         </div>

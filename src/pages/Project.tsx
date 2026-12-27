@@ -18,16 +18,16 @@ export function ProjectPage() {
   const index = PROJECTS.findIndex((p) => p.slug === slug)
   const project = PROJECTS[index]
   const [viewer, setViewer] = useState<number | null>(null)
-  useDocumentTitle(project?.title ?? 'Project not found')
-  if (!project) return <NotFound what="project" />
+  useDocumentTitle(project?.title ?? 'Lettura non trovata')
+  if (!project) return <NotFound what="lettura" />
   const next = PROJECTS[(index + 1) % PROJECTS.length]
   const tone = TONES[project.tone]
 
   return (
     <article>
       <header className="container-page pt-24 md:pt-28">
-        <Link to="/works" className="link-underline inline-flex min-h-10 items-center gap-1.5 text-sm text-muted hover:text-ink">
-          <ArrowLeft className="size-4" aria-hidden /> All works
+        <Link to="/letture" className="link-underline inline-flex min-h-10 items-center gap-1.5 text-sm text-muted hover:text-ink">
+          <ArrowLeft className="size-4" aria-hidden /> Tutte le letture
         </Link>
         <div className="relative mt-4 aspect-[4/3] overflow-hidden rounded-[var(--radius-xl)] md:aspect-[16/8]" style={{ background: tone.well }}>
           <div className="absolute inset-[6%] animate-float">
@@ -57,23 +57,23 @@ export function ProjectPage() {
         </div>
       </header>
 
-      <section className="container-page mt-20 grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]" aria-label="Overview">
+      <section className="container-page mt-20 grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]" aria-label="Panoramica">
         <SpecList
           items={[
-            { label: 'Client', value: project.client },
-            { label: 'Year', value: project.year },
-            { label: 'Duration', value: project.duration },
-            { label: 'Our role', value: project.role.join(', ') },
-            { label: 'Materials', value: project.materials.join(', ') },
+            { label: 'Modalità', value: project.client },
+            { label: 'Durata', value: project.year },
+            { label: 'Cosa include', value: project.role.join(', ') },
+            { label: 'Mazzi e strumenti', value: project.materials.join(', ') },
+            { label: 'Quando', value: project.duration },
           ]}
         />
         <div className="space-y-10">
           <p className="text-2xl leading-snug tracking-[-0.015em]">{project.summary}</p>
           {(
             [
-              ['The brief', project.challenge],
-              ['Our approach', project.approach],
-              ['The result', project.outcome],
+              ['La domanda', project.challenge],
+              ['Come si svolge', project.approach],
+              ['Cosa porti a casa', project.outcome],
             ] as const
           ).map(([title, body], i) => (
             <Reveal key={title}>
@@ -86,7 +86,7 @@ export function ProjectPage() {
 
       <section className="container-page mt-20" aria-labelledby="gallery-title">
         <h2 id="gallery-title" className="sr-only">
-          Gallery
+          Galleria
         </h2>
         <div className="grid gap-6 md:grid-cols-2">
           {project.views.map((v, i) => (
@@ -98,7 +98,7 @@ export function ProjectPage() {
                   className="group relative block aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-lg)] md:aspect-auto md:h-[min(56vw,560px)]"
                   style={{ background: TONES[v.tone].well }}
                 >
-                  <span className="sr-only">{`Open image: ${v.caption}`}</span>
+                  <span className="sr-only">{`Apri immagine: ${v.caption}`}</span>
                   <div className="absolute inset-[10%] transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out-soft)] group-hover:scale-[1.03]">
                     <ProductRender kind={v.kind} tone={v.tone} angle={v.angle} mark={project.mark} photo={v.photo} />
                   </div>
@@ -114,9 +114,9 @@ export function ProjectPage() {
       </section>
 
       <section className="container-page mt-20" aria-labelledby="process-title">
-        <SectionLabel>Process</SectionLabel>
+        <SectionLabel>Il percorso</SectionLabel>
         <h2 id="process-title" className="sr-only">
-          Process
+          Il percorso
         </h2>
         <ol className="mt-6 grid gap-6 md:grid-cols-3">
           {project.process.map((s, i) => (
@@ -134,10 +134,10 @@ export function ProjectPage() {
         </div>
       </section>
 
-      <nav aria-label="Next project" className="container-page mt-24">
-        <Link to={`/works/${next.slug}`} className="group grid items-center gap-6 rounded-[var(--radius-xl)] p-6 transition-colors md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:p-10" style={{ background: TONES[next.tone].well }}>
+      <nav aria-label="Prossima lettura" className="container-page mt-24">
+        <Link to={`/letture/${next.slug}`} className="group grid items-center gap-6 rounded-[var(--radius-xl)] p-6 transition-colors md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:p-10" style={{ background: TONES[next.tone].well }}>
           <div>
-            <p className="text-sm text-muted">Next project</p>
+            <p className="text-sm text-muted">Prossima lettura</p>
             <p className="font-display mt-2 text-6xl leading-none md:text-8xl">{next.title.toLowerCase()}</p>
             <p className="mt-3 inline-flex items-center gap-2 text-sm font-medium">
               {next.client} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
@@ -148,8 +148,8 @@ export function ProjectPage() {
           </div>
         </Link>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-          <ArrowLink to="/works">Back to all works</ArrowLink>
-          <ButtonLink to={`/contact?type=${encodeURIComponent('New product')}`}>Start a similar project</ButtonLink>
+          <ArrowLink to="/letture">Torna a tutte le letture</ArrowLink>
+          <ButtonLink to={`/contatti?type=${encodeURIComponent('Lettura generale')}`}>Prenota una lettura</ButtonLink>
         </div>
       </nav>
 

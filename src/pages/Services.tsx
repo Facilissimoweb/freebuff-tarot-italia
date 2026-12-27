@@ -9,15 +9,15 @@ import { pad } from '../lib/format'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function Services() {
-  useDocumentTitle('Services')
+  useDocumentTitle('Servizi')
   return (
     <>
       <PageHeader
-        eyebrow="Services"
-        title="from first sketch to factory floor"
+        eyebrow="Servizi"
+        title="dalle carte alla chiarezza"
         intro={
           <>
-            <p>One small senior team for the whole product, so nothing gets lost between design and manufacture.</p>
+            <p>Un incontro uno a uno, online o dal vivo, per fare chiarezza su una domanda o su un momento della vita.</p>
             <Tag tone="teal" className="mt-4">
               {SITE.availability}
             </Tag>
@@ -25,7 +25,7 @@ export function Services() {
         }
       />
 
-      <section className="container-page" aria-label="What we do">
+      <section className="container-page" aria-label="Cosa offro">
         <ul className="grid gap-px overflow-hidden rounded-[var(--radius-xl)] border border-line bg-line md:grid-cols-2">
           {SERVICES.map((s, i) => (
             <li key={s.title} className="bg-paper p-6 md:p-10">
@@ -46,9 +46,9 @@ export function Services() {
       </section>
 
       <section className="container-page mt-24" aria-labelledby="process-title">
-        <SectionLabel>Process</SectionLabel>
+        <SectionLabel>Il percorso</SectionLabel>
         <h2 id="process-title" className="font-display mt-4 text-5xl leading-[0.9] md:text-7xl">
-          five stages
+          cinque passi
         </h2>
         <ol className="mt-10 grid gap-4 md:grid-cols-5">
           {PROCESS.map((p, i) => (
@@ -65,9 +65,9 @@ export function Services() {
       <section className="container-page mt-24" aria-labelledby="engage-title">
         <div className="grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <div>
-            <SectionLabel>Ways to work together</SectionLabel>
+            <SectionLabel>Come prenotare</SectionLabel>
             <h2 id="engage-title" className="font-display mt-4 text-5xl leading-[0.9]">
-              engagements
+              incontri
             </h2>
             <div className="mt-8 hidden h-56 md:block">
               <ProductRender kind="dial" tone="ivory" angle={-6} photo="tern-ivory" />
@@ -80,8 +80,8 @@ export function Services() {
                 <p className="text-sm text-muted">{e.length}</p>
                 <p className="font-display mt-8 text-4xl">{e.price}</p>
                 <p className="mt-3 flex-1 text-sm text-muted">{e.body}</p>
-                <ButtonLink to={`/contact?type=${encodeURIComponent(e.title === 'Sprint' ? 'CMF study' : 'New product')}`} variant="outline" size="sm" className="mt-6 self-start" iconRight={<ArrowRight className="size-4" aria-hidden />}>
-                  Enquire
+                <ButtonLink to={`/contatti?type=${encodeURIComponent(e.title === 'Lettura singola' ? 'Lettura generale' : 'Non so ancora')}`} variant="outline" size="sm" className="mt-6 self-start" iconRight={<ArrowRight className="size-4" aria-hidden />}>
+                  Richiedi
                 </ButtonLink>
               </li>
             ))}

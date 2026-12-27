@@ -18,34 +18,47 @@ import { PROJECTS, TONES, type RenderKind, type ToneKey } from '../data'
 import { cx } from '../lib/cx'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
-// Mirrors @theme in src/styles.css.
+// Rispecchia @theme in src/styles.css.
 const COLORS = [
-  { name: 'Paper', token: '--color-paper', hex: '#f5f5f3', use: 'Page background' },
-  { name: 'Surface', token: '--color-surface', hex: '#ffffff', use: 'Cards, inputs' },
-  { name: 'Mist', token: '--color-mist', hex: '#ebebe8', use: 'Image wells, neutral tags, hover fill' },
-  { name: 'Line', token: '--color-line', hex: '#e1e1dd', use: 'Hairlines' },
-  { name: 'Line strong', token: '--color-line-strong', hex: '#c6c6c0', use: 'Control borders' },
-  { name: 'Ink', token: '--color-ink', hex: '#17181b', use: 'Text, the name, solid buttons' },
-  { name: 'Ink 2', token: '--color-ink-2', hex: '#2c2d31', use: 'Solid button hover' },
-  { name: 'Muted', token: '--color-muted', hex: '#5d5e63', use: 'Secondary text (AA on paper)' },
-  { name: 'Faint', token: '--color-faint', hex: '#9a9a9f', use: 'Placeholders, idle dots; never body text' },
-  { name: 'Teal', token: '--color-teal', hex: '#8db3bc', use: 'Brand fill, renders; never text' },
-  { name: 'Teal deep', token: '--color-teal-deep', hex: '#3a6570', use: 'Focus ring, accent text' },
-  { name: 'Teal soft', token: '--color-teal-soft', hex: '#e3edef', use: 'Accent tag, selection' },
-  { name: 'Success', token: '--color-success', hex: '#2d6a4f', use: 'Confirmations' },
-  { name: 'Danger', token: '--color-danger', hex: '#b0392c', use: 'Errors' },
-  { name: 'Scrim', token: '--color-scrim', hex: '#0e0f11', use: 'Behind the menu drawer' },
+  { name: 'Carta', token: '--color-paper', hex: '#f5f5f3', use: 'Sfondo della pagina' },
+  { name: 'Superficie', token: '--color-surface', hex: '#ffffff', use: 'Schede, campi' },
+  { name: 'Foschia', token: '--color-mist', hex: '#ebebe8', use: 'Fondi immagine, etichette neutre' },
+  { name: 'Linea', token: '--color-line', hex: '#e1e1dd', use: 'Fili sottili' },
+  { name: 'Linea forte', token: '--color-line-strong', hex: '#c6c6c0', use: 'Bordi dei controlli' },
+  { name: 'Inchiostro', token: '--color-ink', hex: '#17181b', use: 'Testo, il nome, bottoni pieni' },
+  { name: 'Inchiostro 2', token: '--color-ink-2', hex: '#2c2d31', use: 'Passa sul bottone pieno' },
+  { name: 'Tenue', token: '--color-muted', hex: '#5d5e63', use: 'Testo secondario (AA su carta)' },
+  { name: 'Sbiadito', token: '--color-faint', hex: '#9a9a9f', use: 'Segnaposto, puntini a riposo' },
+  { name: 'Verde acqua', token: '--color-teal', hex: '#8db3bc', use: 'Colore di marca, disegni' },
+  { name: 'Verde acqua scuro', token: '--color-teal-deep', hex: '#3a6570', use: 'Anello di focus, testo d’accento' },
+  { name: 'Verde acqua chiaro', token: '--color-teal-soft', hex: '#e3edef', use: 'Etichetta d’accento, selezione' },
+  { name: 'Successo', token: '--color-success', hex: '#2d6a4f', use: 'Conferme' },
+  { name: 'Pericolo', token: '--color-danger', hex: '#b0392c', use: 'Errori' },
+  { name: 'Velo', token: '--color-scrim', hex: '#0e0f11', use: 'Dietro il menu a cassetto' },
 ]
 
 const TYPE = [
-  { name: 'Hero', cls: 'font-display text-hero', spec: 'Inter Tight 600, clamp(68px, 9.6vw, 172px), 0.8, -0.065em', sample: 'ardo' },
-  { name: 'Display', cls: 'font-display text-display', spec: 'Inter Tight 600, clamp(48px, 4.6vw, 96px), 0.92', sample: 'recent products' },
-  { name: 'Title', cls: 'text-3xl font-semibold tracking-[-0.04em]', spec: '30px 600, -0.04em', sample: 'Industrial design' },
-  { name: 'Lead', cls: 'text-2xl leading-snug tracking-[-0.015em]', spec: '24px 400, 1.375', sample: 'A charger that sits on the desk like a stone.' },
-  { name: 'Body', cls: 'text-base', spec: '16px 400, 1.55', sample: 'We stay through tooling, so the product you approved is the product that ships.' },
-  { name: 'Intro', cls: 'text-[15px] leading-[1.3] font-medium tracking-[-0.01em]', spec: '15px 500, 1.3', sample: 'Independent industrial design studio in Rotterdam.' },
-  { name: 'Small', cls: 'text-sm text-muted', spec: '14px 400 muted', sample: 'Kessel Audio, audio' },
-  { name: 'Nav', cls: 'text-[13px] text-muted', spec: '13px 400 muted', sample: 'Home  Works  About  Contact' },
+  { name: 'Hero', cls: 'font-display text-hero', spec: 'Inter Tight 600, clamp(68px, 9.6vw, 172px), 0.8, -0.065em', sample: 'tarot' },
+  { name: 'Display', cls: 'font-display text-display', spec: 'Inter Tight 600, clamp(48px, 4.6vw, 96px), 0.92', sample: 'le mie letture' },
+  { name: 'Titolo', cls: 'text-3xl font-semibold tracking-[-0.04em]', spec: '30px 600, -0.04em', sample: 'Lettura generale' },
+  { name: 'Guida', cls: 'text-2xl leading-snug tracking-[-0.015em]', spec: '24px 400, 1.375', sample: 'Una fotografia del momento che stai vivendo.' },
+  { name: 'Testo', cls: 'text-base', spec: '16px 400, 1.55', sample: 'Le carte aiutano a vedere con chiarezza quello che già senti.' },
+  { name: 'Introduzione', cls: 'text-[15px] leading-[1.3] font-medium tracking-[-0.01em]', spec: '15px 500, 1.3', sample: 'Letture di tarocchi online e dal vivo con Maria Teresa Rogani.' },
+  { name: 'Piccolo', cls: 'text-sm text-muted', spec: '14px 400 tenue', sample: 'Lettura generale, crescita personale' },
+  { name: 'Menu', cls: 'text-[13px] text-muted', spec: '13px 400 tenue', sample: 'Home  Letture  Chi sono  Contatti' },
+]
+
+const SECTIONS = [
+  { id: 'colour', label: 'Colori' },
+  { id: 'type', label: 'Tipografia' },
+  { id: 'space', label: 'Spazio' },
+  { id: 'motion', label: 'Movimento' },
+  { id: 'buttons', label: 'Bottoni' },
+  { id: 'forms', label: 'Moduli' },
+  { id: 'controls', label: 'Controlli' },
+  { id: 'content', label: 'Contenuti' },
+  { id: 'renders', label: 'Disegni' },
+  { id: 'overlays', label: 'Sovrapposizioni' },
 ]
 
 const SPACING = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128]
@@ -63,11 +76,11 @@ const SHADOWS = [
   { name: 'focus', v: 'var(--shadow-focus)' },
 ]
 const MOTION = [
-  { name: 'fast', token: '--duration-fast', v: '160ms', use: 'Hover, press' },
-  { name: 'base', token: '--duration-base', v: '280ms', use: 'Underlines, dots' },
-  { name: 'slow', token: '--duration-slow', v: '700ms', use: 'Reveals, card zoom' },
-  { name: 'slide', token: '--duration-slide', v: '1100ms', use: 'Hero slide change' },
-  { name: 'float', token: '--duration-float', v: '7s', use: 'Idle float of renders' },
+  { name: 'fast', token: '--duration-fast', v: '160ms', use: 'Passa, pressione' },
+  { name: 'base', token: '--duration-base', v: '280ms', use: 'Sottolineature, puntini' },
+  { name: 'slow', token: '--duration-slow', v: '700ms', use: 'Rivelazioni, zoom' },
+  { name: 'slide', token: '--duration-slide', v: '1100ms', use: 'Cambio schermata' },
+  { name: 'float', token: '--duration-float', v: '7s', use: 'Fluttuare a riposo' },
 ]
 const STATES: (Force | undefined | 'disabled')[] = [undefined, 'hover', 'focus', 'pressed', 'disabled']
 const stateName = (s: Force | undefined | 'disabled') => s ?? 'default'
@@ -105,7 +118,7 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 }
 
 export function Styleguide() {
-  useDocumentTitle('Style guide')
+  useDocumentTitle('Guida di stile')
   const toast = useToast()
   const [replay, setReplay] = useState(0)
   const [seg, setSeg] = useState<'grid' | 'list'>('grid')
@@ -117,17 +130,17 @@ export function Styleguide() {
 
   return (
     <>
-      <PageHeader eyebrow="Design system" title="style guide" intro="Tokens and components, drawn by the same code the site uses. Hover, focus and pressed states are pinned so you can compare them." />
+      <PageHeader eyebrow="Sistema di design" title="guida di stile" intro="Colori e componenti, disegnati dallo stesso codice che usa il sito. Gli stati di passaggio, focus e pressione sono fissi per confrontarli." />
       <div className="container-page">
-        <nav aria-label="Style guide sections" className="mb-4 flex flex-wrap gap-2">
-          {['colour', 'type', 'space', 'motion', 'buttons', 'forms', 'controls', 'content', 'renders', 'overlays'].map((s) => (
-            <a key={s} href={`#${s}`} className="inline-flex h-10 items-center rounded-full border border-line-strong px-4 text-[13px] font-medium hover:border-ink">
-              {s[0].toUpperCase() + s.slice(1)}
+        <nav aria-label="Sezioni della guida" className="mb-4 flex flex-wrap gap-2">
+          {SECTIONS.map((s) => (
+            <a key={s.id} href={`#${s.id}`} className="inline-flex h-10 items-center rounded-full border border-line-strong px-4 text-[13px] font-medium hover:border-ink">
+              {s.label}
             </a>
           ))}
         </nav>
 
-        <Section id="colour" title="colour">
+        <Section id="colour" title="colori">
           <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {COLORS.map((c) => {
               const onPaper = contrast(c.hex, '#f5f5f3')
@@ -138,13 +151,13 @@ export function Styleguide() {
                     <p className="text-sm font-semibold">{c.name}</p>
                     <p className="font-mono text-muted">{c.hex}</p>
                     <p className="mt-1 text-muted">{c.use}</p>
-                    <p className="mt-1 text-muted tabular-nums">{onPaper.toFixed(1)}:1 on paper</p>
+                    <p className="mt-1 text-muted tabular-nums">{onPaper.toFixed(1)}:1 su carta</p>
                   </div>
                 </li>
               )
             })}
           </ul>
-          <h3 className="mt-10 mb-4 text-lg font-semibold">Render palettes</h3>
+          <h3 className="mt-10 mb-4 text-lg font-semibold">Palette dei disegni</h3>
           <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
             {(Object.keys(TONES) as ToneKey[]).map((k) => (
               <li key={k} className="rounded-[var(--radius-md)] border border-line bg-surface p-3 text-xs">
@@ -160,8 +173,8 @@ export function Styleguide() {
           </ul>
         </Section>
 
-        <Section id="type" title="type">
-          <p className="mb-6 text-sm text-muted">One family, Inter Tight, from Google Fonts. Display sizes are lowercase with very tight tracking.</p>
+        <Section id="type" title="tipografia">
+          <p className="mb-6 text-sm text-muted">Un solo carattere, Inter Tight, da Google Fonts. I titoli grandi sono in minuscolo con spaziatura molto stretta.</p>
           <div className="divide-y divide-line">
             {TYPE.map((t) => (
               <div key={t.name} className="grid gap-2 py-5 md:grid-cols-[12rem_minmax(0,1fr)] md:items-baseline">
@@ -175,8 +188,8 @@ export function Styleguide() {
           </div>
         </Section>
 
-        <Section id="space" title="space, radii, shadows">
-          <h3 className="mb-4 text-lg font-semibold">Spacing (px)</h3>
+        <Section id="space" title="spazio, angoli, ombre">
+          <h3 className="mb-4 text-lg font-semibold">Spaziatura (px)</h3>
           <ul className="flex flex-wrap items-end gap-4">
             {SPACING.map((s) => (
               <li key={s} className="flex flex-col items-center gap-2 text-xs text-muted">
@@ -185,7 +198,7 @@ export function Styleguide() {
               </li>
             ))}
           </ul>
-          <h3 className="mt-10 mb-4 text-lg font-semibold">Radii (squircle corners)</h3>
+          <h3 className="mt-10 mb-4 text-lg font-semibold">Angoli</h3>
           <ul className="flex flex-wrap gap-4">
             {RADII.map((r) => (
               <li key={r.name} className="flex flex-col items-center gap-2 text-xs text-muted">
@@ -194,7 +207,7 @@ export function Styleguide() {
               </li>
             ))}
           </ul>
-          <h3 className="mt-10 mb-4 text-lg font-semibold">Shadows</h3>
+          <h3 className="mt-10 mb-4 text-lg font-semibold">Ombre</h3>
           <ul className="flex flex-wrap gap-6">
             {SHADOWS.map((s) => (
               <li key={s.name} className="flex flex-col items-center gap-3 text-xs text-muted">
@@ -205,7 +218,7 @@ export function Styleguide() {
           </ul>
         </Section>
 
-        <Section id="motion" title="motion">
+        <Section id="motion" title="movimento">
           <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <ul className="divide-y divide-line border-y border-line text-sm">
               {MOTION.map((m) => (
@@ -215,12 +228,12 @@ export function Styleguide() {
                   <span className="text-muted">{m.use}</span>
                 </li>
               ))}
-              <li className="py-2.5 text-muted">Easing: out-soft cubic-bezier(0.22, 1, 0.36, 1). Reduced motion turns off the float, slides and reveals.</li>
+              <li className="py-2.5 text-muted">Curva: out-soft cubic-bezier(0.22, 1, 0.36, 1). Con il movimento ridotto attivo, oscillazioni e rivelazioni si spengono.</li>
             </ul>
             <div>
               <div className="flex h-48 items-center justify-center gap-6 overflow-hidden rounded-[var(--radius-lg)] bg-mist" key={replay}>
                 <motion.p className="font-display text-6xl" initial={{ opacity: 0, y: '40%' }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
-                  ardo
+                  tarot
                 </motion.p>
                 <motion.div className="h-28 w-40" initial={{ opacity: 0, x: '20%', rotate: 4 }} animate={{ opacity: 1, x: 0, rotate: 0 }} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}>
                   <div className="h-full w-full animate-float">
@@ -229,13 +242,13 @@ export function Styleguide() {
                 </motion.div>
               </div>
               <Button variant="outline" size="sm" className="mt-4" onClick={() => setReplay((r) => r + 1)}>
-                Replay motion
+                Riproduci il movimento
               </Button>
             </div>
           </div>
         </Section>
 
-        <Section id="buttons" title="buttons and links">
+        <Section id="buttons" title="bottoni e link">
           {variants.map((v) => (
             <Row key={v} label={v}>
               {STATES.map((s) => (
@@ -244,29 +257,29 @@ export function Styleguide() {
                 </Button>
               ))}
               <Button variant={v} loading>
-                Loading
+                Attesa
               </Button>
             </Row>
           ))}
-          <Row label="light, on ink">
+          <Row label="chiaro, su inchiostro">
             <div className="flex gap-3 rounded-[var(--radius-md)] bg-ink p-3">
-              <Button variant="light">Default</Button>
+              <Button variant="light">Base</Button>
               <Button variant="light" force="hover">
-                Hover
+                Passa
               </Button>
             </div>
           </Row>
-          <Row label="sizes">
+          <Row label="misure">
             {sizes.map((s) => (
               <Button key={s} size={s} iconRight={<ArrowRight className="size-4" aria-hidden />}>
-                Size {s}
+                Misura {s}
               </Button>
             ))}
-            <ButtonLink to="/contact" variant="outline">
-              Button as link
+            <ButtonLink to="/contatti" variant="outline">
+              Bottone come link
             </ButtonLink>
           </Row>
-          <Row label="icon button">
+          <Row label="bottone icona">
             {(['outline', 'ghost', 'solid'] as const).map((t) =>
               STATES.slice(0, 4).map((s) => (
                 <IconButton key={t + stateName(s)} tone={t} force={s as Force | undefined} aria-label={`${t} ${stateName(s)}`}>
@@ -274,98 +287,98 @@ export function Styleguide() {
                 </IconButton>
               )),
             )}
-            <IconButton aria-label="Disabled" disabled>
+            <IconButton aria-label="Disabilitato" disabled>
               <Mail className="size-4" aria-hidden />
             </IconButton>
           </Row>
-          <Row label="arrow link">
-            <ArrowLink to="/works">Default</ArrowLink>
-            <ArrowLink to="/works" force="hover">
-              Hover
+          <Row label="link con freccia">
+            <ArrowLink to="/letture">Base</ArrowLink>
+            <ArrowLink to="/letture" force="hover">
+              Passa
             </ArrowLink>
-            <ArrowLink to="/works" force="focus">
+            <ArrowLink to="/letture" force="focus">
               Focus
             </ArrowLink>
           </Row>
-          <Row label="appreciate">
+          <Row label="salva">
             <AppreciateButton slug="styleguide-demo" title="Demo" />
             <AppreciateButton slug="styleguide-demo-2" title="Demo" force="hover" />
             <AppreciateButton slug="styleguide-demo" title="Demo" variant="icon" />
           </Row>
         </Section>
 
-        <Section id="forms" title="forms">
+        <Section id="forms" title="moduli">
           <div className="grid gap-6 md:grid-cols-3">
-            <Field label="Default">
-              <Input placeholder="you@company.com" />
+            <Field label="Base">
+              <Input placeholder="nome@esempio.it" />
             </Field>
-            <Field label="Hover">
-              <Input force="hover" placeholder="you@company.com" />
+            <Field label="Passa">
+              <Input force="hover" placeholder="nome@esempio.it" />
             </Field>
             <Field label="Focus">
-              <Input force="focus" defaultValue="jona@" />
+              <Input force="focus" defaultValue="maria@" />
             </Field>
-            <Field label="With hint" hint="We reply within two working days.">
-              <Input defaultValue="Halden Devices" />
+            <Field label="Con suggerimento" hint="Ti rispondo entro due giorni lavorativi.">
+              <Input defaultValue="Maria Teresa Rogani" />
             </Field>
-            <Field label="Error" error="Enter a valid email address.">
-              <Input defaultValue="jona@studio" />
+            <Field label="Errore" error="Inserisci un indirizzo email valido.">
+              <Input defaultValue="maria@esempio" />
             </Field>
-            <Field label="Disabled">
-              <Input disabled defaultValue="Not editable" />
+            <Field label="Disabilitato">
+              <Input disabled defaultValue="Non modificabile" />
             </Field>
-            <Field label="Select" optional>
+            <Field label="Menu a tendina" optional>
               <Select defaultValue="">
-                <option value="">Choose one</option>
-                <option>New product</option>
+                <option value="">Scegli una voce</option>
+                <option>Lettura generale</option>
               </Select>
             </Field>
-            <Field label="Textarea" className="md:col-span-2">
-              <Textarea placeholder="What is it, who is it for?" />
+            <Field label="Area di testo" className="md:col-span-2">
+              <Textarea placeholder="Racconta in poche righe cosa ti porta qui." />
             </Field>
           </div>
           <div className="mt-6 grid gap-3 md:grid-cols-2">
-            <FormMessage tone="error">We could not reach the server. Check your connection and try again.</FormMessage>
-            <FormMessage tone="success">Thanks, Jona. Your enquiry reference is AI-7Q2KXD.</FormMessage>
+            <FormMessage tone="error">Non riusciamo a raggiungere il server. Controlla la connessione e riprova.</FormMessage>
+            <FormMessage tone="success">Grazie, Maria. Il riferimento della tua richiesta è TI-7Q2KXD.</FormMessage>
           </div>
         </Section>
 
-        <Section id="controls" title="controls">
-          <Row label="chip">
-            <Chip>Default</Chip>
-            <Chip force="hover">Hover</Chip>
+        <Section id="controls" title="controlli">
+          <Row label="pastiglia">
+            <Chip>Base</Chip>
+            <Chip force="hover">Passa</Chip>
             <Chip data-force="focus">Focus</Chip>
-            <Chip force="pressed">Pressed</Chip>
+            <Chip force="pressed">Premuta</Chip>
             <Chip selected count={4}>
-              Selected
+              Scelta
             </Chip>
-            <Chip disabled>Disabled</Chip>
+            <Chip disabled>Disabilitata</Chip>
           </Row>
-          <Row label="segmented">
-            <Segmented label="Demo layout" value={seg} onChange={setSeg} options={[{ value: 'grid', label: 'Grid' }, { value: 'list', label: 'List' }]} />
+          <Row label="segmentato">
+            <Segmented label="Vista demo" value={seg} onChange={setSeg} options={[{ value: 'grid', label: 'Griglia' }, { value: 'list', label: 'Elenco' }]} />
           </Row>
-          <Row label="dots">
+          <Row label="puntini">
             <Dots count={4} index={dot} onSelect={setDot} />
             <Dots count={4} index={1} onSelect={() => {}} force="hover" />
           </Row>
-          <Row label="tag">
+          <Row label="etichetta">
             {(['neutral', 'teal', 'ink', 'success'] as TagTone[]).map((t) => (
               <Tag key={t} tone={t}>
-                {t[0].toUpperCase() + t.slice(1)}
+                {t === 'neutral' ? 'Neutra' : t === 'teal' ? 'Accento' : t === 'ink' ? 'Inchiostro' : 'Successo'}
               </Tag>
             ))}
           </Row>
-          <Row label="toast">
-            <Button variant="outline" size="sm" onClick={() => toast('Saved to appreciated')}>
-              Show a toast
+          <Row label="avviso">
+            <Button variant="outline" size="sm" onClick={() => toast('Aggiunta alle letture salvate')}>
+              Mostra un avviso
             </Button>
           </Row>
-          <Row label="monogram">
+          <Row label="monogramma">
             <Monogram className="text-[40px]" />
           </Row>
         </Section>
 
-        <Section id="content" title="content">
+        <Section id="content" title="contenuti">
           <div className="grid gap-6 md:grid-cols-3">
             <ProjectCard project={PROJECTS[0]} index={0} />
             <ProjectCard project={PROJECTS[1]} index={1} force="hover" />
@@ -375,49 +388,49 @@ export function Styleguide() {
             <ProjectRow project={PROJECTS[3]} index={3} />
           </ul>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
-            <Stat value="38" label="Products shipped" />
+            <Stat value="2.000+" label="Letture svolte" />
             <SpecList
               items={[
-                { label: 'Client', value: 'Halden Devices' },
-                { label: 'Year', value: 2026 },
+                { label: 'Modalità', value: 'Online e dal vivo' },
+                { label: 'Durata', value: '60 min' },
               ]}
             />
             <div className="space-y-3">
-              <SectionLabel index="01">Section label</SectionLabel>
+              <SectionLabel index="01">Etichetta di sezione</SectionLabel>
               <Skeleton className="h-6 w-3/4" />
               <Skeleton className="h-24" />
-              <p className="text-xs text-muted">Loading skeleton</p>
+              <p className="text-xs text-muted">Segnaposto di caricamento</p>
             </div>
           </div>
           <div className="mt-10">
-            <EmptyState icon={<Heart className="size-5" aria-hidden />} title="Nothing appreciated yet" body="Tap the heart on any project to keep it here." action={<Button variant="outline">Show all projects</Button>} />
+            <EmptyState icon={<Heart className="size-5" aria-hidden />} title="Nessuna lettura salvata" body="Tocca il cuore su una lettura per ritrovarla qui." action={<Button variant="outline">Mostra tutte le letture</Button>} />
           </div>
           <div className="mt-6">
-            <EmptyState icon={<Search className="size-5" aria-hidden />} title="No notes match" body="Nothing in the journal matches that search." />
+            <EmptyState icon={<Search className="size-5" aria-hidden />} title="Nessuna nota trovata" body="Nel diario non c’è nulla che corrisponda alla ricerca." />
           </div>
         </Section>
 
-        <Section id="renders" title="renders">
-          <p className="mb-6 text-sm text-muted">Placeholder product renders in SVG. Every kind in every palette; give a project a photo to replace them.</p>
+        <Section id="renders" title="disegni">
+          <p className="mb-6 text-sm text-muted">Disegni segnaposto in SVG. Ogni forma in ogni palette; assegna una foto a una lettura per sostituirli.</p>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             {(['puck', 'speaker', 'lamp', 'dial'] as RenderKind[]).map((k, i) => (
               <div key={k} className="aspect-[5/4] rounded-[var(--radius-lg)] p-4" style={{ background: TONES[(Object.keys(TONES) as ToneKey[])[i]].well }}>
-                <ProductRender kind={k} tone={(Object.keys(TONES) as ToneKey[])[i]} mark={k} label={`${k} render`} />
+                <ProductRender kind={k} tone={(Object.keys(TONES) as ToneKey[])[i]} mark={k} label={`disegno ${k}`} />
               </div>
             ))}
           </div>
           <div className="mt-4 aspect-[16/7] rounded-[var(--radius-lg)] bg-paper">
-            <ProductRender kind="puck" tone="teal" angle={-14} mark="pebble" focus label="Puck with depth of field" />
+            <ProductRender kind="puck" tone="teal" angle={-14} mark="tarot" focus label="Disegno con profondità di campo" />
           </div>
         </Section>
 
-        <Section id="overlays" title="overlays">
-          <Row label="lightbox">
+        <Section id="overlays" title="sovrapposizioni">
+          <Row label="visore">
             <Button variant="outline" onClick={() => setLightbox(0)}>
-              Open lightbox
+              Apri il visore
             </Button>
           </Row>
-          <p className="text-sm text-muted">The mobile menu drawer opens from the menu button below 768px. Both trap focus, close on Esc and return focus.</p>
+          <p className="text-sm text-muted">Il menu a cassetto si apre dal bottone menu sotto i 768px. Entrambi trattengono il focus, si chiudono con Esc e restituiscono il focus.</p>
         </Section>
       </div>
       <Lightbox open={lightbox != null} index={lightbox ?? 0} count={views.length} onIndex={setLightbox} onClose={() => setLightbox(null)} caption={views[lightbox ?? 0].caption}>

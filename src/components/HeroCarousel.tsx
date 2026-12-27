@@ -31,7 +31,7 @@ export function HeroCarousel() {
   return (
     <section
       aria-roledescription="carousel"
-      aria-label="Selected products"
+      aria-label="Letture in evidenza"
       className="relative flex flex-col overflow-hidden md:h-svh md:min-h-[720px]"
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
@@ -52,12 +52,12 @@ export function HeroCarousel() {
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
           >
             <Link
-              to={`/works/${project.slug}`}
+              to={`/letture/${project.slug}`}
               onMouseEnter={() => setPaused(true)}
               onMouseLeave={() => setPaused(false)}
               className="group absolute inset-x-[-6%] top-[-4%] bottom-[-6%] block rounded-[var(--radius-lg)] focus-visible:outline-offset-[-12px] md:inset-x-[3%] md:top-[-9%]"
             >
-              <span className="sr-only">{`View ${project.title} for ${project.client}`}</span>
+              <span className="sr-only">{`Vai a ${project.title}, ${project.client}`}</span>
               <div className="h-full w-full animate-float">
                 <ProductRender kind={project.kind} tone={project.tone} angle={project.views[0].angle} mark={project.mark} photo={project.heroPhoto ?? project.views[0].photo} focus />
               </div>
@@ -70,7 +70,7 @@ export function HeroCarousel() {
         <Dots count={FEATURED.length} index={index} onSelect={go} labels={FEATURED.map((p) => p.title)} />
       </div>
       <p className="sr-only" aria-live="polite">
-        {`Slide ${index + 1} of ${FEATURED.length}: ${project.title}, ${project.tagline}`}
+        {`Lettura ${index + 1} di ${FEATURED.length}: ${project.title}, ${project.tagline}`}
       </p>
 
       {/* name and introduction */}

@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone } from 'lucide-react'
+import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { useSearchParams } from 'react-router'
 
 import { PageHeader, Tag } from '../components/Bits'
@@ -7,14 +7,14 @@ import { SITE } from '../data'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function Contact() {
-  useDocumentTitle('Contact')
+  useDocumentTitle('Contatti')
   const [params] = useSearchParams()
   return (
     <>
-      <PageHeader eyebrow="Contact" title="tell us about the product" intro="A few lines are enough. We read every enquiry ourselves and reply within two working days." />
+      <PageHeader eyebrow="Contatti" title="scrivimi la tua domanda" intro="Poche righe sono sufficienti. Leggo ogni richiesta personalmente e rispondo entro due giorni lavorativi." />
       <section className="container-page grid gap-14 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <EnquiryForm initialType={params.get('type') ?? undefined} />
-        <aside className="space-y-8 text-sm md:border-l md:border-line md:pl-10" aria-label="Studio details">
+        <aside className="space-y-8 text-sm md:border-l md:border-line md:pl-10" aria-label="Recapiti">
           <Tag tone="teal">{SITE.availability}</Tag>
           <ul className="space-y-3">
             <li>
@@ -27,6 +27,12 @@ export function Contact() {
               <a href={`tel:${SITE.phone.replace(/\s/g, '')}`} className="link-underline inline-flex min-h-10 items-center gap-2.5">
                 <Phone className="size-4 text-muted" aria-hidden />
                 {SITE.phone}
+              </a>
+            </li>
+            <li>
+              <a href={SITE.whatsapp} target="_blank" rel="noreferrer" className="link-underline inline-flex min-h-10 items-center gap-2.5">
+                <MessageCircle className="size-4 text-muted" aria-hidden />
+                WhatsApp
               </a>
             </li>
             <li className="flex gap-2.5">
@@ -42,11 +48,11 @@ export function Contact() {
           </ul>
           <p className="text-muted">{SITE.hours}</p>
           <div>
-            <p className="font-medium">What happens next</p>
+            <p className="font-medium">Cosa succede dopo</p>
             <ol className="mt-3 list-decimal space-y-1.5 pl-4 text-muted">
-              <li>We reply with a few questions.</li>
-              <li>A 30-minute call to talk through the product.</li>
-              <li>A written proposal with scope, timeline and fee.</li>
+              <li>Ti rispondo con qualche domanda.</li>
+              <li>Fissiamo insieme l’appuntamento, online o dal vivo.</li>
+              <li>Ricevi i dettagli per collegarti o l’indirizzo dell’incontro.</li>
             </ol>
           </div>
         </aside>

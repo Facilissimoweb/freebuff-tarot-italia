@@ -3,12 +3,12 @@ import { Link } from 'react-router'
 import { SITE } from '../data'
 import { cx } from '../lib/cx'
 
-/** The stacked AR/DO monogram. */
+/** Il monogramma impilato TA/RO. */
 export function Monogram({ className }: { className?: string }) {
   return (
     <span aria-hidden className={cx('inline-flex flex-col font-display text-[15px] leading-[0.78] font-bold tracking-[-0.04em]', className)}>
-      <span>ar</span>
-      <span>do</span>
+      <span>ta</span>
+      <span>ro</span>
     </span>
   )
 }

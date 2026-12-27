@@ -12,19 +12,19 @@ import { NotFound } from './NotFound'
 export function Article() {
   const { slug } = useParams()
   const post = POSTS.find((p) => p.slug === slug)
-  useDocumentTitle(post?.title ?? 'Note not found')
-  if (!post) return <NotFound what="note" />
+  useDocumentTitle(post?.title ?? 'Nota non trovata')
+  if (!post) return <NotFound what="nota" />
   const others = POSTS.filter((p) => p.slug !== post.slug).slice(0, 2)
   return (
     <article className="container-page pt-24 md:pt-28">
-      <Link to="/journal" className="link-underline inline-flex min-h-10 items-center gap-1.5 text-sm text-muted hover:text-ink">
-        <ArrowLeft className="size-4" aria-hidden /> Journal
+      <Link to="/diario" className="link-underline inline-flex min-h-10 items-center gap-1.5 text-sm text-muted hover:text-ink">
+        <ArrowLeft className="size-4" aria-hidden /> Diario
       </Link>
       <header className="mx-auto mt-8 max-w-3xl">
         <div className="flex flex-wrap items-center gap-3 text-sm text-muted">
           <Tag>{post.topic}</Tag>
           <time dateTime={post.date}>{formatDate(post.date)}</time>
-          <span>{post.readMinutes} min read</span>
+          <span>{post.readMinutes} min di lettura</span>
         </div>
         <h1 className="font-display mt-5 text-5xl leading-[0.92] text-balance md:text-7xl">{post.title.toLowerCase()}</h1>
         <p className="mt-6 text-xl leading-snug text-muted">{post.excerpt}</p>
@@ -37,12 +37,12 @@ export function Article() {
           <p key={i}>{p}</p>
         ))}
       </div>
-      <aside className="mx-auto mt-20 max-w-3xl border-t border-line pt-8" aria-label="More from the journal">
-        <p className="text-sm text-muted">More notes</p>
+      <aside className="mx-auto mt-20 max-w-3xl border-t border-line pt-8" aria-label="Altre note dal diario">
+        <p className="text-sm text-muted">Altre note</p>
         <ul className="mt-4 space-y-2">
           {others.map((o) => (
             <li key={o.slug}>
-              <ArrowLink to={`/journal/${o.slug}`} className="text-lg">
+              <ArrowLink to={`/diario/${o.slug}`} className="text-lg">
                 {o.title}
               </ArrowLink>
             </li>

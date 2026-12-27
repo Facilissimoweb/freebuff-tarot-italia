@@ -40,13 +40,13 @@ function Pages() {
       >
         <Routes location={location}>
           <Route index element={<Home />} />
-          <Route path="works" element={<Works />} />
-          <Route path="works/:slug" element={<ProjectPage />} />
-          <Route path="services" element={<Services />} />
-          <Route path="about" element={<About />} />
-          <Route path="journal" element={<Journal />} />
-          <Route path="journal/:slug" element={<Article />} />
-          <Route path="contact" element={<Contact />} />
+          <Route path="letture" element={<Works />} />
+          <Route path="letture/:slug" element={<ProjectPage />} />
+          <Route path="servizi" element={<Services />} />
+          <Route path="chi-sono" element={<About />} />
+          <Route path="diario" element={<Journal />} />
+          <Route path="diario/:slug" element={<Article />} />
+          <Route path="contatti" element={<Contact />} />
           <Route path="styleguide" element={<Styleguide />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
@@ -62,7 +62,7 @@ export function App() {
         <ToastProvider>
           <ScrollToTop />
           <a href="#main" className="sr-only z-[100] rounded-full bg-ink px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
-            Skip to content
+            Vai al contenuto
           </a>
           <div className="flex min-h-svh flex-col">
             <Nav />

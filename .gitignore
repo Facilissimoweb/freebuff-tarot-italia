@@ -6,3 +6,6 @@ dist
 !.dev.vars.example
 .DS_Store
 *.log
+/freebuff-sites-build/
+.vercel
+.env*.local

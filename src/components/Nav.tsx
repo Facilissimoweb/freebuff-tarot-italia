@@ -34,7 +34,7 @@ export function Nav() {
     >
       <div className="flex h-16 items-center justify-between px-4 md:px-6">
         <Logo />
-        <nav aria-label="Main" className="hidden md:block">
+        <nav aria-label="Principale" className="hidden md:block">
           <ul className="flex items-center gap-1">
             {NAV.map((item) => (
               <li key={item.to}>
@@ -54,12 +54,12 @@ export function Nav() {
             ))}
           </ul>
         </nav>
-        <IconButton aria-label="Open menu" tone="ghost" className="md:hidden" aria-expanded={open} onClick={() => setOpen(true)}>
+        <IconButton aria-label="Apri menu" tone="ghost" className="md:hidden" aria-expanded={open} onClick={() => setOpen(true)}>
           <Menu className="size-5" aria-hidden />
         </IconButton>
       </div>
       <Drawer open={open} onClose={() => setOpen(false)} title="Menu">
-        <nav aria-label="Mobile" className="mt-8 flex-1">
+        <nav aria-label="Menu mobile" className="mt-8 flex-1">
           <ul className="flex flex-col">
             {NAV.map((item) => (
               <li key={item.to}>

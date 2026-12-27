@@ -2,10 +2,10 @@ import { useCallback, useEffect, useState } from 'react'
 
 // Everything the site remembers lives in localStorage under these keys.
 export const KEYS = {
-  appreciated: 'ardo:appreciated',
-  worksView: 'ardo:works-view',
-  enquiryDraft: 'ardo:enquiry-draft',
-  subscribed: 'ardo:subscribed',
+  appreciated: 'tarotitalia:salvate',
+  worksView: 'tarotitalia:vista',
+  enquiryDraft: 'tarotitalia:bozza-richiesta',
+  subscribed: 'tarotitalia:iscritto',
 } as const
 
 function read<T>(key: string, fallback: T): T {
@@ -27,10 +27,10 @@ export function useStored<T>(key: string, fallback: T) {
       setValue(read(key, fallback))
     }
     window.addEventListener('storage', sync)
-    window.addEventListener('ardo-storage', sync as EventListener)
+    window.addEventListener('tarot-storage', sync as EventListener)
     return () => {
       window.removeEventListener('storage', sync)
-      window.removeEventListener('ardo-storage', sync as EventListener)
+      window.removeEventListener('tarot-storage', sync as EventListener)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key])
@@ -44,7 +44,7 @@ export function useStored<T>(key: string, fallback: T) {
         } catch {
           /* storage full or blocked: keep it in memory */
         }
-        queueMicrotask(() => window.dispatchEvent(new CustomEvent('ardo-storage', { detail: key })))
+        queueMicrotask(() => window.dispatchEvent(new CustomEvent('tarot-storage', { detail: key })))
         return resolved
       })
     },

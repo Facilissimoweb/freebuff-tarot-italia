@@ -85,7 +85,7 @@ function DrawerPanel({ onClose, title, children }: { onClose: () => void; title:
           <h2 id={id} className="text-sm font-medium text-muted">
             {title}
           </h2>
-          <IconButton aria-label="Close menu" tone="ghost" onClick={onClose}>
+          <IconButton aria-label="Chiudi menu" tone="ghost" onClick={onClose}>
             <X className="size-5" aria-hidden />
           </IconButton>
         </div>
@@ -141,7 +141,7 @@ function LightboxPanel({ index, count, onIndex, onClose, caption, children }: Om
       ref={ref}
       role="dialog"
       aria-modal="true"
-      aria-label={`Image ${index + 1} of ${count}: ${caption}`}
+      aria-label={`Immagine ${index + 1} di ${count}: ${caption}`}
       tabIndex={-1}
       className="fixed inset-0 z-[80] flex flex-col bg-paper focus:outline-none"
       initial={{ opacity: 0 }}
@@ -153,7 +153,7 @@ function LightboxPanel({ index, count, onIndex, onClose, caption, children }: Om
         <p className="text-sm text-muted tabular-nums">
           {index + 1} / {count}
         </p>
-        <IconButton aria-label="Close viewer" tone="ghost" onClick={onClose} data-autofocus>
+        <IconButton aria-label="Chiudi visualizzazione" tone="ghost" onClick={onClose} data-autofocus>
           <X className="size-5" aria-hidden />
         </IconButton>
       </div>
@@ -161,10 +161,10 @@ function LightboxPanel({ index, count, onIndex, onClose, caption, children }: Om
         <motion.div key={index} className="h-full max-h-[72svh] w-full max-w-5xl" initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}>
           {children}
         </motion.div>
-        <IconButton aria-label="Previous image" className={cx('absolute top-1/2 left-4 -translate-y-1/2 max-sm:top-auto max-sm:bottom-0 max-sm:translate-y-0')} onClick={() => onIndex((index - 1 + count) % count)}>
+        <IconButton aria-label="Immagine precedente" className={cx('absolute top-1/2 left-4 -translate-y-1/2 max-sm:top-auto max-sm:bottom-0 max-sm:translate-y-0')} onClick={() => onIndex((index - 1 + count) % count)}>
           <ChevronLeft className="size-5" aria-hidden />
         </IconButton>
-        <IconButton aria-label="Next image" className="absolute top-1/2 right-4 -translate-y-1/2 max-sm:top-auto max-sm:bottom-0 max-sm:translate-y-0" onClick={() => onIndex((index + 1) % count)}>
+        <IconButton aria-label="Immagine successiva" className="absolute top-1/2 right-4 -translate-y-1/2 max-sm:top-auto max-sm:bottom-0 max-sm:translate-y-0" onClick={() => onIndex((index + 1) % count)}>
           <ChevronRight className="size-5" aria-hidden />
         </IconButton>
       </div>

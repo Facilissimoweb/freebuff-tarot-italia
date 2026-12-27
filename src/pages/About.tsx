@@ -7,17 +7,17 @@ import { ABOUT, PHOTOS, SITE } from '../data'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function About() {
-  useDocumentTitle('About')
+  useDocumentTitle('Chi sono')
   return (
     <>
-      <PageHeader eyebrow={`About ${SITE.name}`} title={ABOUT.headline.toLowerCase()} />
+      <PageHeader eyebrow={`Chi sono · ${SITE.name}`} title={ABOUT.headline.toLowerCase()} />
       <section className="container-page grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
         <Reveal>
           <figure>
             <div className="aspect-[3/4] overflow-hidden rounded-[var(--radius-xl)] bg-mist">
               <img src={PHOTOS.portrait.src} alt={PHOTOS.portrait.alt} className="h-full w-full object-cover" />
             </div>
-            <figcaption className="mt-3 text-sm text-muted">{SITE.designer}, founder and design director</figcaption>
+            <figcaption className="mt-3 text-sm text-muted">{SITE.designer}, lettrice di tarocchi</figcaption>
           </figure>
         </Reveal>
         <div className="space-y-6 md:pt-6">
@@ -34,9 +34,9 @@ export function About() {
         </div>
       </section>
 
-      <section className="container-page mt-24 grid gap-12 md:grid-cols-2" aria-label="Experience and recognition">
+      <section className="container-page mt-24 grid gap-12 md:grid-cols-2" aria-label="Percorso e formazione">
         <div>
-          <SectionLabel index="01">Experience</SectionLabel>
+          <SectionLabel index="01">Percorso</SectionLabel>
           <ol className="mt-6 border-t border-line">
             {ABOUT.timeline.map((t) => (
               <li key={t.years} className="grid grid-cols-[8.5rem_minmax(0,1fr)] gap-4 border-b border-line py-4 text-sm">
@@ -50,10 +50,10 @@ export function About() {
           </ol>
         </div>
         <div>
-          <SectionLabel index="02">Recognition</SectionLabel>
+          <SectionLabel index="02">Formazione e tappe</SectionLabel>
           <ul className="mt-6 border-t border-line">
             {ABOUT.recognition.map((r) => (
-              <li key={r.title + r.year} className="grid grid-cols-[4rem_minmax(0,1fr)] gap-4 border-b border-line py-4 text-sm">
+              <li key={r.title + r.year} className="grid grid-cols-[5rem_minmax(0,1fr)] gap-4 border-b border-line py-4 text-sm">
                 <span className="text-muted tabular-nums">{r.year}</span>
                 <span>
                   <span className="block font-medium">{r.title}</span>
@@ -65,20 +65,14 @@ export function About() {
         </div>
       </section>
 
-      <section className="container-page mt-24" aria-labelledby="clients-title">
+      <section className="container-page mt-24" aria-labelledby="closing-title">
         <SectionLabel index="03">
-          <span id="clients-title">Clients</span>
+          <span id="closing-title">Dalla ricerca iconografica all’incontro individuale</span>
         </SectionLabel>
-        <ul className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-lg)] border border-line bg-line md:grid-cols-4">
-          {ABOUT.clients.map((c) => (
-            <li key={c} className="flex h-24 items-center justify-center bg-paper px-4 text-center text-lg font-semibold tracking-[-0.03em] text-ink/80">
-              {c}
-            </li>
-          ))}
-        </ul>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{ABOUT.closing}</p>
         <div className="mt-12 flex justify-center">
-          <ButtonLink to="/contact" size="lg" iconRight={<ArrowRight className="size-4" aria-hidden />}>
-            Work with the studio
+          <ButtonLink to="/contatti" size="lg" iconRight={<ArrowRight className="size-4" aria-hidden />}>
+            Prenota un consulto
           </ButtonLink>
         </div>
       </section>
