@@ -68,7 +68,8 @@ export function ReviewsCarousel() {
   const review = REVIEWS[index]
 
   return (
-    <div
+    <motion.div
+      layout
       className="relative"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -120,6 +121,6 @@ export function ReviewsCarousel() {
       <p className="mt-3 text-center text-xs text-muted">
         valutazione media 5/5 su Google
       </p>
-    </div>
+    </motion.div>
   )
 }

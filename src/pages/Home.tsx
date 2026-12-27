@@ -128,7 +128,7 @@ export function Home() {
               aria-modal="true"
               aria-labelledby="consulto-detail-title"
               tabIndex={-1}
-              className="w-full max-w-2xl rounded-[var(--radius-xl)] bg-paper p-6 shadow-[var(--shadow-float)] focus:outline-none md:p-8 max-h-[90svh] overflow-y-auto"
+              className="w-full max-w-2xl rounded-[var(--radius-xl)] bg-paper p-6 shadow-[var(--shadow-float)] focus:outline-none md:p-8 max-h-[90dvh] overflow-y-auto"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>

@@ -15,7 +15,7 @@ export function About() {
         <Reveal>
           <figure>
             <div className="aspect-[3/4] overflow-hidden rounded-[var(--radius-xl)] bg-mist flex items-center justify-center p-8">
-              <img src={SITE.logo} alt="Logo di Tarot Italia dal 2012" className="max-h-full max-w-full object-contain" decoding="async" />
+              <img src={SITE.logo} alt="Logo di Tarot Italia dal 2012" width={875} height={875} className="max-h-full max-w-full object-contain" decoding="async" />
             </div>
             <figcaption className="mt-3 text-sm text-muted">Logo di {SITE.name}</figcaption>
           </figure>

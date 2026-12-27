@@ -37,9 +37,11 @@ Le rotte stanno in `src/server/app.ts`:
 Le stesse rotte girano in due modi:
 
 - **Worker Cloudflare** (`src/worker/index.ts`): in locale con `bun run dev` e
-  su Freebuff Sites. Serve anche i file statici.
-- **Funzioni serverless Vercel** (`api/health.ts`, `api/enquiries.ts`,
-  `api/subscribe.ts`): usano lo stesso `app` di Hono.
+  su Freebuff Sites. Serve anche i file statici. Gli asset mancanti (percorsi
+  con estensione) rispondono `404`; le rotte senza estensione ricadono su
+  `index.html` per il routing lato client.
+- **Funzione serverless Vercel** (`api/[...path].ts`): unica funzione catch-all che
+  usa lo stesso `app` di Hono per tutte le rotte `/api/*`.
 
 Al momento le richieste non vengono salvate né inviate via email: il modulo
 restituisce solo il riferimento. Per collegare un servizio email o un database
@@ -51,7 +53,9 @@ basta modificare `src/server/app.ts`.
   `freebuff` lo distingue dagli altri progetti).
 - Hosting: **Vercel**, collegato al repository GitHub.
 - `vercel.json` imposta installazione con Bun, build `bun run build`, cartella
-  di output `dist/client` e rewrite SPA verso `/index.html`.
+  di output `dist/client` e rewrite SPA verso `/index.html` solo per i percorsi
+  senza estensione. I file statici mancanti (immagini, CSS, JS, ecc.) restano
+  `404`, così i link rotti sono rilevabili.
 - Su Vercel gli ambienti sono automatici: ogni push su un ramo diverso da
   `main` crea un'anteprima (Preview), mentre `main` va in produzione
   (Production). Per ora non servono variabili d'ambiente né segreti.
@@ -72,5 +76,7 @@ tipo di modulo di contatto in bozza e l'iscrizione alla newsletter.
 
 ## Nota su Freebuff Sites
 
-Il file `deploy.json` resta per l'anteprima su Freebuff Sites. Non serve a
-Vercel, che usa `vercel.json`.
+Il file `deploy.json` resta per l'anteprima su Freebuff Sites (`spa: false`):
+la piattaforma non applica più un fallback automatico per tutti i percorsi;
+il Worker (`src/worker/index.ts`) serve `index.html` solo per le rotte senza
+estensione, mentre i file statici mancanti rispondono `404`.
