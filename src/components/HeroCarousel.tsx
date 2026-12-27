@@ -76,19 +76,29 @@ export function HeroCarousel() {
 
       {/* name and introduction */}
       <div className="relative z-10 grid gap-6 px-4 pt-6 pb-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:px-6 md:pb-6">
-        <h1 className="font-display text-hero text-ink">
-          {SITE.heroName.map((line, i) => (
-            <motion.span
-              key={line}
-              className="block pb-[0.06em]"
-              initial={{ opacity: 0, y: '40%' }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.15 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}
-            >
-              {line}
-            </motion.span>
-          ))}
-        </h1>
+        <div className="flex flex-col justify-end gap-4">
+          <img
+            src={SITE.logo}
+            alt={`Logo di ${SITE.name}`}
+            width={875}
+            height={875}
+            className="h-32 w-32 object-contain md:h-48 md:w-48"
+            decoding="async"
+          />
+          <h1 className="font-display text-hero text-ink">
+            {SITE.heroName.map((line, i) => (
+              <motion.span
+                key={line}
+                className="block pb-[0.06em]"
+                initial={{ opacity: 0, y: '40%' }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.9, delay: 0.15 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {line}
+              </motion.span>
+            ))}
+          </h1>
+        </div>
         <motion.div
           className="flex flex-col justify-end gap-3 md:-ml-[9%] md:pb-[0.9vw]"
           initial={{ opacity: 0, y: 12 }}

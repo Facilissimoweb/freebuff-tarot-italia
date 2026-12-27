@@ -7,7 +7,7 @@ export const SITE = {
   name: 'Tarot Italia dal 2012',
   logo: '/images/logo.jpeg',
   /** Le due righe del grande nome in home page. */
-  heroName: ['tarot', 'italia dal 2012'],
+  heroName: ['Tarot', 'Italia® dal 2012'],
   designer: 'Maria Teresa Rogani',
   role: 'Letture di tarocchi online e dal vivo',
   heroIntro: 'Letture di tarocchi online e dal vivo con Maria Teresa Rogani, per fare chiarezza e ritrovare la tua direzione.',
