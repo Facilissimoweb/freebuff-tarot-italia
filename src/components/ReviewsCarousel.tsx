@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { REVIEWS, type Review } from '../data'
 
 const INTERVAL = 7000
+const LONG_REVIEW = 180
 
 /** Renders 5 gold stars. */
 function Stars({ count = 5 }: { count?: number }) {
@@ -19,9 +20,19 @@ function Stars({ count = 5 }: { count?: number }) {
 }
 
 /** A single review card. */
-function ReviewCard({ review }: { review: Review }) {
+function ReviewCard({
+  review,
+  expanded,
+  onToggle,
+}: {
+  review: Review
+  expanded: boolean
+  onToggle: () => void
+}) {
+  const isLong = review.text.length > LONG_REVIEW
+
   return (
-    <figure className="flex h-full flex-col justify-between gap-6 rounded-[var(--radius-xl)] bg-surface p-8 shadow-[var(--shadow-card)] md:p-10">
+    <figure className="flex flex-col justify-between gap-6 rounded-[var(--radius-xl)] bg-surface p-8 shadow-[var(--shadow-card)] md:p-10 max-md:min-h-[26rem]">
       <div>
         <div className="flex items-center justify-between gap-4">
           <span className="inline-flex items-center gap-2 rounded-full bg-mist px-3 py-1 text-xs font-medium text-muted">
@@ -35,9 +46,21 @@ function ReviewCard({ review }: { review: Review }) {
           </span>
           <Stars count={review.stars ?? 5} />
         </div>
-        <blockquote className="mt-6 font-display text-2xl leading-snug tracking-[-0.01em] text-ink md:text-3xl">
+        <blockquote
+          className={`mt-6 min-h-[10.5rem] font-display text-2xl leading-snug tracking-[-0.01em] text-ink md:text-3xl ${expanded ? '' : 'line-clamp-5 md:line-clamp-none'}`}
+        >
           “{review.text}”
         </blockquote>
+        {isLong && (
+          <button
+            type="button"
+            onClick={onToggle}
+            aria-expanded={expanded}
+            className="mt-3 text-sm font-medium text-teal-deep underline underline-offset-2 md:hidden"
+          >
+            {expanded ? 'Mostra meno' : 'Continua a leggere'}
+          </button>
+        )}
       </div>
       <figcaption className="flex items-end justify-between gap-4 border-t border-line pt-5">
         <div>
@@ -53,17 +76,21 @@ function ReviewCard({ review }: { review: Review }) {
 export function ReviewsCarousel() {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [expanded, setExpanded] = useState(false)
   const reduce = useReducedMotion()
   const timer = useRef<number | undefined>(undefined)
   const total = REVIEWS.length
 
-  const go = useCallback((i: number) => setIndex((i + total) % total), [total])
+  const go = useCallback((i: number) => {
+    setExpanded(false)
+    setIndex((i + total) % total)
+  }, [total])
 
   useEffect(() => {
-    if (paused || reduce) return
+    if (paused || reduce || expanded) return
     timer.current = window.setTimeout(() => go(index + 1), INTERVAL)
     return () => window.clearTimeout(timer.current)
-  }, [index, paused, reduce, go])
+  }, [index, paused, reduce, expanded, go])
 
   const review = REVIEWS[index]
 
@@ -85,7 +112,7 @@ export function ReviewsCarousel() {
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
-            <ReviewCard review={review} />
+            <ReviewCard review={review} expanded={expanded} onToggle={() => setExpanded((v) => !v)} />
           </motion.div>
         </AnimatePresence>
       </div>
