@@ -41,7 +41,7 @@ export function HeroCarousel() {
       }}
     >
       {/* testo del consulto in loop, senza immagini */}
-      <div className="relative flex min-h-[240px] flex-1 items-center justify-center">
+      <div className="relative flex min-h-[240px] flex-1 items-center justify-center pt-24 md:pt-28">
         <AnimatePresence initial={false}>
           <motion.div
             key={consulto.id}
