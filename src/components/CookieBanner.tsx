@@ -1,38 +1,26 @@
 import { useEffect, useState } from 'react'
 
-import { KEYS } from '../lib/storage'
+const COOKIE_NAME = 'tarotitalia_cookie_consent'
+const MAX_AGE_SECONDS = 24 * 60 * 60
 
-const TWENTY_FOUR_HOURS = 24 * 60 * 60 * 1000
+function getCookie(name: string): string | null {
+  const match = document.cookie.match(new RegExp('(?:^|; )' + name.replace(/([.$?*|{}()[\]\\/+^])/g, '\\$1') + '=([^;]*)'))
+  return match ? decodeURIComponent(match[1]) : null
+}
 
-type Consent = { ts: number }
-
-function readConsent(): Consent | null {
-  try {
-    const raw = localStorage.getItem(KEYS.cookieConsent)
-    if (!raw) return null
-    const parsed = JSON.parse(raw) as Consent
-    if (!parsed || typeof parsed.ts !== 'number') return null
-    return parsed
-  } catch {
-    return null
-  }
+function setCookie(name: string, value: string, maxAge: number) {
+  document.cookie = `${name}=${encodeURIComponent(value)}; max-age=${maxAge}; path=/; SameSite=Lax`
 }
 
 export function CookieBanner() {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
-    const consent = readConsent()
-    const expired = !consent || Date.now() - consent.ts > TWENTY_FOUR_HOURS
-    if (expired) setVisible(true)
+    if (!getCookie(COOKIE_NAME)) setVisible(true)
   }, [])
 
   const acknowledge = () => {
-    try {
-      localStorage.setItem(KEYS.cookieConsent, JSON.stringify({ ts: Date.now() } satisfies Consent))
-    } catch {
-      /* ignore */
-    }
+    setCookie(COOKIE_NAME, '1', MAX_AGE_SECONDS)
     setVisible(false)
   }
 

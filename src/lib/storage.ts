@@ -6,7 +6,6 @@ export const KEYS = {
   worksView: 'tarotitalia:vista',
   enquiryDraft: 'tarotitalia:bozza-richiesta',
   subscribed: 'tarotitalia:iscritto',
-  cookieConsent: 'tarotitalia:cookie',
 } as const
 
 function read<T>(key: string, fallback: T): T {
