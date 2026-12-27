@@ -40,6 +40,10 @@ export function Privacy() {
         <p>Per qualsiasi comunicazione o richiesta di cancellazione dati puoi contattare il Titolare agli indirizzi email: <a href="mailto:info@tarotitalia.com" className="link-underline text-ink">info@tarotitalia.com</a> oppure <a href="mailto:mariateresarogani@gmail.com" className="link-underline text-ink">mariateresarogani@gmail.com</a>.</p>
       </LegalSection>
 
+      <LegalSection title="Cookie">
+        <p>Il solo cookie tecnico utilizzato è <code className="rounded bg-mist px-1 py-0.5 font-mono text-[13px]">tarotitalia_cookie_consent</code>: registra la presa visione di questa informativa e scade dopo 24 ore. Non vengono usati cookie di profilazione o analisi.</p>
+      </LegalSection>
+
       <LegalSection title="Perché elaboro i tuoi dati?">
         <p>La massima priorità è la sicurezza dei dati di chi mi contatta: posso elaborare solo dati utente minimi, nella misura assolutamente necessaria per mantenere il sito. Le informazioni raccolte automaticamente servono a identificare potenziali abusi e a elaborare statistiche sull'utilizzo del sito, senza aggregarle in modo da identificare un particolare utente. Puoi visitare il sito senza dirmi chi sei né rivelare informazioni che permettano di identificarti. Se desideri usare alcune funzionalità, ricevere aggiornamenti o compilare un modulo, puoi fornirmi dati personali (e-mail, nome, cognome, città, organizzazione, telefono). Puoi scegliere di non fornirli, ma in tal caso potresti non poter usare alcune funzionalità (ad esempio newsletter o contatto diretto dal sito). Per dubbi su quali dati siano obbligatori, scrivi a <a href="mailto:info@tarotitalia.com" className="link-underline text-ink">info@tarotitalia.com</a>.</p>
       </LegalSection>
