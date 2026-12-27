@@ -212,41 +212,16 @@ export const CONSULTI = {
     'Non si paga su questa pagina: «Prenota su WhatsApp» apre la chat con il consulto scelto già scritto nel messaggio. Ti rispondo con giorni e orari liberi e, quando l’appuntamento è fissato, ti mando il link di pagamento.',
 } as const
 
-// ---------------------------------------------------------------------------
-// Servizi e percorso
-
-export const SERVICES = [
-  {
-    title: 'Letture online',
-    body: 'In videochiamata, comodamente da casa. Stendo le carte davanti alla webcam e le leggiamo insieme.',
-    items: ['Videochiamata uno a uno', 'Carte visibili da vicino', 'Link personale e riservato'],
-  },
-  {
-    title: 'Letture dal vivo',
-    body: 'Un incontro di persona, su appuntamento, in un ambiente tranquillo e riservato.',
-    items: ['Appuntamento concordato', 'Incontro a tu per tu', 'Appunti da portare a casa'],
-  },
-  {
-    title: 'Sessione Integrata',
-    body: 'Un’ora e mezza dedicata a rimettere insieme tutti i fili e guardare con respiro al percorso che ti attende.',
-    items: ['Un incontro ampio e approfondito che abbraccia più ambiti della vita', 'Riscontro scritto entro 48 ore su un canale riservato', 'Priorità dei prossimi mesi'],
-  },
-  {
-    title: 'Serate ed eventi',
-    body: 'Tarocchi dal vivo per gruppi di amiche, feste private o piccoli eventi.',
-    items: ['Fino a 8 persone', 'Letture brevi a turno', 'Data da concordare'],
-  },
-]
 
 // ---------------------------------------------------------------------------
 // Chi sono
 
 export const ABOUT = {
-  headline: 'Le carte aiutano a vedere con chiarezza quello che già senti.',
+  headline: 'Innanzitutto i tarocchi e non le carte guidano con chiarezza il tuo intuito.',
   bio: [
-    'La mia formazione accademica e umanistica guida il modo in cui osservo e leggo le carte. Mi sono formata come grafica e sono laureata in Tecniche della Comunicazione Visiva all’Accademia di Belle Arti.',
+    'La mia formazione accademica e umanistica guida il modo in cui osservo e leggo le carte. Mi sono formata come grafica e sono laureata in Tecniche della Comunicazione Visiva.',
     'Ho approfondito la scultura contemporanea e la filosofia classica. Questo percorso cura il mio sguardo per la composizione, il colore e i simboli, sempre letti nel loro contesto storico, iconografico e simbolico.',
-    'Il mio cammino unisce tarologia esoterica, tradizione iconografica Rider–Waite–Smith e discipline olistiche di ascolto e consapevolezza. Sono Operatore Olistico ai sensi della Legge 4/2013.',
+    'Il mio cammino unisce tarologia esoterica, tradizione iconografica, Rider Waite Smith, pratiche olistiche di ascolto e consapevolezza. Le sei tappe del percorso: Tarocchi Rider Waite Smith con Mariangela Aggio e le restanti. Sono Operatore Olistico ai sensi della Legge 4/2013.',
   ],
   stats: [
     { value: '6', label: 'Percorsi di formazione' },
@@ -264,7 +239,6 @@ export const ABOUT = {
     { year: 'Special.', title: 'Radiestesia & Pendolo PTAH', detail: 'Emiliano Amici · Tecniche radiestesiche e uso del pendolo PTAH' },
   ],
   timeline: [
-    { years: 'Formazione', title: 'Tecniche della Comunicazione Visiva', place: 'Accademia di Belle Arti' },
     { years: 'Approfondimento', title: 'Scultura contemporanea', place: 'Studio e pratica' },
     { years: 'Approfondimento', title: 'Filosofia classica', place: 'Studio e ricerca' },
     { years: 'Oggi', title: 'Operatore Olistico L. 4/2013', place: 'Tarot Italia' },

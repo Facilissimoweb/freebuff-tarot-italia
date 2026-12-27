@@ -5,7 +5,7 @@ import { HeroCarousel } from '../components/HeroCarousel'
 import { ProductRender } from '../components/ProductRender'
 import { Reveal } from '../components/Reveal'
 import { ReviewsCarousel } from '../components/ReviewsCarousel'
-import { ABOUT, CLIENTS_LINE, CONSULTI, SERVICES, TONES, whatsappBooking, type Consulto } from '../data'
+import { ABOUT, CLIENTS_LINE, CONSULTI, TONES, whatsappBooking, type Consulto } from '../data'
 import { pad } from '../lib/format'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
@@ -90,12 +90,15 @@ export function Home() {
             </h2>
           </div>
           <div className="md:pt-10">
-            <p className="max-w-xl text-xl leading-snug tracking-[-0.01em]">{ABOUT.bio[1]}</p>
-            <ul className="mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2">
-              {SERVICES.map((s) => (
-                <li key={s.title} className="border-t border-line pt-4">
-                  <p className="font-semibold tracking-[-0.01em]">{s.title}</p>
-                  <p className="mt-1 text-sm text-muted">{s.body}</p>
+            <p className="max-w-xl text-xl leading-snug tracking-[-0.01em]">{ABOUT.bio[0]}</p>
+            <ul className="mt-6 border-t border-line">
+              {ABOUT.recognition.map((r) => (
+                <li key={r.title + r.year} className="grid grid-cols-[5rem_minmax(0,1fr)] gap-4 border-b border-line py-3 text-sm">
+                  <span className="text-muted tabular-nums">{r.year}</span>
+                  <span>
+                    <span className="block font-medium">{r.title}</span>
+                    <span className="text-muted">{r.detail}</span>
+                  </span>
                 </li>
               ))}
             </ul>
