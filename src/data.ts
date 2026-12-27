@@ -4,13 +4,13 @@
 const WHATSAPP = 'https://wa.me/393791038253'
 
 export const SITE = {
-  name: 'Tarot Italia',
+  name: 'Tarot Italia dal 2012',
   /** Le due righe del grande nome in home page. */
-  heroName: ['tarot', 'italia'],
+  heroName: ['tarot', 'italia dal 2012'],
   designer: 'Maria Teresa Rogani',
   role: 'Letture di tarocchi online e dal vivo',
   heroIntro: 'Letture di tarocchi online e dal vivo con Maria Teresa Rogani, per fare chiarezza e ritrovare la tua direzione.',
-  intro: 'Tarot Italia è il sito delle letture di tarocchi di Maria Teresa Rogani: incontri online e dal vivo, con calma, ascolto e riservatezza.',
+  intro: 'Tarot Italia dal 2012 è il sito delle letture di tarocchi di Maria Teresa Rogani: incontri online e dal vivo, con calma, ascolto e riservatezza.',
   city: 'Macerata',
   email: 'info@tarotitalia.com',
   phone: '+39 379 103 82 53',
