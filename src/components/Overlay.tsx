@@ -17,7 +17,7 @@ export function useFocusTrap(open: boolean, ref: React.RefObject<HTMLElement | n
     const previous = document.activeElement as HTMLElement | null
     const el = ref.current
     const first = el?.querySelector<HTMLElement>('[data-autofocus]') ?? el?.querySelector<HTMLElement>(FOCUSABLE)
-    ;(first ?? el)?.focus()
+    ;(first ?? el)?.focus({ preventScroll: true })
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.stopPropagation()
@@ -39,11 +39,14 @@ export function useFocusTrap(open: boolean, ref: React.RefObject<HTMLElement | n
     }
     document.addEventListener('keydown', onKey)
     const overflow = document.body.style.overflow
+    const htmlOverflow = document.documentElement.style.overflow
     document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
     return () => {
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = overflow
-      previous?.focus?.()
+      document.documentElement.style.overflow = htmlOverflow
+      previous?.focus?.({ preventScroll: true })
     }
   }, [open, ref])
 }
@@ -79,7 +82,7 @@ function DrawerPanel({ onClose, title, children }: { onClose: () => void; title:
         animate={{ x: 0 }}
         exit={{ x: '100%' }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute inset-y-0 right-0 flex w-full max-w-sm flex-col bg-paper p-5 shadow-[var(--shadow-float)] focus:outline-none"
+        className="absolute inset-y-0 right-0 flex w-full max-w-sm flex-col overflow-y-auto overscroll-contain bg-paper p-5 shadow-[var(--shadow-float)] focus:outline-none"
       >
         <div className="flex items-center justify-between">
           <h2 id={id} className="text-sm font-medium text-muted">
