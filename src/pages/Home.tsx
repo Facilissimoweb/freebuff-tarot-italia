@@ -1,12 +1,61 @@
-import { ArrowRight } from 'lucide-react'
-
-import { SectionLabel, Stat } from '../components/Bits'
+import { ArrowRight, ArrowUpRight, BadgeCheck } from 'lucide-react'
+import { SectionLabel, Stat, Tag } from '../components/Bits'
 import { ArrowLink, ButtonLink } from '../components/Button'
 import { HeroCarousel } from '../components/HeroCarousel'
+import { ProductRender } from '../components/ProductRender'
 import { ProjectCard } from '../components/ProjectCard'
 import { Reveal } from '../components/Reveal'
-import { ABOUT, CLIENTS_LINE, PROJECTS, SERVICES } from '../data'
+import { ABOUT, CLIENTS_LINE, CONSULTI, PROJECTS, SERVICES, TONES, whatsappBooking, type Consulto } from '../data'
+import { pad } from '../lib/format'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
+
+/** Titolo di sezione: numero, etichetta, titolo grande e link a destra. */
+function SectionHead({ id, index, label, title, action }: { id: string; index: string; label: string; title: string; action: { to: string; text: string } }) {
+  return (
+    <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <SectionLabel index={index}>{label}</SectionLabel>
+        <h2 id={id} className="font-display mt-4 text-5xl leading-[0.9] md:text-7xl">
+          {title}
+        </h2>
+      </div>
+      <ArrowLink to={action.to}>{action.text}</ArrowLink>
+    </div>
+  )
+}
+
+/** Un consulto come card: stessa forma delle card delle letture. */
+function ConsultoCard({ consulto, index }: { consulto: Consulto; index: number }) {
+  return (
+    <article className="group relative">
+      <a href={whatsappBooking(consulto)} target="_blank" rel="noreferrer" className="block rounded-[var(--radius-lg)]">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)]" style={{ background: TONES[consulto.tone].well }}>
+          <div className="absolute inset-[8%] transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out-soft)] group-hover:scale-[1.04] group-hover:-rotate-1">
+            <ProductRender kind="puck" tone={consulto.tone} photo={consulto.photo} />
+          </div>
+          <span className="absolute top-4 left-4 text-xs font-medium text-muted tabular-nums">{pad(index + 1)}</span>
+          {consulto.recommended && (
+            <Tag tone="teal" className="absolute top-3 right-3">
+              <BadgeCheck className="size-3.5" aria-hidden /> Il più scelto
+            </Tag>
+          )}
+        </div>
+        <div className="mt-4 flex items-start justify-between gap-4">
+          <div>
+            <h3 className="flex items-center gap-1 text-lg leading-tight font-semibold tracking-[-0.02em]">
+              {consulto.title}
+              <ArrowUpRight className="size-4 opacity-0 transition-opacity duration-[var(--duration-fast)] group-hover:opacity-100" aria-hidden />
+            </h3>
+            <p className="mt-0.5 text-sm text-muted">
+              {consulto.minutes} min · {consulto.focus}
+            </p>
+          </div>
+          <span className="pt-0.5 text-sm whitespace-nowrap text-muted tabular-nums">€ {consulto.price}</span>
+        </div>
+      </a>
+    </article>
+  )
+}
 
 export function Home() {
   useDocumentTitle()
@@ -16,15 +65,7 @@ export function Home() {
       <HeroCarousel />
 
       <section className="container-page pt-24 md:pt-32" aria-labelledby="selected-title">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <SectionLabel index="01">Letture in evidenza</SectionLabel>
-            <h2 id="selected-title" className="font-display mt-4 text-5xl leading-[0.9] md:text-7xl">
-              le mie letture
-            </h2>
-          </div>
-          <ArrowLink to="/letture">Tutte le {PROJECTS.length} letture</ArrowLink>
-        </div>
+        <SectionHead id="selected-title" index="01" label="Letture in evidenza" title="le mie letture" action={{ to: '/letture', text: `Tutte le ${PROJECTS.length} letture` }} />
         <div className="grid gap-x-6 gap-y-12 md:grid-cols-2">
           {selected.map((p, i) => (
             <Reveal key={p.slug} delay={(i % 2) * 0.08}>
@@ -34,10 +75,21 @@ export function Home() {
         </div>
       </section>
 
+      <section className="container-page pt-24 md:pt-32" aria-labelledby="consulenze-title">
+        <SectionHead id="consulenze-title" index="02" label="Tariffe trasparenti" title="i consulti" action={{ to: '/letture', text: 'Vedi il tariffario completo' }} />
+        <div className="grid gap-x-6 gap-y-12 md:grid-cols-2">
+          {CONSULTI.tariffs.map((t, i) => (
+            <Reveal key={t.id} delay={(i % 2) * 0.08}>
+              <ConsultoCard consulto={t} index={i} />
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
       <section className="container-page pt-24 md:pt-32" aria-labelledby="studio-title">
         <div className="grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
           <div>
-            <SectionLabel index="02">Chi sono</SectionLabel>
+            <SectionLabel index="03">Chi sono</SectionLabel>
             <h2 id="studio-title" className="font-display mt-4 text-5xl leading-[0.9] text-balance md:text-6xl">
               {ABOUT.headline.toLowerCase()}
             </h2>
