@@ -26,7 +26,7 @@ export function Article() {
           <time dateTime={post.date}>{formatDate(post.date)}</time>
           <span>{post.readMinutes} min di lettura</span>
         </div>
-        <h1 className="font-display mt-5 text-5xl leading-[0.92] text-balance md:text-7xl">{post.title.toLowerCase()}</h1>
+        <h1 className="font-display mt-5 text-[clamp(3rem,6vw,4.5rem)] leading-[0.92] text-balance">{post.title.toLowerCase()}</h1>
         <p className="mt-6 text-xl leading-snug text-muted">{post.excerpt}</p>
       </header>
       <div className="mx-auto mt-12 aspect-[16/9] max-w-5xl overflow-hidden rounded-[var(--radius-xl)] bg-mist">

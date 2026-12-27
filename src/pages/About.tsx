@@ -11,7 +11,7 @@ export function About() {
   return (
     <>
       <PageHeader eyebrow={`Chi sono · ${SITE.name}`} title={ABOUT.headline.toLowerCase()} />
-      <section className="container-page grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+      <section className="container-page grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
         <Reveal>
           <figure>
             <div className="aspect-[3/4] overflow-hidden rounded-[var(--radius-xl)] bg-mist flex items-center justify-center p-8">
@@ -20,7 +20,7 @@ export function About() {
             <figcaption className="mt-3 text-sm text-muted">Logo di {SITE.name}</figcaption>
           </figure>
         </Reveal>
-        <div className="space-y-6 md:pt-6">
+        <div className="space-y-6 lg:pt-6">
           {ABOUT.bio.map((p, i) => (
             <p key={i} className={i === 0 ? 'text-2xl leading-snug tracking-[-0.015em]' : 'max-w-xl leading-relaxed text-muted'}>
               {p}
