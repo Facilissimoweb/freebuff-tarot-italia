@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowUpRight, BadgeCheck, Check, X } from 'lucide-react'
-import { SectionLabel, Stat, Tag } from '../components/Bits'
+import { SectionLabel, Stat, Tag, WhatsAppIcon } from '../components/Bits'
 import { ArrowLink, buttonClass } from '../components/Button'
 import { useFocusTrap } from '../components/Overlay'
 import { HeroCarousel } from '../components/HeroCarousel'
@@ -168,10 +168,10 @@ export function Home() {
                   href={whatsappBooking(selected)}
                   target="_blank"
                   rel="noreferrer"
-                  className={buttonClass('solid', 'lg')}
+                  className={buttonClass('whatsapp', 'lg')}
                 >
-                  <span>Prenota su WhatsApp · {selected.minutes} min</span>
-                  <ArrowUpRight className="size-4" aria-hidden />
+                  <WhatsAppIcon className="size-4" aria-hidden />
+                  <span>Prenota {selected.title}</span>
                 </a>
               </div>
             </div>

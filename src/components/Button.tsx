@@ -4,7 +4,7 @@ import { Link, type LinkProps } from 'react-router'
 
 import { cx } from '../lib/cx'
 
-export type ButtonVariant = 'solid' | 'outline' | 'ghost' | 'light'
+export type ButtonVariant = 'solid' | 'outline' | 'ghost' | 'light' | 'whatsapp'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 export type Force = 'hover' | 'focus' | 'pressed'
 
@@ -16,6 +16,7 @@ const variants: Record<ButtonVariant, string> = {
   outline: 'border border-line-strong text-ink hover:border-ink data-[force=hover]:border-ink active:bg-mist data-[force=pressed]:bg-mist',
   ghost: 'text-ink hover:bg-mist data-[force=hover]:bg-mist active:bg-line data-[force=pressed]:bg-line',
   light: 'on-dark bg-paper text-ink hover:bg-white data-[force=hover]:bg-white',
+  whatsapp: 'bg-[#25D366] text-white hover:bg-[#1ebe57] active:bg-[#128C7E] data-[force=hover]:bg-[#1ebe57] data-[force=pressed]:bg-[#128C7E]',
 }
 
 const sizes: Record<ButtonSize, string> = {
