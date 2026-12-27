@@ -33,7 +33,7 @@ export function HeroCarousel() {
     <section
       aria-roledescription="carousel"
       aria-label="Consulti in evidenza"
-      className="relative flex flex-col overflow-hidden md:h-dvh md:min-h-[720px]"
+      className="relative flex flex-col overflow-hidden md:min-h-[max(720px,100dvh)]"
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
       onKeyDown={(e) => {
@@ -42,7 +42,7 @@ export function HeroCarousel() {
       }}
     >
       {/* the render */}
-      <div className="relative h-[330px] flex-none sm:h-[440px] md:h-auto md:min-h-[360px] md:flex-1">
+      <div className="relative h-[330px] flex-none sm:h-[440px] md:h-auto md:min-h-[300px] md:flex-1">
         <AnimatePresence initial={false}>
           <motion.div
             key={consulto.id}
