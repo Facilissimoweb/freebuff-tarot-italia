@@ -5,7 +5,7 @@ import { cx } from '../lib/cx'
 import type { Force } from './Button'
 
 const control =
-  'w-full rounded-[var(--radius-sm)] border border-line-strong bg-surface px-3.5 text-[15px] text-ink placeholder:text-faint transition-[border-color,box-shadow] duration-[var(--duration-fast)] hover:border-muted data-[force=hover]:border-muted focus:border-ink focus:outline-none focus:shadow-[var(--shadow-focus)] data-[force=focus]:border-ink data-[force=focus]:shadow-[var(--shadow-focus)] disabled:cursor-not-allowed disabled:bg-mist disabled:opacity-60 aria-[invalid=true]:border-danger'
+  'w-full rounded-[var(--radius-sm)] border border-line-strong bg-surface px-3.5 text-[16px] text-ink placeholder:text-faint transition-[border-color,box-shadow] duration-[var(--duration-fast)] hover:border-muted data-[force=hover]:border-muted focus:border-ink focus:outline-none focus:shadow-[var(--shadow-focus)] data-[force=focus]:border-ink data-[force=focus]:shadow-[var(--shadow-focus)] disabled:cursor-not-allowed disabled:bg-mist disabled:opacity-60 aria-[invalid=true]:border-danger'
 
 type FieldProps = { label: string; hint?: string; error?: string; optional?: boolean; children: ReactElement<Record<string, unknown>>; className?: string }
 
