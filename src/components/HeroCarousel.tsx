@@ -4,14 +4,13 @@ import { Link } from 'react-router'
 
 import { CONSULTI, SITE } from '../data'
 import { Dots } from './Dots'
-import { ProductRender } from './ProductRender'
 
 const INTERVAL = 6500
 
 /**
- * The home page hero: a large product render that changes every few seconds,
- * slide dots beneath it, the studio name set huge at the bottom left and a
- * one-line introduction beside it.
+ * The home page hero: the featured consulto title changes every few seconds,
+ * with slide dots beneath it, the studio name set huge at the bottom left and
+ * a one-line introduction beside it.
  */
 export function HeroCarousel() {
   const items = CONSULTI.tariffs
@@ -41,27 +40,29 @@ export function HeroCarousel() {
         if (e.key === 'ArrowLeft') go(index - 1)
       }}
     >
-      {/* the render */}
-      <div className="relative h-[330px] flex-none sm:h-[440px] md:h-auto md:min-h-[300px] md:flex-1">
+      {/* testo del consulto in loop, senza immagini */}
+      <div className="relative flex min-h-[240px] flex-1 items-center justify-center">
         <AnimatePresence initial={false}>
           <motion.div
             key={consulto.id}
-            className="absolute inset-0"
-            initial={{ opacity: 0, x: '6%', rotate: 2 }}
-            animate={{ opacity: 1, x: 0, rotate: 0 }}
-            exit={{ opacity: 0, x: '-6%', rotate: -2 }}
-            transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+            className="text-center"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
             <Link
               to="/letture"
               onMouseEnter={() => setPaused(true)}
               onMouseLeave={() => setPaused(false)}
-              className="group absolute inset-x-[-6%] top-[-4%] bottom-[-6%] block rounded-[var(--radius-lg)] focus-visible:outline-offset-[-12px] md:inset-x-[3%] md:top-[-9%]"
+              className="block focus-visible:outline-offset-[-12px]"
             >
-              <span className="sr-only">{`Vai a ${consulto.title}`}</span>
-              <div className="h-full w-full animate-float">
-                <ProductRender kind={consulto.kind} tone={consulto.tone} angle={0} mark={consulto.title} focus />
-              </div>
+              <span className="block text-4xl font-semibold tracking-[-0.02em] text-ink sm:text-5xl md:text-6xl">
+                {consulto.title}
+              </span>
+              <span className="mt-3 block text-sm text-muted">
+                {consulto.minutes} min · {consulto.focus}
+              </span>
             </Link>
           </motion.div>
         </AnimatePresence>
