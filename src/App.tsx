@@ -2,6 +2,7 @@ import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
 
+import { CookieBanner } from './components/CookieBanner'
 import { Footer } from './components/Footer'
 import { Nav } from './components/Nav'
 import { ToastProvider } from './components/Toast'
@@ -70,6 +71,7 @@ export function App() {
             <Nav />
             <Pages />
             <Footer />
+            <CookieBanner />
           </div>
         </ToastProvider>
       </BrowserRouter>
