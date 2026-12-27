@@ -39,10 +39,24 @@ export function useFocusTrap(open: boolean, ref: React.RefObject<HTMLElement | n
     }
     document.addEventListener('keydown', onKey)
     const overflow = document.body.style.overflow
+    const scrollY = window.scrollY
+    // Lock the body in place instead of just hiding overflow: on iOS/Android,
+    // overflow:hidden on a tall document makes the browser recompute the
+    // viewport and zoom/move the page (WebKit bug #150715). Fixing the body
+    // removes the tall scroll container entirely.
+    document.body.style.position = 'fixed'
+    document.body.style.top = `-${scrollY}px`
+    document.body.style.left = '0'
+    document.body.style.right = '0'
     document.body.style.overflow = 'hidden'
     return () => {
       document.removeEventListener('keydown', onKey)
+      document.body.style.position = ''
+      document.body.style.top = ''
+      document.body.style.left = ''
+      document.body.style.right = ''
       document.body.style.overflow = overflow
+      window.scrollTo(0, scrollY)
       previous?.focus?.()
     }
   }, [open, ref])
