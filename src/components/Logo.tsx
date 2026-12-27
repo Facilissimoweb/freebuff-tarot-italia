@@ -21,7 +21,7 @@ export function Logo({ className, tone = 'ink' }: { className?: string; tone?: '
       className={cx('inline-flex min-h-10 items-center gap-2 rounded-[var(--radius-xs)]', tone === 'ink' ? 'text-ink' : 'text-paper', className)}
     >
       <img
-        src="/images/logo.jpeg"
+        src={SITE.logo}
         alt={`${SITE.name} — logo`}
         width={40}
         height={40}
