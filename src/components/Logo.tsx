@@ -18,9 +18,16 @@ export function Logo({ className, tone = 'ink' }: { className?: string; tone?: '
     <Link
       to="/"
       aria-label={`${SITE.name}, home`}
-      className={cx('inline-flex min-h-10 items-center rounded-[var(--radius-xs)] font-display text-[15px] font-bold tracking-[-0.04em]', tone === 'ink' ? 'text-ink' : 'text-paper', className)}
+      className={cx('inline-flex min-h-10 items-center rounded-[var(--radius-xs)]', tone === 'ink' ? 'text-ink' : 'text-paper', className)}
     >
-      TAROT ITALIA
+      <span className="flex flex-col leading-none">
+        <span className="font-display text-[15px] font-bold tracking-[-0.04em]">
+          TAROT ITALIA<sup className="text-[0.6em]">®</sup>
+        </span>
+        <span className="mt-0.5 text-[9px] font-medium tracking-[0.02em] text-muted">
+          di M. Teresa Rogani
+        </span>
+      </span>
     </Link>
   )
 }

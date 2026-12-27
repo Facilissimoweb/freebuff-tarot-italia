@@ -32,6 +32,9 @@ export function Nav() {
         scrolled ? 'bg-paper/80 shadow-[0_1px_0_var(--color-line)] backdrop-blur-md' : 'bg-transparent',
       )}
     >
+      <div className="border-b border-line bg-paper/60 px-4 py-1 text-center text-[11px] font-medium uppercase tracking-[0.12em] text-muted md:px-6">
+        Letture online · Dal vivo
+      </div>
       <div className="flex h-16 items-center justify-between px-4 md:px-6">
         <Logo />
         <nav aria-label="Principale" className="hidden md:block">
