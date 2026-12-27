@@ -1,6 +1,8 @@
 // Ogni testo, lettura, articolo e foto del sito vive in questo file.
 // Parti da qui per modificare i contenuti.
 
+const WHATSAPP = 'https://wa.me/393791038253'
+
 export const SITE = {
   name: 'Tarot Italia',
   /** Le due righe del grande nome in home page. */
@@ -12,7 +14,7 @@ export const SITE = {
   city: 'Macerata',
   email: 'info@tarotitalia.com',
   phone: '+39 379 103 82 53',
-  whatsapp: 'https://wa.me/393791038253?text=Buongiorno%20Maria%20Teresa%2C%20vorrei%20richiedere%20un%20consulto.',
+  whatsapp: `${WHATSAPP}?text=Buongiorno%20Maria%20Teresa%2C%20vorrei%20richiedere%20un%20consulto.`,
   address: ['Tarot Italia', 'Via Crispi 37', '62100 Macerata'],
   hours: 'Studio a Macerata, in Via Crispi 37, su appuntamento. Letture online ogni giorno, su prenotazione.',
   availability: 'Disponibile per nuove letture, online e dal vivo',
@@ -22,6 +24,15 @@ export const SITE = {
     { label: 'TikTok', href: 'https://www.tiktok.com/' },
   ],
 } as const
+
+/**
+ * Link WhatsApp per prenotare un consulto: il messaggio è già scritto con
+ * consulto, durata e prezzo, così arriva in chat senza errori.
+ */
+export function whatsappBooking(consulto: { title: string; minutes: number; price: number }) {
+  const text = `Ciao Maria Teresa, vorrei prenotare: ${consulto.title} (${consulto.minutes} min, € ${consulto.price}).`
+  return `${WHATSAPP}?text=${encodeURIComponent(text)}`
+}
 
 export const NAV = [
   { label: 'Home', to: '/' },
@@ -341,6 +352,10 @@ export type Consulto = {
   price: number
   /** Dove si svolge il consulto. */
   focus: string
+  /** Colore del fondo della card. */
+  tone: ToneKey
+  /** Foto della card: segnaposto finché non arriva quella vera. */
+  photo: PhotoKey
   paragraphs: string[]
   includes: string[]
   recommended?: boolean
@@ -379,6 +394,8 @@ export const CONSULTI = {
       minutes: 20,
       price: 22,
       focus: 'Solo chiamata vocale WhatsApp',
+      tone: 'teal',
+      photo: 'pebble-teal',
       paragraphs: [
         'Una domanda precisa, una lettura mirata, chiarezza immediata.',
         'Quando hai un dubbio puntuale che richiede attenzione — su una relazione, su un’attesa o su una scelta vicina — e desideri comprendere con lucidità cosa si sta muovendo prima di agire.',
@@ -395,6 +412,8 @@ export const CONSULTI = {
       minutes: 45,
       price: 49,
       focus: 'Vocale o Studio Macerata (Via Crispi 37)',
+      tone: 'sand',
+      photo: 'hum-sand',
       paragraphs: [
         'Per fare ordine quando hai due o tre questioni aperte e vuoi orientare bene le tue energie.',
         'Quando una risposta veloce non basta perché gli ambiti coinvolti sono più d’uno — ad esempio affetti e lavoro, oppure una decisione importante da prendere con equilibrio e senza fretta.',
@@ -411,6 +430,8 @@ export const CONSULTI = {
       minutes: 60,
       price: 79,
       focus: 'Vocale o Studio Macerata (Via Crispi 37)',
+      tone: 'coral',
+      photo: 'cove-coral',
       paragraphs: [
         'Per comprendere le radici di ciò che vivi e ritrovare una direzione consapevole.',
         'Quando avverti che una dinamica si ripete — nelle relazioni, nel percorso professionale o nelle scelte personali — e desideri osservare con onestà sia il contesto esterno sia il tuo spazio di azione.',
@@ -428,6 +449,8 @@ export const CONSULTI = {
       minutes: 90,
       price: 99,
       focus: 'Vocale o Studio Macerata (Via Crispi 37)',
+      tone: 'graphite',
+      photo: 'tern-graphite',
       paragraphs: [
         'Un’ora e mezza dedicata a rimettere insieme tutti i fili e guardare con respiro al percorso che ti attende.',
         'Ideale quando stai chiudendo una fase impegnativa, iniziando un nuovo capitolo o senti il bisogno di esplorare insieme relazioni, lavoro, risorse personali e direzione generale senza frammentare il lavoro.',
@@ -469,7 +492,7 @@ export const CONSULTI = {
   ethics:
     'Ogni consulto offre una lettura chiara del presente e delle tendenze future nel rispetto del libero arbitrio. Nessuna promessa miracolistica o sostituzione di pareri medici e legali.',
   payment:
-    'Non si paga su questa pagina: «Scegli e prenota» apre il modulo contatti. Dopo la richiesta ti indico come pagare online in modo sicuro (Stripe), con rate Klarna se disponibili sul totale.',
+    'Non si paga su questa pagina: «Prenota su WhatsApp» apre la chat con il consulto scelto già scritto nel messaggio. Ti rispondo con giorni e orari liberi e, quando l’appuntamento è fissato, ti mando il link di pagamento.',
 } as const
 
 // ---------------------------------------------------------------------------

@@ -1,9 +1,9 @@
 import { ArrowRight, BadgeCheck, Check, ChevronDown, Clock, ShieldCheck } from 'lucide-react'
 
 import { PageHeader, SectionLabel, Tag } from '../components/Bits'
-import { ButtonLink } from '../components/Button'
+import { buttonClass, ButtonLink } from '../components/Button'
 import { Reveal, RevealItem } from '../components/Reveal'
-import { CONSULTI } from '../data'
+import { CONSULTI, whatsappBooking } from '../data'
 import { pad } from '../lib/format'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
@@ -89,9 +89,15 @@ export function Works() {
                 ))}
               </ul>
               <div className="mt-8">
-                <ButtonLink to={`/contatti?type=${encodeURIComponent(t.title)}`} size="lg" iconRight={<ArrowRight className="size-4" aria-hidden />}>
-                  Scegli e prenota · {t.minutes} min
-                </ButtonLink>
+                <a
+                  href={whatsappBooking(t)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={buttonClass('solid', 'lg')}
+                >
+                  <span>Prenota su WhatsApp · {t.minutes} min</span>
+                  <ArrowRight className="size-4" aria-hidden />
+                </a>
               </div>
             </RevealItem>
           ))}
