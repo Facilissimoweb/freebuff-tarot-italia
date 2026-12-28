@@ -53,6 +53,56 @@ export function whatsappEnquiry(v: { name: string; email: string; phone: string;
   return `${WHATSAPP}?text=${encodeURIComponent(text)}`
 }
 
+// ---------------------------------------------------------------------------
+// Come arrivare: indirizzo completo per Google Maps e parcheggi vicini allo studio.
+// Testi da tarotitalia.com/contatti.
+
+const STUDIO_MAPS_QUERY = 'Via Francesco Crispi 37, 62100 Macerata, Italia'
+
+export const MAPS = {
+  studio: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(STUDIO_MAPS_QUERY)}`,
+  directions: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(STUDIO_MAPS_QUERY)}`,
+  parking: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`parcheggio near ${STUDIO_MAPS_QUERY}`)}`,
+} as const
+
+export const PARKINGS = {
+  kicker: 'Arrivo in auto',
+  title: 'parcheggi nelle vicinanze',
+  intro:
+    'Il centro storico di Macerata è in ZTL: conviene lasciare l’auto in una struttura pubblica e proseguire a piedi (o con ascensore) verso Via Crispi. Il più vicino è il Parcheggio Direzionale.',
+  searchLabel: 'Cerca parcheggi su Maps',
+  list: [
+    {
+      name: 'Parcheggio Direzionale',
+      address: 'Via Giosuè Carducci 33, 62100 Macerata',
+      note: 'Il più vicino a Via Crispi · coperto, H24 · Impresa Servizi Generali',
+      href: 'https://parcheggimacerata.it/parcheggio-direzionale',
+      closest: true,
+    },
+    {
+      name: 'Parcheggio Centro Storico',
+      address: 'Via Antonio Mugnoz, 62100 Macerata',
+      note: 'Struttura APM · collegamento con ascensore al centro storico',
+      href: 'https://www.google.com/maps/search/?api=1&query=Parcheggio%20Centro%20Storico%20Via%20Antonio%20Mugnoz%20Macerata',
+      closest: false,
+    },
+    {
+      name: 'Parcheggio Garibaldi',
+      address: 'Via Augusto Murri, 62100 Macerata',
+      note: 'Struttura APM · accessibile da nord, ascensore / scale verso il centro',
+      href: 'https://www.google.com/maps/search/?api=1&query=Parcheggio%20Garibaldi%20Via%20Murri%20Macerata',
+      closest: false,
+    },
+    {
+      name: 'Parcheggio Centrale',
+      address: 'Via Leopoldo Armaroli 1, 62100 Macerata',
+      note: 'A pochi minuti a piedi dal centro · utile se arrivi in auto',
+      href: 'https://www.google.com/maps/search/?api=1&query=Parcheggio%20Centrale%20Via%20Leopoldo%20Armaroli%20Macerata',
+      closest: false,
+    },
+  ],
+} as const
+
 export const NAV = [
   { label: 'Home', to: '/' },
   { label: 'Letture', to: '/letture' },
