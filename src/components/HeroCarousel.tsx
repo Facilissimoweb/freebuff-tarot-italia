@@ -32,7 +32,7 @@ export function HeroCarousel() {
     <section
       aria-roledescription="carousel"
       aria-label="Consulti in evidenza"
-      className="relative flex flex-col overflow-hidden md:min-h-[max(720px,100dvh)]"
+      className="sticky top-0 flex h-svh min-h-[640px] flex-col overflow-hidden bg-[linear-gradient(180deg,#f5f5f3_0%,#e3edef_55%,#8db3bc_100%)]"
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
       onKeyDown={(e) => {
@@ -40,8 +40,19 @@ export function HeroCarousel() {
         if (e.key === 'ArrowLeft') go(index - 1)
       }}
     >
-      {/* testo del consulto in loop, senza immagini */}
-      <div className="relative flex min-h-[240px] flex-1 items-center justify-center pt-[calc(var(--nav-height)+1.5rem)]">
+      {/* immagine di copertina: resta fissa mentre la pagina scorre sopra */}
+      <img
+        src={SITE.heroImage}
+        alt="Illustrazione: un angelo e putti a linee bianche, un panno blu e un cuore rosso"
+        width={720}
+        height={1280}
+        className="absolute inset-0 h-full w-full object-cover object-bottom select-none pointer-events-none"
+        decoding="async"
+        fetchPriority="high"
+      />
+
+      {/* testo del consulto in loop */}
+      <div className="relative z-10 flex min-h-[240px] flex-1 items-center justify-center pt-[calc(var(--nav-height)+1.5rem)]">
         <AnimatePresence initial={false}>
           <motion.div
             key={consulto.id}

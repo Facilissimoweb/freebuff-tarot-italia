@@ -6,6 +6,7 @@ const WHATSAPP = 'https://wa.me/393791038253'
 export const SITE = {
   name: 'Tarot Italia dal 2012',
   logo: '/images/logo.webp',
+  heroImage: '/images/hero-cover.webp',
   /** Le due righe del grande nome in home page. */
   heroName: ['Tarot', 'Italia® dal 2012'],
   designer: 'Maria Teresa Rogani',
