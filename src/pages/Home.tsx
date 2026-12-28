@@ -77,7 +77,7 @@ export function Home() {
       </section>
 
       <section className="container-page pt-24 md:pt-32" aria-labelledby="consulenze-title">
-        <SectionHead id="consulenze-title" index="02" label="Tariffe trasparenti" title="i consulti" action={{ to: '/letture', text: 'Vedi il tariffario completo' }} />
+        <SectionHead id="consulenze-title" index="02" label="Tariffe trasparenti" title="i consulti" action={{ to: '/letture#tariffe-title', text: 'Vedi il tariffario completo' }} />
         <div className="grid gap-x-6 gap-y-12 md:grid-cols-2">
           {CONSULTI.tariffs.map((t, i) => (
             <Reveal key={t.id} delay={(i % 2) * 0.08}>

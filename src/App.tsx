@@ -20,10 +20,23 @@ import { Styleguide } from './pages/Styleguide'
 import { Works } from './pages/Works'
 
 function ScrollToTop() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
-  }, [pathname])
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+      return
+    }
+    // The target appears after the old page has left, so retry for about one second.
+    let frame = 0
+    let tries = 0
+    const seek = () => {
+      const target = document.getElementById(hash.slice(1))
+      if (target) target.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' })
+      else if (++tries < 60) frame = requestAnimationFrame(seek)
+    }
+    seek()
+    return () => cancelAnimationFrame(frame)
+  }, [pathname, hash])
   return null
 }
 
