@@ -93,6 +93,9 @@ export type Consulto = {
   tone: ToneKey
   /** Disegno geometrico della card (motivo tarocco). */
   kind: RenderKind
+  /** Foto del consulto. Se c’è, sostituisce il disegno in tutte le sezioni. */
+  photo?: string
+  photoAlt?: string
   paragraphs: string[]
   includes: string[]
   recommended?: boolean
@@ -132,6 +135,8 @@ export const CONSULTI = {
       focus: 'Solo chiamata vocale WhatsApp',
       tone: 'teal',
       kind: 'card',
+      photo: '/images/consulto-breve.webp',
+      photoAlt: 'The Lovers (VI), illustrazione di Sophy Hollington',
       paragraphs: [
         'Una domanda precisa, una lettura mirata, chiarezza immediata.',
         'Quando hai un dubbio puntuale che richiede attenzione — su una relazione, su un’attesa o su una scelta vicina — e desideri comprendere con lucidità cosa si sta muovendo prima di agire.',

@@ -4,7 +4,7 @@ import { PageHeader, SectionLabel, Tag, WhatsAppIcon } from '../components/Bits'
 import { ButtonLink, whatsappBookingClass } from '../components/Button'
 import { ProductRender } from '../components/ProductRender'
 import { Reveal, RevealItem } from '../components/Reveal'
-import { CONSULTI, whatsappBooking } from '../data'
+import { CONSULTI, TONES, whatsappBooking } from '../data'
 import { pad } from '../lib/format'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
@@ -71,6 +71,11 @@ export function Works() {
                   </Tag>
                 )}
               </div>
+              {t.photo && (
+                <div className="mt-5 aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] p-4" style={{ background: TONES[t.tone].well }}>
+                  <ProductRender kind={t.kind} tone={t.tone} photo={t.photo} photoAlt={t.photoAlt} className="drop-shadow-[0_18px_30px_rgba(23,24,27,0.18)]" />
+                </div>
+              )}
               <div className="mt-4 flex flex-col items-center gap-1 text-center">
                 <h3 className="text-2xl font-semibold tracking-[-0.03em] md:text-3xl">{t.title}</h3>
                 <p className="font-display text-5xl leading-none">€ {t.price}</p>

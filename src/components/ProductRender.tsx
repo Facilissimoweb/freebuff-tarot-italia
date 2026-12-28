@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from 'react'
+import { useId, useState, type ReactNode } from 'react'
 
 import { TONES, type RenderKind, type ToneKey } from '../data'
 import { cx } from '../lib/cx'
@@ -15,6 +15,8 @@ type Tone = (typeof TONES)[ToneKey]
 export function ProductRender({
   kind,
   tone,
+  photo,
+  photoAlt,
   angle = 0,
   mark,
   focus = false,
@@ -23,14 +25,28 @@ export function ProductRender({
 }: {
   kind: RenderKind
   tone: ToneKey
+  photo?: string
+  photoAlt?: string
   angle?: number
   mark?: string
   focus?: boolean
   label?: string
   className?: string
 }) {
+  const [failed, setFailed] = useState(false)
   const raw = useId()
   const id = 'r' + raw.replace(/[^a-zA-Z0-9]/g, '')
+  if (photo && !failed) {
+    return (
+      <img
+        src={photo}
+        alt={photoAlt ?? label ?? ''}
+        className={cx('block h-full w-full object-contain', className)}
+        decoding="async"
+        onError={() => setFailed(true)}
+      />
+    )
+  }
   const t = TONES[tone]
   const Body = BODIES[kind]
   const body = <Body id={id} t={t} mark={mark} />

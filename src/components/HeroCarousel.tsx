@@ -2,8 +2,9 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 
-import { CONSULTI, SITE } from '../data'
+import { CONSULTI, SITE, TONES } from '../data'
 import { Dots } from './Dots'
+import { ProductRender } from './ProductRender'
 
 const INTERVAL = 6500
 
@@ -40,17 +41,29 @@ export function HeroCarousel() {
         if (e.key === 'ArrowLeft') go(index - 1)
       }}
     >
-      {/* testo del consulto in loop, senza immagini */}
-      <div className="relative flex min-h-[240px] flex-1 items-center justify-center pt-[calc(var(--nav-height)+1.5rem)]">
-        <AnimatePresence initial={false}>
+      {/* copertina e testo del consulto in loop */}
+      <div className="relative flex min-h-[240px] flex-1 items-center justify-center px-4 pt-[calc(var(--nav-height)+1.5rem)]">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={consulto.id}
-            className="text-center"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            className="flex flex-col items-center gap-4 text-center md:gap-6"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
+            <div
+              className="aspect-[4/5] h-[clamp(8.5rem,24vh,14rem)] overflow-hidden rounded-[var(--radius-lg)] shadow-[var(--shadow-card)]"
+              style={{ background: TONES[consulto.tone].well }}
+            >
+              <ProductRender
+                kind={consulto.kind}
+                tone={consulto.tone}
+                photo={consulto.photo}
+                photoAlt={consulto.photoAlt}
+                className={consulto.photo ? 'p-1.5 drop-shadow-[0_18px_30px_rgba(23,24,27,0.18)]' : 'p-4'}
+              />
+            </div>
             <Link
               to="/letture"
               onMouseEnter={() => setPaused(true)}

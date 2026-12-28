@@ -34,7 +34,7 @@ function ConsultoCard({ consulto, index, onSelect }: { consulto: Consulto; index
       <button type="button" onClick={() => onSelect(consulto)} className="block w-full rounded-[var(--radius-lg)] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ink">
         <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)]" style={{ background: TONES[consulto.tone].well }}>
           <div className="absolute inset-[8%] transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out-soft)] group-hover:scale-[1.04] group-hover:-rotate-1">
-            <ProductRender kind={consulto.kind} tone={consulto.tone} />
+            <ProductRender kind={consulto.kind} tone={consulto.tone} photo={consulto.photo} photoAlt={consulto.photoAlt} className={consulto.photo ? 'p-2 drop-shadow-[0_18px_30px_rgba(23,24,27,0.18)]' : undefined} />
           </div>
           <span className="absolute top-4 left-4 text-xs font-medium text-muted tabular-nums">{pad(index + 1)}</span>
           {consulto.recommended && (
@@ -148,10 +148,20 @@ export function Home() {
                   <BadgeCheck className="size-3.5" aria-hidden /> Il più scelto
                 </Tag>
               )}
-              <div className="mt-5 space-y-3 leading-relaxed">
-                {selected.paragraphs.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
+              <div className="mt-5 grid gap-6 md:grid-cols-[minmax(0,1fr)_11rem]">
+                <div className="space-y-3 leading-relaxed">
+                  {selected.paragraphs.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                </div>
+                {selected.photo && (
+                  <figure className="order-first mx-auto w-40 md:order-last md:mx-0 md:w-auto">
+                    <div className="aspect-[4/5] overflow-hidden rounded-[var(--radius-lg)] p-2" style={{ background: TONES[selected.tone].well }}>
+                      <ProductRender kind={selected.kind} tone={selected.tone} photo={selected.photo} photoAlt={selected.photoAlt} className="drop-shadow-[0_18px_30px_rgba(23,24,27,0.18)]" />
+                    </div>
+                    <figcaption className="mt-2 text-xs text-muted">The Lovers (VI) · Sophy Hollington</figcaption>
+                  </figure>
+                )}
               </div>
               <ul className="mt-6 space-y-2 border-t border-line pt-5 text-sm">
                 {selected.includes.map((it) => (
