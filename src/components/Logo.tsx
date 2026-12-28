@@ -13,28 +13,33 @@ export function Monogram({ className }: { className?: string }) {
   )
 }
 
-export function Logo({ className, tone = 'ink' }: { className?: string; tone?: 'ink' | 'light' }) {
+export function Logo({ className, note }: { className?: string; note?: string }) {
   return (
     <Link
       to="/"
       aria-label={`${SITE.name}, home`}
-      className={cx('inline-flex min-h-10 items-center gap-2 rounded-[var(--radius-xs)]', tone === 'ink' ? 'text-ink' : 'text-paper', className)}
+      className={cx('inline-flex min-h-10 shrink-0 items-center gap-2.5 rounded-[var(--radius-xs)] text-ink', className)}
     >
       <img
         src={SITE.logo}
         alt={`${SITE.name} — logo`}
         width={512}
         height={512}
-        className="h-14 w-14 rounded-full object-cover"
+        className="size-10 shrink-0 rounded-full object-cover"
         decoding="async"
       />
       <span className="flex flex-col leading-none">
-        <span className="font-display text-[15px] font-bold tracking-[-0.04em]">
+        <span className="font-display text-[15px] font-bold whitespace-nowrap tracking-[-0.04em]">
           TAROT ITALIA<sup className="text-[0.6em]">®</sup>
         </span>
-        <span className="mt-0.5 text-[9px] font-medium tracking-[0.02em] text-muted">
-          di M. Teresa Rogani
+        <span className="mt-0.5 hidden text-[9px] font-medium tracking-[0.02em] text-muted sm:block">
+          di M. Teresa
         </span>
+        {note && (
+          <span className="mt-1 hidden text-[9px] font-medium tracking-[0.12em] text-muted uppercase md:block">
+            {note}
+          </span>
+        )}
       </span>
     </Link>
   )

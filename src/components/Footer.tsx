@@ -10,7 +10,7 @@ export function Footer() {
     <footer className="mt-24 border-t border-line">
       <div className="container-page grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)]">
         <div className="max-w-md md:col-span-2 lg:col-span-1">
-          <Logo className="mb-6" />
+          <Logo className="mb-6 [&_img]:size-14" />
           <p className="font-display text-5xl leading-[0.85]">
             hai una domanda
             <br />
