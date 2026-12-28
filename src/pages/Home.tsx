@@ -32,8 +32,8 @@ function ConsultoCard({ consulto, index, onSelect }: { consulto: Consulto; index
   return (
     <article className="group relative">
       <button type="button" onClick={() => onSelect(consulto)} className="block w-full rounded-[var(--radius-lg)] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ink">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)]" style={{ background: TONES[consulto.tone].well }}>
-          <div className="absolute inset-[8%] transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out-soft)] group-hover:scale-[1.04] group-hover:-rotate-1">
+        <div className={`relative overflow-hidden rounded-[var(--radius-lg)] ${consulto.photo ? 'aspect-[4/5] md:aspect-[4/3]' : 'aspect-[4/3]'}`} style={{ background: TONES[consulto.tone].well }}>
+          <div className={`absolute transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out-soft)] group-hover:scale-[1.04] group-hover:-rotate-1 ${consulto.photo ? 'inset-[3%] md:inset-[8%]' : 'inset-[8%]'}`}>
             <ProductRender kind={consulto.kind} tone={consulto.tone} photo={consulto.photo} photoAlt={consulto.photoAlt} className={consulto.photo ? 'p-2 drop-shadow-[0_18px_30px_rgba(23,24,27,0.18)]' : undefined} />
           </div>
           <span className="absolute top-4 left-4 text-xs font-medium text-muted tabular-nums">{pad(index + 1)}</span>
