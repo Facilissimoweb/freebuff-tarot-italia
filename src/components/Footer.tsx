@@ -43,6 +43,11 @@ export function Footer() {
                 FAQ
               </Link>
             </li>
+            <li>
+              <a href="/arcani-maggiori.html" className="link-underline inline-flex min-h-10 min-w-10 items-center text-sm">
+                Arcani maggiori
+              </a>
+            </li>
           </ul>
         </nav>
         <div className="text-sm">
