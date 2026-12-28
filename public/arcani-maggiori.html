@@ -1401,6 +1401,10 @@
       if (!location.hash) history.replaceState(null, "", "#" + initial);
 
       window.addEventListener("hashchange", function () {
+        if (location.hash === "#scheda") {
+          document.getElementById("scheda").scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+          return;
+        }
         selectCard(slugFromHash(), { announce: true });
       });
     }
