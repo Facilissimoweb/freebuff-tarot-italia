@@ -69,8 +69,6 @@ export function Home() {
     <>
       <HeroCarousel />
 
-      {/* sfondo pieno: copre l'hero sticky mentre si scorre */}
-      <div className="relative z-10 bg-paper">
       <section className="container-page pt-24 md:pt-32" aria-labelledby="reviews-title">
         <SectionHead id="reviews-title" index="01" label="Recensioni Google" title="cosa dicono di me" action={{ to: 'https://www.google.com/maps/search/?api=1&query=Tarot%20Italia%20Via%20Crispi%2037%20Macerata', text: 'Vedi tutte su Google', external: true }} />
         <Reveal>
@@ -118,7 +116,6 @@ export function Home() {
           ))}
         </div>
       </section>
-      </div>
 
       {selected && createPortal(
         <div className="fixed inset-0 z-[90]">
