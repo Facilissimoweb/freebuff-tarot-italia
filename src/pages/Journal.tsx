@@ -7,6 +7,7 @@ import { Button } from '../components/Button'
 import { Chip } from '../components/Chip'
 import { Input } from '../components/Field'
 import { ProductRender } from '../components/ProductRender'
+import { RevealItem } from '../components/Reveal'
 import { POSTS, POST_TOPICS, TONES, type Post } from '../data'
 import { formatDate } from '../lib/format'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
@@ -68,8 +69,8 @@ export function Journal() {
           />
         ) : (
           <ul className="grid gap-x-6 gap-y-12 md:grid-cols-2">
-            {shown.map((p) => (
-              <li key={p.slug}>
+            {shown.map((p, i) => (
+              <RevealItem key={p.slug} delay={(i % 2) * 0.08}>
                 <Link to={`/diario/${p.slug}`} className="group block rounded-[var(--radius-lg)]">
                   <div className="aspect-[16/10] overflow-hidden rounded-[var(--radius-lg)] bg-mist">
                     <PostCover post={p} className="h-full w-full transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out-soft)] group-hover:scale-[1.03]" />
@@ -82,7 +83,7 @@ export function Journal() {
                   <h2 className="mt-3 text-2xl font-semibold tracking-[-0.03em] group-hover:underline group-hover:underline-offset-4">{p.title}</h2>
                   <p className="mt-1 text-muted">{p.excerpt}</p>
                 </Link>
-              </li>
+              </RevealItem>
             ))}
           </ul>
         )}

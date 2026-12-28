@@ -1,4 +1,5 @@
 import { PageHeader } from './Bits'
+import { Reveal } from './Reveal'
 
 export function LegalPage({ title, intro, children }: { title: string; intro?: string; children: React.ReactNode }) {
   return (
@@ -12,8 +13,10 @@ export function LegalPage({ title, intro, children }: { title: string; intro?: s
 export function LegalSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mt-12">
-      <h2 className="text-2xl font-semibold tracking-[-0.02em]">{title}</h2>
-      <div className="mt-4 space-y-4 text-muted">{children}</div>
+      <Reveal>
+        <h2 className="text-2xl font-semibold tracking-[-0.02em]">{title}</h2>
+        <div className="mt-4 space-y-4 text-muted">{children}</div>
+      </Reveal>
     </section>
   )
 }

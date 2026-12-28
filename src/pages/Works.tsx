@@ -54,10 +54,12 @@ export function Works() {
       </section>
 
       <section className="container-page mt-24" aria-labelledby="tariffe-title">
-        <SectionLabel>Tariffe · IVA inclusa</SectionLabel>
-        <h2 id="tariffe-title" className="font-display mt-4 scroll-mt-24 text-5xl leading-[0.9] md:text-7xl">
-          i consulti
-        </h2>
+        <Reveal>
+          <SectionLabel>Tariffe · IVA inclusa</SectionLabel>
+          <h2 id="tariffe-title" className="font-display mt-4 scroll-mt-24 text-5xl leading-[0.9] md:text-7xl">
+            i consulti
+          </h2>
+        </Reveal>
         <ul className="mt-10 grid gap-5 lg:grid-cols-2">
           {CONSULTI.tariffs.map((t) => (
             <RevealItem key={t.id} className="flex min-w-0 flex-col rounded-[var(--radius-xl)] bg-surface p-5 shadow-[var(--shadow-card)] md:p-7">
@@ -116,7 +118,7 @@ export function Works() {
 
       <section className="container-page mt-24" aria-labelledby="faq-title">
         <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
-          <div>
+          <Reveal>
             <SectionLabel>Domande & Metodo · 01 – 05</SectionLabel>
             <h2 id="faq-title" className="font-display mt-4 text-5xl leading-[0.9] md:text-7xl">
               domande frequenti
@@ -128,8 +130,8 @@ export function Works() {
                 {CONSULTI.ethics}
               </p>
             </div>
-          </div>
-          <div className="divide-y divide-line border-y border-line">
+          </Reveal>
+          <Reveal delay={0.1} className="divide-y divide-line border-y border-line">
             {CONSULTI.faq.map((f, i) => (
               <details key={f.question} name="consulti-faq" className="group py-5" open={i === 0}>
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-6 [&::-webkit-details-marker]:hidden">
@@ -144,12 +146,12 @@ export function Works() {
                 <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{f.answer}</p>
               </details>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="container-page mt-24">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-[var(--radius-xl)] bg-surface p-6 shadow-[var(--shadow-card)] md:flex-row md:items-center md:p-10">
+        <Reveal className="flex flex-col items-start justify-between gap-6 rounded-[var(--radius-xl)] bg-surface p-6 shadow-[var(--shadow-card)] md:flex-row md:items-center md:p-10">
           <div>
             <p className="font-display text-4xl leading-none md:text-5xl">prenota il tuo consulto</p>
             <p className="mt-3 max-w-lg text-muted">
@@ -159,7 +161,7 @@ export function Works() {
           <ButtonLink to="/contatti" size="lg" iconRight={<ArrowRight className="size-4" aria-hidden />}>
             Contattami
           </ButtonLink>
-        </div>
+        </Reveal>
       </section>
     </>
   )

@@ -20,7 +20,7 @@ export function About() {
             <figcaption className="mt-3 text-sm text-muted">Logo di {SITE.name}</figcaption>
           </figure>
         </Reveal>
-        <div className="space-y-6 md:pt-6">
+        <Reveal delay={0.1} className="space-y-6 md:pt-6">
           {ABOUT.bio.map((p, i) => (
             <p key={i} className={i === 0 ? 'text-2xl leading-snug tracking-[-0.015em]' : 'max-w-xl leading-relaxed text-muted'}>
               {p}
@@ -31,11 +31,11 @@ export function About() {
               <Stat key={s.label} {...s} />
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <section className="container-page mt-24 grid gap-12 md:grid-cols-2" aria-label="Percorso e formazione">
-        <div>
+        <Reveal>
           <SectionLabel index="01">Percorso</SectionLabel>
           <ol className="mt-6 border-t border-line">
             {ABOUT.timeline.map((t) => (
@@ -48,8 +48,8 @@ export function About() {
               </li>
             ))}
           </ol>
-        </div>
-        <div>
+        </Reveal>
+        <Reveal delay={0.1}>
           <SectionLabel index="02">Formazione e tappe</SectionLabel>
           <ul className="mt-6 border-t border-line">
             {ABOUT.recognition.map((r) => (
@@ -62,10 +62,11 @@ export function About() {
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
       </section>
 
       <section className="container-page mt-24" aria-labelledby="closing-title">
+        <Reveal>
         <SectionLabel index="03">
           <span id="closing-title">Dalla ricerca iconografica all’incontro individuale</span>
         </SectionLabel>
@@ -75,6 +76,7 @@ export function About() {
             Prenota un consulto
           </ButtonLink>
         </div>
+        </Reveal>
       </section>
     </>
   )

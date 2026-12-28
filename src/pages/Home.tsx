@@ -15,7 +15,7 @@ import { useDocumentTitle } from '../lib/useDocumentTitle'
 /** Titolo di sezione: numero, etichetta, titolo grande e link a destra. */
 function SectionHead({ id, index, label, title, action }: { id: string; index: string; label: string; title: string; action: { to: string; text: string; external?: boolean } }) {
   return (
-    <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+    <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
       <div>
         <SectionLabel index={index}>{label}</SectionLabel>
         <h2 id={id} className="font-display mt-4 text-5xl leading-[0.9] md:text-7xl">
@@ -23,7 +23,7 @@ function SectionHead({ id, index, label, title, action }: { id: string; index: s
         </h2>
       </div>
       <ArrowLink to={action.to} external={action.external}>{action.text}</ArrowLink>
-    </div>
+    </Reveal>
   )
 }
 
@@ -89,13 +89,13 @@ export function Home() {
 
       <section className="container-page pt-24 md:pt-32" aria-labelledby="studio-title">
         <div className="grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
-          <div>
+          <Reveal>
             <SectionLabel index="03">Chi sono</SectionLabel>
             <h2 id="studio-title" className="font-display mt-4 text-5xl leading-[0.9] text-balance md:text-6xl">
               M. Teresa Rogani Tarologa e Cartomante
             </h2>
-          </div>
-          <div className="md:pt-10">
+          </Reveal>
+          <Reveal delay={0.1} className="md:pt-10">
             <p className="max-w-xl text-xl leading-snug tracking-[-0.01em]">Unisco tarologia esoterica allo studio dell’ iconografia dei mazzi storici. Il mio ascolto è privo di giudizio e orientato alla ricerca di risposte pratiche, percorribili, che restituiscano al richiedente la totale libertà di azione.</p>
             <ul className="mt-6 border-t border-line">
               {ABOUT.recognition.map((r) => (
@@ -108,13 +108,13 @@ export function Home() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         </div>
-        <div className="mt-20 grid grid-cols-2 gap-6 md:grid-cols-4">
+        <Reveal delay={0.2} className="mt-20 grid grid-cols-2 gap-6 md:grid-cols-4">
           {ABOUT.stats.map((s) => (
             <Stat key={s.label} {...s} />
           ))}
-        </div>
+        </Reveal>
       </section>
 
       {selected && createPortal(

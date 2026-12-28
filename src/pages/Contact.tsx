@@ -4,7 +4,7 @@ import { useSearchParams } from 'react-router'
 import { PageHeader, SectionLabel, Tag } from '../components/Bits'
 import { ArrowLink } from '../components/Button'
 import { EnquiryForm } from '../components/EnquiryForm'
-import { RevealItem } from '../components/Reveal'
+import { Reveal, RevealItem } from '../components/Reveal'
 import { MAPS, PARKINGS, SITE } from '../data'
 import { cx } from '../lib/cx'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
@@ -16,7 +16,10 @@ export function Contact() {
     <>
       <PageHeader eyebrow="Contatti" title="scrivimi la tua domanda" intro="Poche righe sono sufficienti. Compila il modulo: il messaggio si apre in WhatsApp già scritto e lo leggo personalmente." />
       <section className="container-page grid gap-14 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-        <EnquiryForm initialType={params.get('type') ?? undefined} />
+        <Reveal>
+          <EnquiryForm initialType={params.get('type') ?? undefined} />
+        </Reveal>
+        <Reveal delay={0.1}>
         <aside className="space-y-8 text-sm md:border-l md:border-line md:pl-10" aria-label="Recapiti">
           <Tag tone="teal">{SITE.availability}</Tag>
           <ul className="space-y-3">
@@ -59,10 +62,11 @@ export function Contact() {
             </ol>
           </div>
         </aside>
+        </Reveal>
       </section>
 
       <section className="container-page mt-24 md:mt-32" aria-labelledby="parcheggi-title">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <SectionLabel>{PARKINGS.kicker}</SectionLabel>
             <h2 id="parcheggi-title" className="font-display mt-4 text-5xl leading-[0.9] md:text-7xl">
@@ -72,8 +76,10 @@ export function Contact() {
           <ArrowLink to={MAPS.parking} external>
             {PARKINGS.searchLabel}
           </ArrowLink>
-        </div>
-        <p className="max-w-2xl leading-relaxed text-muted">{PARKINGS.intro}</p>
+        </Reveal>
+        <Reveal>
+          <p className="max-w-2xl leading-relaxed text-muted">{PARKINGS.intro}</p>
+        </Reveal>
         <ul className="mt-8 grid gap-4 md:grid-cols-2">
           {PARKINGS.list.map((p, i) => (
             <RevealItem key={p.name} delay={(i % 2) * 0.06}>

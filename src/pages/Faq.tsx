@@ -1,4 +1,5 @@
 import { PageHeader } from '../components/Bits'
+import { Reveal } from '../components/Reveal'
 import { CONSULTI } from '../data'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
@@ -59,9 +60,11 @@ export function Faq() {
       <article className="container-page max-w-3xl space-y-10 pb-24">
         {FAQS.map((f) => (
           <section key={f.q}>
-            {f.category && <p className="text-xs text-muted">{f.category}</p>}
-            <h2 className="mt-1 text-xl font-semibold tracking-[-0.02em]">{f.q}</h2>
-            <p className="mt-3 leading-relaxed text-muted">{f.a}</p>
+            <Reveal>
+              {f.category && <p className="text-xs text-muted">{f.category}</p>}
+              <h2 className="mt-1 text-xl font-semibold tracking-[-0.02em]">{f.q}</h2>
+              <p className="mt-3 leading-relaxed text-muted">{f.a}</p>
+            </Reveal>
           </section>
         ))}
       </article>
