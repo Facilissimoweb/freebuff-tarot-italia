@@ -372,10 +372,10 @@ export function ShaderBackground({ className }: { className?: string }) {
     let inView = true
     let disposed = false
     const start = performance.now()
-    const timeAnimated = Math.abs(UNIFORMS.timeScale) > 0.0001
 
     const resizeCanvas = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      // Metà risoluzione: il fondo è sfumato, quindi si vede quasi uguale ma costa un quarto.
+      const dpr = Math.min(window.devicePixelRatio || 1, 2) * 0.5
       const rawWidth = Math.max(1, Math.round(bounds.width * dpr))
       const rawHeight = Math.max(1, Math.round(bounds.height * dpr))
       const pixelScale = Math.min(1, Math.sqrt(2_000_000 / Math.max(1, rawWidth * rawHeight)))
@@ -391,6 +391,23 @@ export function ShaderBackground({ className }: { className?: string }) {
     function requestRender() {
       if (!disposed && visible && inView && raf === 0) {
         raf = requestAnimationFrame(render)
+      }
+    }
+
+    // Il flusso lento si ridisegna a circa 15 fps, non a ogni frame. Il timer
+    // gira solo quando lo sfondo è visibile e nel viewport.
+    const FLOW_INTERVAL_MS = 66
+    let flowTimer = 0
+    function syncFlow() {
+      if (!disposed && visible && inView) {
+        if (flowTimer === 0) flowTimer = window.setInterval(requestRender, FLOW_INTERVAL_MS)
+        requestRender()
+      } else {
+        window.clearInterval(flowTimer)
+        flowTimer = 0
+        cancelAnimationFrame(raf)
+        raf = 0
+        lastNow = null
       }
     }
 
@@ -449,22 +466,12 @@ export function ShaderBackground({ className }: { className?: string }) {
     resizeObserver.observe(canvas)
     const intersectionObserver = new IntersectionObserver(([entry]) => {
       inView = entry?.isIntersecting ?? true
-      if (inView) requestRender()
-      else if (raf !== 0) {
-        cancelAnimationFrame(raf)
-        raf = 0
-        lastNow = null
-      }
+      syncFlow()
     })
     intersectionObserver.observe(canvas)
     const onVisibilityChange = () => {
       visible = document.visibilityState === 'visible'
-      if (visible) requestRender()
-      else if (raf !== 0) {
-        cancelAnimationFrame(raf)
-        raf = 0
-        lastNow = null
-      }
+      syncFlow()
     }
     document.addEventListener('visibilitychange', onVisibilityChange)
 
@@ -488,12 +495,13 @@ export function ShaderBackground({ className }: { className?: string }) {
         Math.abs(targetX - mouseX) > 0.001 ||
         Math.abs(targetY - mouseY) > 0.001 ||
         Math.abs(targetPresence - cursorPresence) > 0.001
-      if (timeAnimated || pointerSettling) requestRender()
+      if (pointerSettling) requestRender()
       else lastNow = null
     }
-    requestRender()
+    syncFlow()
     return () => {
       disposed = true
+      window.clearInterval(flowTimer)
       cancelAnimationFrame(raf)
       resizeObserver.disconnect()
       intersectionObserver.disconnect()
