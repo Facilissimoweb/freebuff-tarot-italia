@@ -33,7 +33,7 @@ export function HeroCarousel() {
     <section
       aria-roledescription="carousel"
       aria-label="Consulti in evidenza"
-      className="relative flex flex-col overflow-hidden md:min-h-[max(720px,100dvh)]"
+      className="relative flex flex-col overflow-hidden lg:min-h-[max(720px,100dvh)]"
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
       onKeyDown={(e) => {
@@ -89,7 +89,7 @@ export function HeroCarousel() {
       </p>
 
       {/* name and introduction */}
-      <div className="relative z-10 grid gap-6 px-4 pt-6 pb-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:px-6 md:pb-6">
+      <div className="relative z-10 grid gap-6 px-4 pt-6 pb-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:px-6 lg:pb-6">
         <div className="flex flex-col justify-end gap-4">
           <img
             src={SITE.logo}
@@ -99,7 +99,7 @@ export function HeroCarousel() {
             className="h-40 w-40 rounded-full object-cover md:h-56 md:w-56"
             decoding="async"
           />
-          <h1 className="font-display text-hero text-ink">
+          <h1 className="font-display text-hero max-lg:text-[clamp(4.25rem,10vw,7rem)] text-ink">
             {SITE.heroName.map((line, i) => (
               <motion.span
                 key={line}
@@ -114,7 +114,7 @@ export function HeroCarousel() {
           </h1>
         </div>
         <motion.div
-          className="flex flex-col justify-end gap-3 md:-ml-[9%] md:pb-[0.9vw]"
+          className="flex flex-col justify-end gap-3 lg:-ml-[9%] lg:pb-[0.9vw]"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
