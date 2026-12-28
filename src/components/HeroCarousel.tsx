@@ -57,7 +57,7 @@ export function HeroCarousel() {
               onMouseLeave={() => setPaused(false)}
               className="block focus-visible:outline-offset-[-12px]"
             >
-              <span className="block text-4xl font-semibold tracking-[-0.02em] text-ink sm:text-5xl md:text-6xl">
+              <span className="block text-lg font-semibold tracking-[-0.02em] text-ink sm:text-xl md:text-2xl">
                 {consulto.title}
               </span>
               <span className="mt-3 block text-sm text-muted">
