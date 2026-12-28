@@ -221,7 +221,7 @@ export const ABOUT = {
   bio: [
     'La mia formazione accademica e umanistica guida il modo in cui osservo e leggo le carte. Mi sono formata come grafica e sono laureata in Tecniche della Comunicazione Visiva.',
     'Ho approfondito la scultura contemporanea e la filosofia classica. Questo percorso cura il mio sguardo per la composizione, il colore e i simboli, sempre letti nel loro contesto storico, iconografico e simbolico.',
-    'Il mio cammino unisce tarologia esoterica, tradizione iconografica, Rider Waite Smith, pratiche olistiche di ascolto e consapevolezza. Le sei tappe del percorso: Tarocchi Rider Waite Smith con Mariangela Aggio e le restanti. Sono Operatore Olistico ai sensi della Legge 4/2013.',
+    'Il mio cammino unisce tarologia esoterica, tradizione iconografica, Rider Waite Smith, pratiche olistiche di ascolto e consapevolezza. Le sei tappe del mio percorso formativo sono elencate più sotto. Sono Operatore Olistico ai sensi della Legge 4/2013.',
   ],
   stats: [
     { value: '6', label: 'Percorsi di formazione' },
@@ -331,8 +331,6 @@ export const PROJECT_TYPES = ['Consulto Breve', 'Consulto Essenziale', 'Consulto
 export const BUDGETS = ['Chiamata vocale online', 'Studio a Macerata', 'Non so ancora'] as const
 export const TIMELINES = ['Prima possibile', 'Entro due settimane', 'Entro un mese', 'Sto ancora pensando'] as const
 
-export const CLIENTS_LINE = 'Di questo parliamo durante una lettura: con riservatezza e senza giudizio.'
-
 export type Review = {
   author: string
   date: string
@@ -341,11 +339,11 @@ export type Review = {
 }
 
 export const REVIEWS: Review[] = [
-  { author: 'Caterina Ercoli', date: '27 settembre 2026', stars: 5, text: 'Un\'esperienza che ti cambia la prospettiva! ⭐⭐⭐⭐⭐ La lettura è stata di una precisione impressionante: ha colto aspetti della mia situazione che non avevo detto a nessuno. Non si tratta di "prevedere il futuro", ma di un vero e proprio percorso di consapevolezza. La cartomante, Teresa, è fantastica.. di un\'empatia, una dolcezza e una professionalità rare. Mi ha trasmesso una serenità enorme e mi ha dato i consigli giusti per affrontare un momento di grande confusione. Il sito è intuitivo, serio e velocissimo. Consigliatissimo! Grazie di cuore ❤️' },
+  { author: 'Caterina Ercoli', date: '27 settembre 2026', stars: 5, text: 'Un\'esperienza che ti cambia la prospettiva! ⭐⭐⭐⭐⭐ La lettura è stata di una precisione impressionante: ha colto aspetti della mia situazione che non avevo detto a nessuno. Non si tratta di "prevedere il futuro", ma di un vero e proprio percorso di consapevolezza. La cartomante, Teresa, è fantastica: di un\'empatia, una dolcezza e una professionalità rare. Mi ha trasmesso una serenità enorme e mi ha dato i consigli giusti per affrontare un momento di grande confusione. Il sito è intuitivo, serio e velocissimo. Consigliatissimo! Grazie di cuore ❤️' },
   { author: 'Anna Moriconi', date: '30 agosto 2026', stars: 5, text: 'Una professionista attenta e sempre disponibile, la consiglio a chi come me ha scoperto da poco il mondo dei tarocchi :)' },
-  { author: 'zoe di giacomo', date: '10 agosto 2026', stars: 5, text: 'Teresa è una grandissima professionista del mestiere, gentile e disponibile. La consultazione è stata molto interessante e precisa, Teresa nei suoi modi e con la sua voce suave fornisce interpretazioni dettagliate e capaci di guidarti al fin di far quadrare ciò che ti dà pensiero. ☺️' },
+  { author: 'Zoe Di Giacomo', date: '10 agosto 2026', stars: 5, text: 'Teresa è una grandissima professionista del mestiere, gentile e disponibile. La consultazione è stata molto interessante e precisa, Teresa nei suoi modi e con la sua voce suave fornisce interpretazioni dettagliate e capaci di guidarti al fin di far quadrare ciò che ti dà pensiero. ☺️' },
   { author: 'Maureen', date: '14 luglio 2026', stars: 5, text: 'Ho fatto una consulenza con Teresa, mi sono trovata benissimo, lei sa leggere oltre, a livello molto più profondo, scende nel tuo sé interiore, ti aiuta a guardarti dentro e dare una lettura completa della tua vita, ti accompagna in un viaggio di introspezione molto emozionante. Tornerò sicuramente ❤️' },
-  { author: 'Martina Rossetti', date: '11 luglio 2026', stars: 5, text: 'Sei una persona speciale e bravissima unica tvtb' },
+  { author: 'Martina Rossetti', date: '11 luglio 2026', stars: 5, text: 'Sei una persona speciale e bravissima, unica, tvb' },
   { author: 'Giuseppina Frassino', date: '4 gennaio 2026', stars: 5, text: 'Bellissima esperienza, grazie!!!' },
   { author: 'Maria Cristina Lombardo', date: '3 gennaio 2026', stars: 5, text: 'Teresa è stata gentilissima nei miei confronti, pronta ad ascoltarmi e a darmi qualunque risposta io volessi. Mi ha fatta sentire molto a mio agio🥰' },
   { author: 'Francesca D\'Emma', date: '30 settembre 2025', stars: 5, text: 'Persona seria e competente, le ho dato 5 stelle perché consiglio vivamente un consulto con lei!' },

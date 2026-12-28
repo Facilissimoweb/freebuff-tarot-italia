@@ -8,7 +8,7 @@ import { HeroCarousel } from '../components/HeroCarousel'
 import { ProductRender } from '../components/ProductRender'
 import { Reveal } from '../components/Reveal'
 import { ReviewsCarousel } from '../components/ReviewsCarousel'
-import { ABOUT, CLIENTS_LINE, CONSULTI, TONES, whatsappBooking, type Consulto } from '../data'
+import { ABOUT, CONSULTI, TONES, whatsappBooking, type Consulto } from '../data'
 import { pad } from '../lib/format'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
@@ -115,7 +115,6 @@ export function Home() {
             <Stat key={s.label} {...s} />
           ))}
         </div>
-        <p className="mt-16 text-sm text-muted">{CLIENTS_LINE}</p>
       </section>
 
       {selected && createPortal(

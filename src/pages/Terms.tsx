@@ -27,7 +27,7 @@ export function Terms() {
         <p>L’assistenza e il supporto agli utenti sono garantiti attraverso i canali ufficiali di Tarot Italia.</p>
         <ul className="list-disc space-y-2 pl-5">
           <li>Canale WhatsApp: <a href="https://wa.me/393791038253" target="_blank" rel="noreferrer" className="link-underline text-ink">+39 379 103 82 53</a></li>
-          <li>Contatto Telefonico: <a href="https://wa.me/393791038253" target="_blank" rel="noreferrer" className="link-underline text-ink">+39 379 103 82 53</a></li>
+          <li>Contatto Telefonico: <a href="tel:+393791038253" className="link-underline text-ink">+39 379 103 82 53</a></li>
         </ul>
       </LegalSection>
     </LegalPage>
