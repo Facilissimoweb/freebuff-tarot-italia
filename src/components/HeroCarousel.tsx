@@ -81,9 +81,9 @@ export function HeroCarousel() {
           <img
             src={SITE.logo}
             alt={`Logo di ${SITE.name}`}
-            width={875}
-            height={875}
-            className="h-32 w-32 object-contain md:h-48 md:w-48"
+            width={512}
+            height={512}
+            className="h-40 w-40 rounded-full object-cover md:h-56 md:w-56"
             decoding="async"
           />
           <h1 className="font-display text-hero text-ink">
