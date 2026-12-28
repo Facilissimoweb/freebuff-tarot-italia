@@ -106,7 +106,7 @@ export function IconButton({
 }
 
 /** A text link with an arrow and an underline that grows on hover. */
-export function ArrowLink({ className, children, external, force, ...rest }: LinkProps & { external?: boolean; force?: Force }) {
+export function ArrowLink({ className, children, external, force, light, ...rest }: LinkProps & { external?: boolean; force?: Force; light?: boolean }) {
   const inner = (
     <>
       <span className="link-underline" data-force={force === 'hover' ? 'hover' : undefined}>
@@ -115,7 +115,7 @@ export function ArrowLink({ className, children, external, force, ...rest }: Lin
       <ArrowUpRight className="size-4 transition-transform duration-[var(--duration-base)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
     </>
   )
-  const cls = cx('group inline-flex min-h-10 items-center gap-1 rounded-[var(--radius-xs)] text-sm font-medium text-ink', className)
+  const cls = cx('group inline-flex min-h-10 items-center gap-1 rounded-[var(--radius-xs)] text-sm font-medium', light ? 'text-white' : 'text-ink', className)
   if (external) {
     return (
       <a href={String(rest.to)} target="_blank" rel="noreferrer" data-force={force === 'focus' ? 'focus' : undefined} className={cls}>

@@ -7,10 +7,10 @@ import type { Force } from './Button'
 const control =
   'w-full rounded-[var(--radius-sm)] border border-line-strong bg-surface px-3.5 text-[16px] text-ink placeholder:text-faint transition-[border-color,box-shadow] duration-[var(--duration-fast)] hover:border-muted data-[force=hover]:border-muted focus:border-ink focus:outline-none focus:shadow-[var(--shadow-focus)] data-[force=focus]:border-ink data-[force=focus]:shadow-[var(--shadow-focus)] disabled:cursor-not-allowed disabled:bg-mist disabled:opacity-60 aria-[invalid=true]:border-danger'
 
-type FieldProps = { label: string; hint?: string; error?: string; optional?: boolean; children: ReactElement<Record<string, unknown>>; className?: string }
+type FieldProps = { label: string; hint?: string; error?: string; optional?: boolean; children: ReactElement<Record<string, unknown>>; className?: string; light?: boolean }
 
-/** Label, control, hint and error, wired together for screen readers. */
-export function Field({ label, hint, error, optional, children, className }: FieldProps) {
+/** Label, control, hint and error, wired together for screen readers. `light` schiarisce i testi per i fondi scuri. */
+export function Field({ label, hint, error, optional, children, className, light }: FieldProps) {
   const id = useId()
   const hintId = hint ? `${id}-hint` : undefined
   const errorId = error ? `${id}-error` : undefined
@@ -20,18 +20,18 @@ export function Field({ label, hint, error, optional, children, className }: Fie
     : children
   return (
     <div className={cx('flex flex-col gap-1.5', className)}>
-      <label htmlFor={id} className="flex items-baseline justify-between text-sm font-medium text-ink">
+      <label htmlFor={id} className={cx('flex items-baseline justify-between text-sm font-medium', light ? 'text-white' : 'text-ink')}>
         {label}
-        {optional && <span className="text-xs font-normal text-muted">Facoltativo</span>}
+        {optional && <span className={cx('text-xs font-normal', light ? 'text-white/70' : 'text-muted')}>Facoltativo</span>}
       </label>
       {child}
       {hint && !error && (
-        <p id={hintId} className="text-xs text-muted">
+        <p id={hintId} className={cx('text-xs', light ? 'text-white/70' : 'text-muted')}>
           {hint}
         </p>
       )}
       {error && (
-        <p id={errorId} className="flex items-center gap-1.5 text-xs font-medium text-danger">
+        <p id={errorId} className={cx('flex items-center gap-1.5 text-xs font-medium', light ? 'text-white' : 'text-danger')}>
           <CircleAlert className="size-3.5 shrink-0" aria-hidden />
           {error}
         </p>
@@ -59,14 +59,20 @@ export function Select({ className, children, force, ...rest }: SelectHTMLAttrib
   )
 }
 
-/** A form-level status line: error or success. */
-export function FormMessage({ tone, children }: { tone: 'error' | 'success'; children: ReactNode }) {
+/** A form-level status line: error or success. `light` schiarisce i testi per i fondi scuri. */
+export function FormMessage({ tone, children, light }: { tone: 'error' | 'success'; children: ReactNode; light?: boolean }) {
   return (
     <div
       role={tone === 'error' ? 'alert' : 'status'}
       className={cx(
         'flex items-start gap-2.5 rounded-[var(--radius-sm)] px-4 py-3 text-sm',
-        tone === 'error' ? 'bg-danger/8 text-danger' : 'bg-success/8 text-success',
+        light
+          ? tone === 'error'
+            ? 'bg-danger/25 text-white'
+            : 'bg-white/10 text-white'
+          : tone === 'error'
+            ? 'bg-danger/8 text-danger'
+            : 'bg-success/8 text-success',
       )}
     >
       {tone === 'error' ? <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden /> : <CircleCheck className="mt-0.5 size-4 shrink-0" aria-hidden />}

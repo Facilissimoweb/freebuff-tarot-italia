@@ -29,7 +29,7 @@ export function NewsletterForm() {
 
   if (subscribed) {
     return (
-      <FormMessage tone="success">
+      <FormMessage tone="success" light>
         Grazie. Le novità arriveranno a {subscribed}.{' '}
         <button type="button" className="link-underline min-h-10 font-medium underline-offset-2" onClick={() => setSubscribed(null)}>
           Usa un altro indirizzo
@@ -39,10 +39,10 @@ export function NewsletterForm() {
   }
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-3 sm:flex-row sm:items-start">
-      <Field label="Email per le novità" error={error} className="flex-1">
+      <Field label="Email per le novità" error={error} light className="flex-1">
         <Input type="email" autoComplete="email" placeholder="nome@esempio.it" value={email} onChange={(e) => setEmail(e.target.value)} />
       </Field>
-      <Button type="submit" loading={busy} iconRight={<ArrowRight className="size-4" aria-hidden />} className="sm:mt-[26px]">
+      <Button type="submit" variant="light" loading={busy} iconRight={<ArrowRight className="size-4" aria-hidden />} className="sm:mt-[26px]">
         Iscriviti
       </Button>
     </form>
