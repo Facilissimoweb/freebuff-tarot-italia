@@ -11,7 +11,7 @@ export function Contact() {
   const [params] = useSearchParams()
   return (
     <>
-      <PageHeader eyebrow="Contatti" title="scrivimi la tua domanda" intro="Poche righe sono sufficienti. Leggo ogni richiesta personalmente e rispondo entro due giorni lavorativi." />
+      <PageHeader eyebrow="Contatti" title="scrivimi la tua domanda" intro="Poche righe sono sufficienti. Compila il modulo: il messaggio si apre in WhatsApp già scritto e lo leggo personalmente." />
       <section className="container-page grid gap-14 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <EnquiryForm initialType={params.get('type') ?? undefined} />
         <aside className="space-y-8 text-sm md:border-l md:border-line md:pl-10" aria-label="Recapiti">

@@ -43,9 +43,7 @@ Le stesse rotte girano in due modi:
 - **Funzione serverless Vercel** (`api/[...path].ts`): unica funzione catch-all che
   usa lo stesso `app` di Hono per tutte le rotte `/api/*`.
 
-Al momento le richieste non vengono salvate né inviate via email: il modulo
-restituisce solo il riferimento. Per collegare un servizio email o un database
-basta modificare `src/server/app.ts`.
+Al momento le richieste non passano dal server: il modulo di contatto apre WhatsApp con il messaggio già scritto e un riferimento (es. `TI-ABC123`). La newsletter chiama `/api/subscribe`, che valida l'email ma non la salva. Per collegare un servizio email o un database basta modificare `src/server/app.ts`.
 
 ## GitHub e Vercel
 

@@ -1,25 +1,24 @@
-import { ArrowRight, RotateCcw } from 'lucide-react'
+import { RotateCcw } from 'lucide-react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 
-import { BUDGETS, PROJECT_TYPES, TIMELINES } from '../data'
-import { postJson } from '../lib/api'
+import { BUDGETS, PROJECT_TYPES, TIMELINES, enquiryReference, whatsappEnquiry } from '../data'
 import { KEYS, useStored } from '../lib/storage'
 import { validateEnquiry, type EnquiryInput, type FieldErrors } from '../shared/validation'
-import { Button } from './Button'
+import { Button, buttonClass } from './Button'
 import { Chip } from './Chip'
 import { Field, FormMessage, Input, Select, Textarea } from './Field'
+import { WhatsAppIcon } from './Bits'
 
 const EMPTY: EnquiryInput = { name: '', email: '', phone: '', projectType: '', budget: '', timeline: '', message: '' }
 
 /**
  * La richiesta di lettura. La bozza viene salvata in questo browser mentre
- * scrivi e cancellata quando il Worker accetta la richiesta.
+ * scrivi; quando invii, il messaggio si apre in WhatsApp già compilato.
  */
 export function EnquiryForm({ initialType }: { initialType?: string }) {
   const [draft, setDraft] = useStored<EnquiryInput>(KEYS.enquiryDraft, EMPTY)
   const [errors, setErrors] = useState<FieldErrors>({})
-  const [status, setStatus] = useState<{ tone: 'error' | 'success'; text: string } | null>(null)
-  const [busy, setBusy] = useState(false)
+  const [sent, setSent] = useState<{ href: string; ref: string } | null>(null)
   const form = useRef<HTMLFormElement>(null)
   const v = { ...EMPTY, ...draft }
 
@@ -39,44 +38,47 @@ export function EnquiryForm({ initialType }: { initialType?: string }) {
     requestAnimationFrame(() => form.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus())
   }
 
-  async function submit(e: FormEvent) {
+  function submit(e: FormEvent) {
     e.preventDefault()
-    setStatus(null)
     const errs = validateEnquiry(v)
     setErrors(errs)
     if (Object.keys(errs).length) {
       focusFirstError(errs)
       return
     }
-    setBusy(true)
-    const res = await postJson<{ reference: string }>('/api/enquiries', v)
-    setBusy(false)
-    if (!res.ok) {
-      setErrors(res.fieldErrors ?? {})
-      setStatus({ tone: 'error', text: res.error })
-      if (res.fieldErrors) focusFirstError(res.fieldErrors)
-      return
-    }
-    setStatus({ tone: 'success', text: `Grazie, ${v.name.split(' ')[0]}. Il riferimento della tua richiesta è ${res.data.reference}. Ti rispondo entro due giorni lavorativi.` })
+    const ref = enquiryReference()
+    const href = whatsappEnquiry({ ...v, name: v.name.trim(), email: v.email.trim(), phone: v.phone.trim(), message: v.message.trim() }, ref)
+    window.open(href, '_blank', 'noopener,noreferrer')
     setDraft(EMPTY)
+    setSent({ href, ref })
   }
 
   const hasDraft = Object.values(v).some(Boolean)
 
-  if (status?.tone === 'success') {
+  if (sent) {
     return (
       <div className="space-y-6">
-        <FormMessage tone="success">{status.text}</FormMessage>
-        <Button variant="outline" onClick={() => setStatus(null)}>
-          Invia un’altra richiesta
-        </Button>
+        <FormMessage tone="success">
+          <p>Si apre WhatsApp con il tuo messaggio già scritto. Controlla il testo e premi Invia nella chat. Se WhatsApp non si apre, usa il pulsante qui sotto.</p>
+          <p className="mt-2 text-ink">
+            Riferimento della richiesta: <span className="font-semibold tabular-nums">{sent.ref}</span>
+          </p>
+        </FormMessage>
+        <div className="flex flex-wrap items-center gap-3">
+          <a href={sent.href} target="_blank" rel="noreferrer" className={buttonClass('whatsapp', 'lg')}>
+            <WhatsAppIcon className="size-4" aria-hidden />
+            <span>Apri WhatsApp</span>
+          </a>
+          <Button variant="outline" onClick={() => setSent(null)}>
+            Invia un’altra richiesta
+          </Button>
+        </div>
       </div>
     )
   }
 
   return (
     <form ref={form} onSubmit={submit} noValidate className="space-y-6" aria-label="Richiesta di lettura">
-      {status && <FormMessage tone="error">{status.text}</FormMessage>}
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Il tuo nome" error={errors.name}>
           <Input name="name" autoComplete="name" value={v.name} onChange={(e) => set('name')(e.target.value)} />
@@ -123,8 +125,8 @@ export function EnquiryForm({ initialType }: { initialType?: string }) {
         <Textarea name="message" value={v.message} onChange={(e) => set('message')(e.target.value)} />
       </Field>
       <div className="flex flex-wrap items-center gap-3">
-        <Button type="submit" size="lg" loading={busy} iconRight={<ArrowRight className="size-4" aria-hidden />}>
-          Invia richiesta
+        <Button type="submit" variant="whatsapp" size="lg" icon={<WhatsAppIcon className="size-4" aria-hidden />}>
+          Continua su WhatsApp
         </Button>
         {hasDraft && (
           <Button
@@ -138,7 +140,7 @@ export function EnquiryForm({ initialType }: { initialType?: string }) {
             Svuota il modulo
           </Button>
         )}
-        <p className="text-xs text-muted">{hasDraft ? 'La bozza è salvata in questo browser.' : 'Ti rispondo entro due giorni lavorativi.'}</p>
+        <p className="text-xs text-muted">{hasDraft ? 'La bozza è salvata in questo browser.' : 'Alla fine si apre WhatsApp con il messaggio già scritto.'}</p>
       </div>
     </form>
   )

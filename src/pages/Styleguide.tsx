@@ -321,7 +321,7 @@ export function Styleguide() {
             <Field label="Focus">
               <Input force="focus" defaultValue="maria@" />
             </Field>
-            <Field label="Con suggerimento" hint="Ti rispondo entro due giorni lavorativi.">
+            <Field label="Con suggerimento" hint="Alla fine si apre WhatsApp con il messaggio già scritto.">
               <Input defaultValue="Maria Teresa Rogani" />
             </Field>
             <Field label="Errore" error="Inserisci un indirizzo email valido.">

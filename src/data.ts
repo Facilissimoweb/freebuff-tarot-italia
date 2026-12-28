@@ -34,6 +34,25 @@ export function whatsappBooking(consulto: { title: string; minutes: number; pric
   return `${WHATSAPP}?text=${encodeURIComponent(text)}`
 }
 
+/** Codice leggibile per una richiesta, senza caratteri che si confondono (0/O, 1/I). */
+export function enquiryReference() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+  let code = ''
+  for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)]
+  return `TI-${code}`
+}
+
+/**
+ * Link WhatsApp per inviare la richiesta del modulo di contatto: il messaggio
+ * è già compilato con i dati inseriti nel modulo e il riferimento.
+ */
+export function whatsappEnquiry(v: { name: string; email: string; phone: string; projectType: string; budget: string; timeline: string; message: string }, ref: string) {
+  let text = `Ciao Maria Teresa, sono ${v.name.trim()}. Vorrei prenotare un consulto.\nRiferimento richiesta: ${ref}\nTipo di lettura: ${v.projectType}\nModalità: ${v.budget}\nQuando: ${v.timeline}\nEmail: ${v.email.trim()}`
+  if (v.phone.trim()) text += `\nTelefono: ${v.phone.trim()}`
+  text += `\n\n${v.message.trim()}`
+  return `${WHATSAPP}?text=${encodeURIComponent(text)}`
+}
+
 export const NAV = [
   { label: 'Home', to: '/' },
   { label: 'Letture', to: '/letture' },
