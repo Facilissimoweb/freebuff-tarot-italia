@@ -19,8 +19,6 @@ export function HeroCarousel() {
   const reduce = useReducedMotion()
   const timer = useRef<number | undefined>(undefined)
   const consulto = items[index]
-  const covers = SITE.heroImages
-  const cover = covers[index % covers.length]
 
   const go = useCallback((i: number) => setIndex((i + items.length) % items.length), [items.length])
 
@@ -34,7 +32,7 @@ export function HeroCarousel() {
     <section
       aria-roledescription="carousel"
       aria-label="Consulti in evidenza"
-      className="relative flex min-h-svh flex-col overflow-hidden bg-[linear-gradient(180deg,#f5f5f3_0%,#cfe0e4_50%,#6f9ca8_100%)]"
+      className="relative flex flex-col overflow-hidden md:min-h-[max(720px,100dvh)]"
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
       onKeyDown={(e) => {
@@ -42,26 +40,8 @@ export function HeroCarousel() {
         if (e.key === 'ArrowLeft') go(index - 1)
       }}
     >
-      {/* immagini di copertina in rotazione, in sincrono con il consulto */}
-      <AnimatePresence initial={false}>
-        <motion.img
-          key={cover}
-          src={cover}
-          alt="Illustrazione di copertina"
-          width={720}
-          height={1280}
-          className="absolute inset-0 h-full w-full object-cover object-bottom select-none pointer-events-none"
-          decoding="async"
-          fetchPriority="high"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-        />
-      </AnimatePresence>
-
-      {/* testo del consulto in loop */}
-      <div className="relative z-10 flex min-h-[clamp(150px,28vh,240px)] flex-1 items-center justify-center pt-[calc(var(--nav-height)+clamp(0.5rem,2vh,1.5rem))]">
+      {/* testo del consulto in loop, senza immagini */}
+      <div className="relative flex min-h-[240px] flex-1 items-center justify-center pt-[calc(var(--nav-height)+1.5rem)]">
         <AnimatePresence initial={false}>
           <motion.div
             key={consulto.id}
@@ -96,17 +76,17 @@ export function HeroCarousel() {
       </p>
 
       {/* name and introduction */}
-      <div className="relative z-10 grid gap-[clamp(0.5rem,1.5vh,1.5rem)] px-4 pt-[clamp(0.75rem,2.5vh,1.5rem)] hero-bottom-pad md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:px-6">
-        <div className="flex flex-col justify-end gap-[clamp(0.5rem,1.5vh,1rem)]">
+      <div className="relative z-10 grid gap-6 px-4 pt-6 pb-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:px-6 md:pb-6">
+        <div className="flex flex-col justify-end gap-4">
           <img
             src={SITE.logo}
             alt={`Logo di ${SITE.name}`}
             width={512}
             height={512}
-            className="h-[clamp(3.5rem,13vh,13rem)] w-[clamp(3.5rem,13vh,13rem)] rounded-full object-cover"
+            className="h-40 w-40 rounded-full object-cover md:h-56 md:w-56"
             decoding="async"
           />
-          <h1 className="font-display text-hero-fit text-ink">
+          <h1 className="font-display text-hero text-ink">
             {SITE.heroName.map((line, i) => (
               <motion.span
                 key={line}
@@ -121,7 +101,7 @@ export function HeroCarousel() {
           </h1>
         </div>
         <motion.div
-          className="flex flex-col justify-end gap-3 md:pb-[0.9vw]"
+          className="flex flex-col justify-end gap-3 md:-ml-[9%] md:pb-[0.9vw]"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}

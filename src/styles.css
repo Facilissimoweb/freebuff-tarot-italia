@@ -148,28 +148,6 @@
   }
 }
 
-/* Bottom padding of the hero: breathing room above the fold, tighter only on
-   very small phones so everything still fits. */
-@utility hero-bottom-pad {
-  padding-bottom: clamp(2rem, 5vh, 4rem);
-  @media (max-height: 520px) and (max-width: 480px) {
-    padding-bottom: 1.25rem;
-  }
-}
-
-/* Hero name: grows with width but also shrinks with viewport height, so the
-   whole hero (title, paragraph, name) fits on short screens without cuts. */
-@utility text-hero-fit {
-  font-size: clamp(3rem, min(calc(0.6rem + 9.6vw), 12.5vh), 10.75rem);
-  line-height: 0.8;
-}
-
-@media (max-height: 500px) {
-  .text-hero-fit {
-    font-size: clamp(2.5rem, min(calc(0.6rem + 9.6vw), 11vh), 10.75rem);
-  }
-}
-
 /* The tight grotesque used for the name, page titles and big numbers. */
 @utility font-display {
   font-weight: 600;
