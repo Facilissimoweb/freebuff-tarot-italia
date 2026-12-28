@@ -1,9 +1,12 @@
-import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone, SquareParking } from 'lucide-react'
 import { useSearchParams } from 'react-router'
 
-import { PageHeader, Tag } from '../components/Bits'
+import { PageHeader, SectionLabel, Tag } from '../components/Bits'
+import { ArrowLink } from '../components/Button'
 import { EnquiryForm } from '../components/EnquiryForm'
-import { SITE } from '../data'
+import { RevealItem } from '../components/Reveal'
+import { MAPS, PARKINGS, SITE } from '../data'
+import { cx } from '../lib/cx'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function Contact() {
@@ -56,6 +59,50 @@ export function Contact() {
             </ol>
           </div>
         </aside>
+      </section>
+
+      <section className="container-page mt-24 md:mt-32" aria-labelledby="parcheggi-title">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <SectionLabel>{PARKINGS.kicker}</SectionLabel>
+            <h2 id="parcheggi-title" className="font-display mt-4 text-5xl leading-[0.9] md:text-7xl">
+              {PARKINGS.title}
+            </h2>
+          </div>
+          <ArrowLink to={MAPS.parking} external>
+            {PARKINGS.searchLabel}
+          </ArrowLink>
+        </div>
+        <p className="max-w-2xl leading-relaxed text-muted">{PARKINGS.intro}</p>
+        <ul className="mt-8 grid gap-4 md:grid-cols-2">
+          {PARKINGS.list.map((p, i) => (
+            <RevealItem key={p.name} delay={(i % 2) * 0.06}>
+              <a
+                href={p.href}
+                target="_blank"
+                rel="noreferrer"
+                className={cx(
+                  'group flex h-full gap-3 rounded-[var(--radius-lg)] border bg-surface p-5 transition-colors duration-[var(--duration-fast)] hover:border-line-strong',
+                  p.closest ? 'border-teal' : 'border-line',
+                )}
+              >
+                <SquareParking className="mt-0.5 size-4 shrink-0 text-teal-deep" aria-hidden />
+                <span className="min-w-0 flex-1">
+                  <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span className="font-medium">{p.name}</span>
+                    {p.closest && <Tag tone="teal">Più vicino</Tag>}
+                  </span>
+                  <span className="mt-0.5 block text-sm text-muted">{p.address}</span>
+                  <span className="mt-1 block text-sm leading-relaxed text-muted">{p.note}</span>
+                </span>
+                <ArrowUpRight
+                  className="mt-0.5 size-4 shrink-0 text-muted transition-transform duration-[var(--duration-base)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden
+                />
+              </a>
+            </RevealItem>
+          ))}
+        </ul>
       </section>
     </>
   )
