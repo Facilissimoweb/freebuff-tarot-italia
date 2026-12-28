@@ -20,9 +20,8 @@ export const SITE = {
   hours: 'Studio a Macerata, in Via Crispi 37, su appuntamento. Letture online ogni giorno, su prenotazione.',
   availability: 'Disponibile per nuove letture, online e dal vivo',
   socials: [
-    { label: 'Instagram', href: 'https://instagram.com/' },
-    { label: 'Facebook', href: 'https://www.facebook.com/' },
-    { label: 'TikTok', href: 'https://www.tiktok.com/' },
+    { label: 'Instagram', href: 'https://www.instagram.com/tarotitalia/' },
+    { label: 'Facebook', href: 'https://www.facebook.com/tarocchimacerata' },
   ],
 } as const
 
@@ -302,7 +301,7 @@ export const POSTS: Post[] = [
     body: [
       'All’inizio ero scettica: pensavo che una lettura vera potesse esistere solo allo stesso tavolo.',
       'Poi è arrivata una chiamata da una signora che viveva lontano e che aveva bisogno di una parola di chiarezza. Abbiamo parlato un’ora. Alla fine mi ha detto: «È come se fosse stata qui».',
-      'In videochiamata stendo le carte davanti alla webcam, le avvicino quando serve, lascio silenzi. Quello che conta non è il mezzo, ma l’attenzione che mettiamo nell’incontro.',
+      'In chiamata vocale stendo le carte davanti a me, una alla volta, e ti racconto quello che vedo: mi fermo dove serve, lascio silenzi. Quello che conta non è il mezzo, ma l’attenzione che mettiamo nell’incontro.',
       'Oggi ricevo richieste da tutta Italia. Ogni volta mi sorprende quanto lontano si possa arrivare restando davvero vicini.',
     ],
   },
