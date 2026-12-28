@@ -20,7 +20,7 @@ export function Nav() {
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 md:gap-6 md:px-6">
         <Logo note={MODE} />
 
-        <nav aria-label="Principale" className="hidden md:block">
+        <nav aria-label="Principale" className="hidden lg:block">
           <ul className="flex items-center gap-6 lg:gap-7">
             {NAV.map((item) => (
               <li key={item.to}>
@@ -41,10 +41,10 @@ export function Nav() {
           </ul>
         </nav>
 
-        <ButtonLink to="/letture" size="sm" className="hidden md:inline-flex">
+        <ButtonLink to="/letture" size="sm" className="hidden lg:inline-flex">
           Prenota
         </ButtonLink>
-        <IconButton aria-label="Apri menu" tone="ghost" className="md:hidden" aria-expanded={open} onClick={() => setOpen(true)}>
+        <IconButton aria-label="Apri menu" tone="ghost" className="lg:hidden" aria-expanded={open} onClick={() => setOpen(true)}>
           <Menu className="size-5" aria-hidden />
         </IconButton>
       </div>
