@@ -19,6 +19,8 @@ export function HeroCarousel() {
   const reduce = useReducedMotion()
   const timer = useRef<number | undefined>(undefined)
   const consulto = items[index]
+  const covers = SITE.heroImages
+  const cover = covers[index % covers.length]
 
   const go = useCallback((i: number) => setIndex((i + items.length) % items.length), [items.length])
 
@@ -40,16 +42,23 @@ export function HeroCarousel() {
         if (e.key === 'ArrowLeft') go(index - 1)
       }}
     >
-      {/* immagine di copertina a tutto schermo */}
-      <img
-        src={SITE.heroImage}
-        alt="Illustrazione: un angelo e putti a linee bianche, un panno blu e un cuore rosso"
-        width={720}
-        height={1280}
-        className="absolute inset-0 h-full w-full object-cover object-bottom select-none pointer-events-none"
-        decoding="async"
-        fetchPriority="high"
-      />
+      {/* immagini di copertina in rotazione, in sincrono con il consulto */}
+      <AnimatePresence initial={false}>
+        <motion.img
+          key={cover}
+          src={cover}
+          alt="Illustrazione di copertina"
+          width={720}
+          height={1280}
+          className="absolute inset-0 h-full w-full object-cover object-bottom select-none pointer-events-none"
+          decoding="async"
+          fetchPriority="high"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+        />
+      </AnimatePresence>
 
       {/* testo del consulto in loop */}
       <div className="relative z-10 flex min-h-[clamp(150px,28vh,240px)] flex-1 items-center justify-center pt-[calc(var(--nav-height)+clamp(0.5rem,2vh,1.5rem))]">
@@ -87,14 +96,14 @@ export function HeroCarousel() {
       </p>
 
       {/* name and introduction */}
-      <div className="relative z-10 grid gap-[clamp(0.5rem,1.5vh,1.5rem)] px-4 pt-[clamp(0.75rem,2.5vh,1.5rem)] pb-[clamp(0.5rem,1.5vh,1.5rem)] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:px-6">
+      <div className="relative z-10 grid gap-[clamp(0.5rem,1.5vh,1.5rem)] px-4 pt-[clamp(0.75rem,2.5vh,1.5rem)] hero-bottom-pad md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:px-6">
         <div className="flex flex-col justify-end gap-[clamp(0.5rem,1.5vh,1rem)]">
           <img
             src={SITE.logo}
             alt={`Logo di ${SITE.name}`}
             width={512}
             height={512}
-            className="h-[clamp(3.5rem,16vh,14rem)] w-[clamp(3.5rem,16vh,14rem)] rounded-full object-cover"
+            className="h-[clamp(3.5rem,13vh,13rem)] w-[clamp(3.5rem,13vh,13rem)] rounded-full object-cover"
             decoding="async"
           />
           <h1 className="font-display text-hero-fit text-ink">

@@ -69,7 +69,7 @@ export function Home() {
     <>
       <HeroCarousel />
 
-      <section className="container-page pt-24 md:pt-32" aria-labelledby="reviews-title">
+      <section className="container-page pt-32 md:pt-44" aria-labelledby="reviews-title">
         <SectionHead id="reviews-title" index="01" label="Recensioni Google" title="cosa dicono di me" action={{ to: 'https://www.google.com/maps/search/?api=1&query=Tarot%20Italia%20Via%20Crispi%2037%20Macerata', text: 'Vedi tutte su Google', external: true }} />
         <Reveal>
           <ReviewsCarousel />
