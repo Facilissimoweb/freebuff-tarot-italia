@@ -159,8 +159,7 @@ export const CONSULTI = {
   welcome: {
     kicker: 'Benvenuto e Accoglimento · Dal Caos al Cosmos',
     heading: 'Ti accolgo esattamente dove ti trovi, senza giudizio né risposte meccaniche.',
-    body: 'Che tu arrivi con una domanda immediata e sincera — anche semplice o legata agli affetti, come «Mi pensa?» — o con il bisogno di fare chiarezza su un passaggio complesso, i miei consulti nascono per trasformare il caos in cosmos. Integro la lettura viva della cartomanzia pura con la tarologia evolutiva attraverso tutti i 78 Arcani, Maggiori e Minori.',
-    body2: 'Non è richiesta alcuna conoscenza preliminare delle carte: ti guido passo dopo passo tra archetipi, motivazioni e chiavi di lettura pratiche perché tu possa uscire con una visione rinnovata e riprendere in mano le redini del tuo percorso. I consulti online si svolgono esclusivamente in modalità chiamata vocale, per favorire ascolto profondo e concentrazione.',
+    body: 'Qui trovi uno spazio di ascolto consapevole, protetto e chiarificatore. Che tu arrivi con una domanda semplice o con un passaggio difficile da capire, ti accolgo così come sei, senza giudizio. Insieme diamo ordine a ciò che senti e cerchiamo chiarezza, passo dopo passo.',
     pillars: [
       {
         title: 'Dal Caos al Cosmos',
