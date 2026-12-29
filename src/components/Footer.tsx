@@ -4,14 +4,18 @@ import { NAV, SITE } from '../data'
 import { ArrowLink } from './Button'
 import { Logo } from './Logo'
 import { NewsletterForm } from './NewsletterForm'
-import { ShaderBackground } from './ShaderBackground'
 
 export function Footer() {
   return (
-    <footer className="on-dark relative mt-24 overflow-hidden border-t border-line bg-ink text-white">
-      <ShaderBackground className="absolute inset-0" />
-      {/* Velo scuro: alza il contrasto dei testi bianchi sulle zone più chiare del flusso. */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-scrim/35" />
+    <footer className="group/footer on-dark relative mt-24 overflow-hidden border-t border-line bg-ink text-white">
+      {/* Immagine di fondo. Al passaggio del mouse si ingrandisce un poco. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover/footer:scale-105"
+        style={{ backgroundImage: "url('/images/fanti.webp')" }}
+      />
+      {/* Velo scuro: tiene chiari i testi bianchi. Al passaggio del mouse diventa più scuro. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-scrim/50 transition-colors duration-700 group-hover/footer:bg-scrim/70" />
       {/* I due blocchi sono relative: così stanno sopra canvas e velo. */}
       <div className="container-page relative grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)]">
         <div className="max-w-md md:col-span-2 lg:col-span-1">
