@@ -154,7 +154,7 @@ export type Consulto = {
 export const CONSULTI = {
   kicker: 'Tariffario trasparente · Chiamata vocale e studio',
   intro:
-    'Quattro durate calibrate per profondità differenti. In ogni sessione leggo Arcani Maggiori e Minori: online in chiamata vocale riservata, oppure di persona a Macerata (Via Crispi 37) su appuntamento — il Consulto Breve è solo online.',
+    'Qui trovi uno spazio di ascolto consapevole, protetto e chiarificatore. Scegli la durata che senti giusta per te.',
   notes: ['Consulti online solo in modalità chiamata vocale', '78 Arcani Maggiori e Minori', 'Nessuna conoscenza richiesta'],
   welcome: {
     kicker: 'Benvenuto e Accoglimento · Dal Caos al Cosmos',
