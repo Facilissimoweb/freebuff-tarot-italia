@@ -38,7 +38,7 @@ export function Works() {
             <p className="mt-5 leading-relaxed">{CONSULTI.welcome.body}</p>
           </Reveal>
           <Reveal delay={0.08} className="relative h-64 overflow-hidden rounded-[var(--radius-xl)] bg-mist lg:h-full">
-            <ProductRender kind="card" tone="teal" angle={-8} label="Mazzo di tarocchi con dettagli in oro" className="absolute inset-0 size-full p-6" />
+            <img src="/images/pagina-letture-benvenuto.webp" alt="Cavallo e amore, tarocco" className="absolute inset-0 size-full object-cover" loading="lazy" />
           </Reveal>
         </div>
         <ol className="mt-6 grid gap-6 md:grid-cols-3">
