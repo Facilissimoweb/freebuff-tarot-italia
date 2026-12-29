@@ -240,6 +240,8 @@ export const CONSULTI = {
     {
       id: '90m',
       title: 'Sessione Integrata',
+      photo: '/images/consulto-sessione-integrata.webp',
+      photoAlt: 'L’Amore, tarocco',
       minutes: 90,
       price: 99,
       focus: 'Vocale o Studio a Macerata',
