@@ -28,7 +28,9 @@ export function Works() {
         </ul>
       </PageHeader>
 
-      <section className="container-page" aria-labelledby="welcome-title">
+      <img src="/images/papessa-e-sole.webp" alt="La Papessa e il Sole, tarocco" className="mt-10 block w-full" loading="lazy" />
+
+      <section className="container-page mt-24" aria-labelledby="welcome-title">
         <div className="grid overflow-hidden rounded-[var(--radius-xl)] bg-surface shadow-[var(--shadow-card)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
           <Reveal className="p-6 md:p-10">
             <SectionLabel>{CONSULTI.welcome.kicker}</SectionLabel>
