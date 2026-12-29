@@ -219,6 +219,8 @@ export const CONSULTI = {
     {
       id: '60m',
       title: 'Consulto Evolutivo Completo',
+      photo: '/images/consulto-evolutivo-completo.webp',
+      photoAlt: 'La Papessa (II), tarocco',
       minutes: 60,
       price: 79,
       focus: 'Vocale o Studio a Macerata',
