@@ -159,19 +159,19 @@ export const CONSULTI = {
   welcome: {
     kicker: 'Benvenuto e Accoglimento · Dal Caos al Cosmos',
     heading: 'Ti accolgo esattamente dove ti trovi, senza giudizio né risposte meccaniche.',
-    body: 'Qui trovi uno spazio di ascolto consapevole, protetto e chiarificatore. Che tu arrivi con una domanda semplice o con un passaggio difficile da capire, ti accolgo così come sei, senza giudizio. Insieme diamo ordine a ciò che senti e cerchiamo chiarezza, passo dopo passo.',
+    body: 'Che tu arrivi con una domanda semplice o con un passaggio difficile da capire, ti accolgo così come sei. Insieme diamo ordine a ciò che senti e cerchiamo chiarezza, passo dopo passo.',
     pillars: [
+      {
+        title: 'Due modalità di ascolto',
+        body: 'Online o dal vivo. Online solo ascolto vocale.',
+      },
       {
         title: 'Dal Caos al Cosmos',
         body: 'Un approccio ibrido tra cartomanzia pura e tarologia evolutiva: anche da una domanda diretta come «Mi pensa?» emergono dinamiche profonde e chiavi di lettura lucide.',
       },
       {
-        title: 'Ascolto Riservato',
-        body: 'Ogni sessione è privata, con spazio per il silenzio interiore e per l’attenzione piena sui simboli dei 78 Arcani.',
-      },
-      {
         title: 'Una Visione Rinnovata',
-        body: 'Non risposte rigide né sentenze: esci dal consulto con tracce pratiche, consapevolezza e orientamento concreto per riprendere le redini del tuo cammino.',
+        body: 'Esci con più chiarezza e un passo concreto da fare, per riprendere in mano il tuo cammino con serenità.',
       },
     ],
   },
