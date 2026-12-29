@@ -10,7 +10,7 @@ export function Footer() {
     <footer className="group/footer on-dark relative mt-24 overflow-hidden border-t border-line bg-ink text-white">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-cover bg-center"
+        className="pointer-events-none absolute inset-0 bg-cover bg-top"
         style={{ backgroundImage: "url('/images/fanti.webp')" }}
       />
       {/* Velo scuro: tiene chiari i testi bianchi. Al passaggio del mouse diventa più scuro. */}
