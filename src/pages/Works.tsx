@@ -154,7 +154,7 @@ export function Works() {
           <div>
             <p className="font-display text-4xl leading-none md:text-5xl">prenota il tuo consulto</p>
             <p className="mt-3 max-w-lg text-muted">
-              Scrivimi per scegliere insieme durata e appuntamento: online in chiamata vocale riservata, oppure in studio a Macerata, in Via Crispi 37.
+              Scrivimi per scegliere insieme durata e appuntamento, in chiamata vocale o in studio a Macerata, in Via Crispi 37.
             </p>
           </div>
           <ButtonLink to="/contatti" size="lg" iconRight={<ArrowRight className="size-4" aria-hidden />}>

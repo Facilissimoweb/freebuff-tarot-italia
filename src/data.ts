@@ -152,7 +152,7 @@ export type Consulto = {
 }
 
 export const CONSULTI = {
-  kicker: 'Tariffario trasparente · Chiamata vocale e studio',
+  kicker: 'Tariffario trasparente · Durate e tariffe',
   intro:
     'Qui trovi uno spazio di ascolto consapevole, protetto e chiarificatore. Scegli la durata che senti giusta per te.',
   notes: ['Consulti online solo in modalità chiamata vocale', '78 Arcani Maggiori e Minori', 'Nessuna conoscenza richiesta'],
@@ -166,8 +166,8 @@ export const CONSULTI = {
         body: 'Un approccio ibrido tra cartomanzia pura e tarologia evolutiva: anche da una domanda diretta come «Mi pensa?» emergono dinamiche profonde e chiavi di lettura lucide.',
       },
       {
-        title: 'Ascolto Solo in Chiamata Vocale',
-        body: 'Online le sessioni avvengono esclusivamente a voce per custodire intimità, silenzio interiore e attenzione piena sui simboli dei 78 Arcani.',
+        title: 'Ascolto Riservato',
+        body: 'Ogni sessione è privata, con spazio per il silenzio interiore e per l’attenzione piena sui simboli dei 78 Arcani.',
       },
       {
         title: 'Una Visione Rinnovata',
@@ -201,7 +201,7 @@ export const CONSULTI = {
       title: 'Consulto Essenziale',
       minutes: 45,
       price: 49,
-      focus: 'Vocale o Studio Macerata (Via Crispi 37)',
+      focus: 'Vocale o Studio a Macerata',
       tone: 'sand',
       kind: 'pentacle',
       paragraphs: [
@@ -219,7 +219,7 @@ export const CONSULTI = {
       title: 'Consulto Evolutivo Completo',
       minutes: 60,
       price: 79,
-      focus: 'Vocale o Studio Macerata (Via Crispi 37)',
+      focus: 'Vocale o Studio a Macerata',
       tone: 'coral',
       kind: 'card',
       paragraphs: [
@@ -238,7 +238,7 @@ export const CONSULTI = {
       title: 'Sessione Integrata',
       minutes: 90,
       price: 99,
-      focus: 'Vocale o Studio Macerata (Via Crispi 37)',
+      focus: 'Vocale o Studio a Macerata',
       tone: 'graphite',
       kind: 'pentacle',
       paragraphs: [
@@ -276,7 +276,7 @@ export const CONSULTI = {
     {
       category: 'Svolgimento e Accoglienza',
       question: 'Come si svolge la lettura, e mi serve una conoscenza preliminare?',
-      answer: 'Non è richiesta alcuna conoscenza preliminare della simbologia o del linguaggio degli arcani. Lavoro integrando la lettura viva della cartomanzia con un percorso di riflessione profonda: ti accolgo esattamente dove ti trovi, guidandoti passo dopo passo attraverso le immagini per decifrare la tua storia. I consulti online avvengono esclusivamente in modalità chiamata vocale.',
+      answer: 'Non è richiesta alcuna conoscenza preliminare della simbologia o del linguaggio degli arcani. Lavoro integrando la lettura viva della cartomanzia con un percorso di riflessione profonda: ti accolgo esattamente dove ti trovi, guidandoti passo dopo passo attraverso le immagini per decifrare la tua storia.',
     },
   ],
   ethics:
