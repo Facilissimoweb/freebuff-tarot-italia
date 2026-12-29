@@ -288,7 +288,7 @@ export const CONSULTI = {
   ethics:
     'Ogni consulto offre una lettura chiara del presente e delle tendenze future nel rispetto del libero arbitrio. Nessuna promessa miracolistica o sostituzione di pareri medici e legali.',
   payment:
-    'Non si paga su questa pagina: «Prenota su WhatsApp» apre la chat con il consulto scelto già scritto nel messaggio. Ti rispondo con giorni e orari liberi e, quando l’appuntamento è fissato, ti mando il link di pagamento.',
+    '«Prenota su WhatsApp» apre la chat con il consulto scelto già scritto nel messaggio. Ti rispondo con giorni e orari liberi e, quando l’appuntamento è fissato, ti mando il link di pagamento.',
 } as const
 
 
