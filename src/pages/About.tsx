@@ -11,6 +11,9 @@ export function About() {
   return (
     <>
       <PageHeader eyebrow={`Chi sono · ${SITE.name}`} title={ABOUT.headline.toLowerCase()} />
+      <figure className="mt-12">
+        <img src="/images/amore-e-altre-sciocchezze.webp" alt="Amore e altre sciocchezze" width={2944} height={1648} className="block h-auto w-full" decoding="async" />
+      </figure>
       <section className="container-page grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
         <Reveal>
           <figure>
