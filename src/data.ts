@@ -185,7 +185,7 @@ export const CONSULTI = {
       tone: 'teal',
       kind: 'card',
       photo: '/images/consulto-breve.webp',
-      photoAlt: 'The Lovers (VI), illustrazione di Sophy Hollington',
+      photoAlt: 'Il Giudizio (XX), tarocco',
       paragraphs: [
         'Una domanda precisa, una lettura mirata, chiarezza immediata.',
         'Quando hai un dubbio puntuale che richiede attenzione — su una relazione, su un’attesa o su una scelta vicina — e desideri comprendere con lucidità cosa si sta muovendo prima di agire.',
@@ -205,7 +205,7 @@ export const CONSULTI = {
       tone: 'sand',
       kind: 'pentacle',
       photo: '/images/consulto-essenziale.webp',
-      photoAlt: 'Il Giudizio (XX), tarocco',
+      photoAlt: 'L’Eremita (IX), tarocco',
       paragraphs: [
         'Per fare ordine quando hai due o tre questioni aperte e vuoi orientare bene le tue energie.',
         'Quando una risposta veloce non basta perché gli ambiti coinvolti sono più d’uno — ad esempio affetti e lavoro, oppure una decisione importante da prendere con equilibrio e senza fretta.',
