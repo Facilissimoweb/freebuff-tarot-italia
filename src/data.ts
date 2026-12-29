@@ -11,7 +11,7 @@ export const SITE = {
   designer: 'Maria Teresa Rogani',
   role: 'Letture di tarocchi online e dal vivo',
   heroIntro: 'Letture di tarocchi online e dal vivo con Maria Teresa Rogani, per fare chiarezza e ritrovare la tua direzione.',
-  intro: 'Tarot Italia dal 2012 è il sito delle letture di tarocchi di Maria Teresa Rogani: incontri online e dal vivo, con calma, ascolto e riservatezza.',
+  intro: 'Incontri online e dal vivo, con calma, ascolto e riservatezza.',
   city: 'Macerata',
   email: 'info@tarotitalia.com',
   phone: '+39 379 103 82 53',
@@ -294,15 +294,13 @@ export const ABOUT = {
   bio: [
     'La mia formazione accademica e umanistica guida il modo in cui osservo e leggo le carte. Mi sono formata come grafica e sono laureata in Tecniche della Comunicazione Visiva.',
     'Ho approfondito la scultura contemporanea e la filosofia classica. Questo percorso cura il mio sguardo per la composizione, il colore e i simboli, sempre letti nel loro contesto storico, iconografico e simbolico.',
-    'Il mio cammino unisce tarologia esoterica, tradizione iconografica, Rider Waite Smith, pratiche olistiche di ascolto e consapevolezza. Le sei tappe del mio percorso formativo sono elencate più sotto. Sono Operatore Olistico ai sensi della Legge 4/2013.',
+    'Il mio cammino unisce tarologia esoterica, tradizione iconografica, pratiche olistiche di ascolto e consapevolezza. Sono Operatore Olistico ai sensi della Legge 4/2013.',
   ],
   stats: [
     { value: '6', label: 'Percorsi di formazione' },
-    { value: '2025', label: 'Percorso Rider Waite Smith' },
-    { value: 'L. 4/2013', label: 'Operatore Olistico' },
     { value: 'IPHM', label: 'Accreditamento' },
   ],
-  closing: 'Puoi prenotare un consulto dedicato per orientare il presente e leggere le evoluzioni future, con rispetto del libero arbitrio. Il metodo nasce dalla ricerca iconografica e arriva all’incontro individuale.',
+  closing: 'Puoi prenotare un consulto dedicato per orientare il presente e leggere le evoluzioni future, con rispetto del libero arbitrio.',
   recognition: [
     { year: '2025', title: 'Tarocchi Rider Waite Smith', detail: 'Mariangela Aggio · Percorso formativo completo su simbologia e lettura' },
     { year: '2023/24', title: 'Accademia Nazionale del Tarocco Esoterico', detail: 'La Società dello Zolfo, Dorian Bones · Studio annuale dei fondamenti esoterici' },
@@ -314,7 +312,7 @@ export const ABOUT = {
   timeline: [
     { years: 'Approfondimento', title: 'Scultura contemporanea', place: 'Studio e pratica' },
     { years: 'Approfondimento', title: 'Filosofia classica', place: 'Studio e ricerca' },
-    { years: 'Oggi', title: 'Operatore Olistico L. 4/2013', place: 'Tarot Italia dal 2012' },
+    { years: 'Oggi', title: 'Operatore Olistico', place: 'Tarot Italia dal 2012' },
   ],
 }
 
