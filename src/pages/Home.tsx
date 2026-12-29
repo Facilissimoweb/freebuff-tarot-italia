@@ -69,7 +69,7 @@ export function Home() {
     <>
       <HeroCarousel />
 
-      <img src="/images/banner-home.webp" alt="Banner Tarot Italia" className="block w-full" />
+      <img src="/images/banner-home.webp" alt="Banner Tarot Italia" className="block w-full" loading="lazy" />
 
       <section className="container-page pt-24 md:pt-32" aria-labelledby="reviews-title">
         <SectionHead id="reviews-title" index="01" label="Recensioni Google" title="cosa dicono di me" action={{ to: 'https://www.google.com/maps/search/?api=1&query=Tarot%20Italia%20Via%20Crispi%2037%20Macerata', text: 'Vedi tutte su Google', external: true }} />
