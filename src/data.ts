@@ -204,6 +204,8 @@ export const CONSULTI = {
       focus: 'Vocale o Studio a Macerata',
       tone: 'sand',
       kind: 'pentacle',
+      photo: '/images/consulto-essenziale.webp',
+      photoAlt: 'Il Giudizio (XX), tarocco',
       paragraphs: [
         'Per fare ordine quando hai due o tre questioni aperte e vuoi orientare bene le tue energie.',
         'Quando una risposta veloce non basta perché gli ambiti coinvolti sono più d’uno — ad esempio affetti e lavoro, oppure una decisione importante da prendere con equilibrio e senza fretta.',
