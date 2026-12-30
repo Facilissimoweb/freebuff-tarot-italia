@@ -199,3 +199,13 @@
   background-size: 200% 100%;
   animation: var(--animate-shimmer);
 }
+
+/* Icona torna su. */
+.return-top {
+  @media (width >= 48rem) {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 50;
+  }
+}

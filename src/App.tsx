@@ -4,6 +4,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
 
 import { CookieBanner } from './components/CookieBanner'
 import { Footer } from './components/Footer'
+import { ReturnTop } from './components/ReturnTop'
 import { Nav } from './components/Nav'
 import { ToastProvider } from './components/Toast'
 import { About } from './pages/About'
@@ -86,6 +87,7 @@ export function App() {
             <Nav />
             <Pages />
             <Footer />
+            <ReturnTop />
             <CookieBanner />
           </div>
         </ToastProvider>
