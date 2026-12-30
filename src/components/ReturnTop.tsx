@@ -36,8 +36,7 @@ export function ReturnTop() {
       animate={{ opacity: canScrollUp() ? 1 : 0 }}
       transition={{ duration: 0.2 }}
       className={cx(
-        'return-top rounded-full border border-ink-2/30 bg-ink/80 text-paper shadow-sm transition-[opacity,transform] duration-[var(--duration-fast)] ease-[var(--ease-out-soft)] hover:bg-ink hover:scale-[0.97] active:scale-95 active:translate-y-0.5',
-        'pointer-events-auto size-11 items-center justify-center',
+        'return-top hidden size-11 items-center justify-center rounded-full border border-line-strong bg-surface text-ink shadow-sm transition-[opacity,transform] duration-[var(--duration-fast)] ease-[var(--ease-out-soft)] hover:border-ink hover:scale-[0.97] active:scale-95 md:inline-flex',
       )}
       aria-label="Torna in cima alla pagina"
     >

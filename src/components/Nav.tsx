@@ -21,40 +21,9 @@ export function Nav() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 md:px-6">
+      <div className="relative mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 md:px-6">
 
-        {/* Sidebar dx: link + CTA. */}
-        <nav aria-label="Secondario" className="hidden items-center gap-4 lg:flex justify-end">
-          <ul className="flex items-center gap-6">
-            {rightOfBrand.map((item) => (
-              <li key={item.to}>
-                <NavLink
-                  to={item.to}
-                  end={item.to === '/'}
-                  className={({ isActive }) =>
-                    cx(
-                      'link-underline inline-flex h-10 items-center whitespace-nowrap rounded-[var(--radius-xs)] text-sm transition-colors duration-[var(--duration-fast)]',
-                      isActive ? 'font-medium text-ink' : 'text-muted hover:text-ink',
-                    )
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-          <ButtonLink to="/letture" size="sm" className="hidden lg:inline-flex">
-            Prenota
-          </ButtonLink>
-          <IconButton aria-label="Apri menu" tone="ghost" className="lg:hidden" aria-expanded={open} onClick={() => setOpen(true)}>
-            <Menu className="size-5" aria-hidden />
-          </IconButton>
-        </nav>
-
-        {/* Brand. */}
-        <Logo note={MODE} />
-
-        {/* Sidebar sx: 2 link. */}
+        {/* Sidebar sx: 2 link (solo desktop). */}
         <nav aria-label="Principale" className="hidden lg:block">
           <ul className="flex items-center gap-6">
             {leftOfBrand.map((item) => (
@@ -75,6 +44,43 @@ export function Nav() {
             ))}
           </ul>
         </nav>
+
+        {/* Brand, centrato sull'intera barra. */}
+        <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+          <Logo note={MODE} className="pointer-events-auto" />
+        </div>
+
+        {/* Sidebar dx: link desktop + CTA + pulsante menu mobile. */}
+        <div className="ml-auto flex items-center justify-end gap-4">
+          <nav aria-label="Secondario" className="hidden lg:block">
+            <ul className="flex items-center gap-6">
+              {rightOfBrand.map((item) => (
+                <li key={item.to}>
+                  <NavLink
+                    to={item.to}
+                    end={item.to === '/'}
+                    className={({ isActive }) =>
+                      cx(
+                        'link-underline inline-flex h-10 items-center whitespace-nowrap rounded-[var(--radius-xs)] text-sm transition-colors duration-[var(--duration-fast)]',
+                        isActive ? 'font-medium text-ink' : 'text-muted hover:text-ink',
+                      )
+                    }
+                  >
+                    {item.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <span className="hidden lg:inline-flex">
+            <ButtonLink to="/letture" size="sm">
+              Prenota
+            </ButtonLink>
+          </span>
+          <IconButton aria-label="Apri menu" tone="ghost" className="lg:hidden" aria-expanded={open} onClick={() => setOpen(true)}>
+            <Menu className="size-5" aria-hidden />
+          </IconButton>
+        </div>
       </div>
 
       <Drawer open={open} onClose={() => setOpen(false)} title="Menu">
