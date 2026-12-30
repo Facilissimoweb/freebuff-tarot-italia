@@ -53,7 +53,7 @@ export function HeroCarousel() {
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
             <div
-              className="aspect-[4/5] h-[clamp(8.5rem,24vh,14rem)] overflow-hidden rounded-[var(--radius-lg)] shadow-[var(--shadow-card)]"
+              className="aspect-[4/5] h-[clamp(8.5rem,24vh,14rem)] lg:h-[clamp(14rem,40vh,30rem)] overflow-hidden rounded-[var(--radius-lg)] shadow-[var(--shadow-card)]"
               style={{ background: TONES[consulto.tone].well }}
             >
               <ProductRender
@@ -119,7 +119,7 @@ export function HeroCarousel() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
         >
-          <p className="max-w-[17rem] text-[15px] leading-[1.3] font-medium tracking-[-0.01em] text-ink">{SITE.heroIntro}</p>
+          <p className="max-w-[17rem] text-[15px] leading-[1.3] font-medium tracking-[-0.01em] text-ink lg:max-w-[30rem] lg:text-2xl lg:leading-[1.25]">{SITE.heroIntro}</p>
         </motion.div>
       </div>
     </section>
