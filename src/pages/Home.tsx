@@ -69,16 +69,22 @@ export function Home() {
     <>
       <HeroCarousel />
 
-      <img src="/images/banner-home.webp" alt="Banner Tarot Italia" className="block w-full" loading="lazy" />
+      {/* su schermi grandi: il banner e' sticky (metà altezza dello schermo) e le sezioni scorrono sopra di lui */}
+      <div className="relative">
+        <div
+          role="img"
+          aria-label="Banner Tarot Italia"
+          className="block w-full aspect-[2048/1146] bg-cover bg-center bg-no-repeat bg-[url(/images/banner-home.webp)] lg:sticky lg:top-[calc(var(--nav-height)+1px)] lg:aspect-auto lg:h-[50vh]"
+        />
 
-      <section className="container-page pt-24 md:pt-32" aria-labelledby="reviews-title">
+        <section className="relative z-10 bg-paper container-page pt-24 md:pt-32" aria-labelledby="reviews-title">
         <SectionHead id="reviews-title" index="01" label="Recensioni Google" title="cosa dicono di me" action={{ to: 'https://www.google.com/maps/search/?api=1&query=Tarot%20Italia%20Via%20Crispi%2037%20Macerata', text: 'Vedi tutte su Google', external: true }} />
         <Reveal>
           <ReviewsCarousel />
         </Reveal>
       </section>
 
-      <section className="container-page pt-24 md:pt-32" aria-labelledby="consulenze-title">
+      <section className="relative z-10 bg-paper container-page pt-24 md:pt-32" aria-labelledby="consulenze-title">
         <SectionHead id="consulenze-title" index="02" label="Tariffe trasparenti" title="i consulti" action={{ to: '/letture#tariffe-title', text: 'Vedi il tariffario completo' }} />
         <div className="grid gap-x-6 gap-y-12 md:grid-cols-2">
           {CONSULTI.tariffs.map((t, i) => (
@@ -89,7 +95,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="container-page pt-24 md:pt-32" aria-labelledby="studio-title">
+      <section className="relative z-10 bg-paper container-page pt-24 md:pt-32" aria-labelledby="studio-title">
         <div className="grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
           <Reveal>
             <SectionLabel index="03">Chi sono</SectionLabel>
@@ -118,6 +124,7 @@ export function Home() {
           ))}
         </Reveal>
       </section>
+      </div>
 
       {selected && createPortal(
         <div className="fixed inset-0 z-[90]">
