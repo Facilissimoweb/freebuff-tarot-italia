@@ -10,19 +10,54 @@ import { Drawer } from './Overlay'
 
 const MODE = 'Letture online · Dal vivo'
 
-/** Single compact sticky bar: brand left, links in the middle, CTA right. */
 export function Nav() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
   useEffect(() => setOpen(false), [pathname])
+
+  /** Anche su desktop, separo il brand al centro: 2 link a sx, 2 a dx delle CTA. */
+  const leftOfBrand = NAV.filter((item) => ['/', '/chi-sono'].includes(item.to))
+  const rightOfBrand = NAV.filter((item) => !['/', '/chi-sono'].includes(item.to))
+
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 md:gap-6 md:px-6">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 md:px-6">
+
+        {/* Sidebar dx: link + CTA. */}
+        <nav aria-label="Secondario" className="hidden items-center gap-4 lg:flex justify-end">
+          <ul className="flex items-center gap-6">
+            {rightOfBrand.map((item) => (
+              <li key={item.to}>
+                <NavLink
+                  to={item.to}
+                  end={item.to === '/'}
+                  className={({ isActive }) =>
+                    cx(
+                      'link-underline inline-flex h-10 items-center whitespace-nowrap rounded-[var(--radius-xs)] text-sm transition-colors duration-[var(--duration-fast)]',
+                      isActive ? 'font-medium text-ink' : 'text-muted hover:text-ink',
+                    )
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+          <ButtonLink to="/letture" size="sm" className="hidden lg:inline-flex">
+            Prenota
+          </ButtonLink>
+          <IconButton aria-label="Apri menu" tone="ghost" className="lg:hidden" aria-expanded={open} onClick={() => setOpen(true)}>
+            <Menu className="size-5" aria-hidden />
+          </IconButton>
+        </nav>
+
+        {/* Brand. */}
         <Logo note={MODE} />
 
+        {/* Sidebar sx: 2 link. */}
         <nav aria-label="Principale" className="hidden lg:block">
-          <ul className="flex items-center gap-6 lg:gap-7">
-            {NAV.map((item) => (
+          <ul className="flex items-center gap-6">
+            {leftOfBrand.map((item) => (
               <li key={item.to}>
                 <NavLink
                   to={item.to}
@@ -40,13 +75,6 @@ export function Nav() {
             ))}
           </ul>
         </nav>
-
-        <ButtonLink to="/letture" size="sm" className="hidden lg:inline-flex">
-          Prenota
-        </ButtonLink>
-        <IconButton aria-label="Apri menu" tone="ghost" className="lg:hidden" aria-expanded={open} onClick={() => setOpen(true)}>
-          <Menu className="size-5" aria-hidden />
-        </IconButton>
       </div>
 
       <Drawer open={open} onClose={() => setOpen(false)} title="Menu">
