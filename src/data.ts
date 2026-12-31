@@ -19,6 +19,7 @@ export const SITE: {
   hours: string
   availability: string
   socials: readonly { label: string; href: string }[]
+  substack: string
 } = {
   name: 'Tarot Italia dal 2012',
   logo: '/images/logo.webp',
@@ -39,6 +40,7 @@ export const SITE: {
     { label: 'Instagram', href: 'https://www.instagram.com/tarotitalia/' },
     { label: 'Facebook', href: 'https://www.facebook.com/tarocchimacerata' },
   ],
+  substack: 'https://tarotitalia.substack.com/',
 }
 
 /**
@@ -597,6 +599,10 @@ export const JOURNAL = {
     `Nel quaderno non c’è nulla che corrisponda a “${query}”${topic ? ` in ${topic}` : ''}.`,
   clear: 'Cancella ricerca',
   readTime: (min: number) => `${min} min di lettura`,
+  substackEyebrow: 'Su Substack',
+  substackTitle: 'Leggimi. O ascoltami.',
+  substackText: 'Il quaderno vive anche su Substack: nuovi articoli e voci da leggere o da ascoltare, dove e quando vuoi.',
+  substackCta: 'Leggimi · Ascoltami',
 }
 
 export const ARTICLE = {

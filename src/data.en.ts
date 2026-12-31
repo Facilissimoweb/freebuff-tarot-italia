@@ -29,6 +29,7 @@ export const SITE = {
     { label: 'Instagram', href: 'https://www.instagram.com/tarotitalia/' },
     { label: 'Facebook', href: 'https://www.facebook.com/tarocchimacerata' },
   ],
+  substack: 'https://tarotitalia.substack.com/',
 }
 
 export function whatsappBooking(consulto: { title: string; minutes: number; price: number }) {
@@ -566,6 +567,10 @@ export const JOURNAL = {
     `There is nothing in the notebook that matches “${query}”${topic ? ` in ${topic}` : ''}.`,
   clear: 'Clear search',
   readTime: (min: number) => `${min} min read`,
+  substackEyebrow: 'On Substack',
+  substackTitle: 'Read me. Or listen to me.',
+  substackText: 'The notebook also lives on Substack: new articles and voices to read or listen to, wherever and whenever you like.',
+  substackCta: 'Read · Listen',
 }
 
 export const ARTICLE = {

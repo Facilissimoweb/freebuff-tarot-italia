@@ -1,9 +1,9 @@
-import { Search } from 'lucide-react'
+import { ArrowUpRight, Search } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 
 import { EmptyState, PageHeader, Tag } from '../components/Bits'
-import { Button } from '../components/Button'
+import { Button, buttonClass } from '../components/Button'
 import { Chip } from '../components/Chip'
 import { Input } from '../components/Field'
 import { ProductRender } from '../components/ProductRender'
@@ -34,7 +34,7 @@ export function PostCover({ post, className }: { post: Post; className?: string 
 }
 
 export function Journal() {
-  const { POSTS: BASE_POSTS, POST_TOPICS, JOURNAL } = useContent()
+  const { POSTS: BASE_POSTS, POST_TOPICS, JOURNAL, SITE } = useContent()
   const { lang } = useLang()
   const { posts: POSTS } = useJournalPosts(BASE_POSTS, lang)
   useDocumentTitle(JOURNAL.metaTitle, JOURNAL.metaDescription)
@@ -100,6 +100,25 @@ export function Journal() {
             ))}
           </ul>
         )}
+        <section
+          aria-labelledby="substack-title"
+          className="mt-20 rounded-[var(--radius-lg)] border border-line bg-mist px-6 py-12 text-center md:px-10 md:py-16"
+        >
+          <p className="text-sm font-medium text-muted">{JOURNAL.substackEyebrow}</p>
+          <h2 id="substack-title" className="font-display mt-3 text-4xl leading-[0.92] text-balance md:text-6xl">
+            {JOURNAL.substackTitle}
+          </h2>
+          <p className="mx-auto mt-4 max-w-md text-muted">{JOURNAL.substackText}</p>
+          <a
+            href={SITE.substack}
+            target="_blank"
+            rel="noreferrer"
+            className={buttonClass('substack', 'lg', 'mt-7')}
+          >
+            <span>{JOURNAL.substackCta}</span>
+            <ArrowUpRight className="size-4" aria-hidden />
+          </a>
+        </section>
       </div>
     </>
   )

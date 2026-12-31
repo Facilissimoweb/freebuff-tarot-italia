@@ -80,7 +80,7 @@ export function Footer() {
             </a>
           </div>
           <ul className="mt-2 flex flex-wrap gap-x-5">
-            {SITE.socials.map((s) => (
+            {[...SITE.socials, { label: 'Substack', href: SITE.substack }].map((s) => (
               <li key={s.label}>
                 <a href={s.href} target="_blank" rel="noreferrer" className="link-underline inline-flex min-h-10 items-center text-white/70 hover:text-white">
                   {s.label}
