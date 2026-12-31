@@ -4,9 +4,9 @@ import type { Post, RenderKind, ToneKey } from '../data'
 import type { SubstackPost, TopicKey } from '../shared/posts'
 import type { Lang } from './language'
 
-// Il Diario unisce gli articoli scritti in src/data.ts con quelli letti dal
-// feed Substack dal server (/api/posts). Se la richiesta non riesce, restano
-// visibili gli articoli statici.
+// Il Diario mostra gli articoli letti dal feed Substack dal server (/api/posts).
+// Se Substack non risponde o non ha articoli, mostra come ripiego gli articoli
+// di esempio scritti in src/data.ts.
 
 const TOPIC_LABELS: Record<Lang, Record<TopicKey, string>> = {
   it: { arcani: 'Arcani', pratica: 'Pratica', diario: 'Diario' },
@@ -53,7 +53,7 @@ function fetchPosts(): Promise<SubstackPost[]> {
   return request
 }
 
-/** Articoli del Diario: prima quelli statici, poi quelli di Substack, dal più recente. */
+/** Articoli del Diario: quelli di Substack dal più recente, o gli esempi se Substack è vuoto. */
 export function useJournalPosts(base: Post[], lang: Lang): { posts: Post[]; loaded: boolean } {
   const [remote, setRemote] = useState<SubstackPost[] | null>(null)
 
@@ -68,9 +68,8 @@ export function useJournalPosts(base: Post[], lang: Lang): { posts: Post[]; load
   }, [])
 
   const posts = useMemo(() => {
-    const known = new Set(base.map((p) => p.slug))
-    const extra = (remote ?? []).filter((p) => !known.has(p.slug)).map((p) => toPost(p, lang))
-    return [...base, ...extra].sort((a, b) => b.date.localeCompare(a.date))
+    if (!remote || remote.length === 0) return base
+    return remote.map((p) => toPost(p, lang)).sort((a, b) => b.date.localeCompare(a.date))
   }, [base, lang, remote])
 
   return { posts, loaded: remote !== null }

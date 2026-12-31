@@ -131,7 +131,7 @@ export const NAV: readonly { label: string; to: string }[] = [
   { label: 'Home', to: '/' },
   { label: 'Letture', to: '/letture' },
   { label: 'Chi sono', to: '/chi-sono' },
-  { label: 'Diario', to: '/diario' },
+  { label: 'Quaderno', to: '/diario' },
   { label: 'Contatti', to: '/contatti' },
 ]
 
@@ -581,25 +581,25 @@ export const ABOUT_PAGE = {
 }
 
 export const JOURNAL = {
-  metaTitle: 'Diario',
+  metaTitle: 'Quaderno',
   metaDescription: 'Articoli e aggiornamenti di Maria Teresa Rogani sui tarocchi, il simbolismo e la lettura.',
-  eyebrow: 'Diario',
+  eyebrow: 'Quaderno',
   title: 'note dal tavolo',
   intro: 'Riflessioni brevi sulle carte, sulla pratica e sulle letture online e dal vivo.',
   filterAria: 'Filtra per argomento',
   all: 'Tutti',
-  searchLabel: 'Cerca nel diario',
+  searchLabel: 'Cerca nel quaderno',
   searchPlaceholder: 'Cerca',
   emptyTitle: 'Nessuna nota trovata',
   emptyBody: (query: string, topic: string | null) =>
-    `Nel diario non c’è nulla che corrisponda a “${query}”${topic ? ` in ${topic}` : ''}.`,
+    `Nel quaderno non c’è nulla che corrisponda a “${query}”${topic ? ` in ${topic}` : ''}.`,
   clear: 'Cancella ricerca',
   readTime: (min: number) => `${min} min di lettura`,
 }
 
 export const ARTICLE = {
   missingTitle: 'Nota non trovata',
-  othersAria: 'Altre note dal diario',
+  othersAria: 'Altre note dal quaderno',
   othersLabel: 'Altre note',
 }
 

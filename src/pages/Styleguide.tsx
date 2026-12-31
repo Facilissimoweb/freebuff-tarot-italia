@@ -401,7 +401,7 @@ export function Styleguide() {
             <EmptyState icon={<Heart className="size-5" aria-hidden />} title="Nessuna lettura salvata" body="Tocca il cuore su una lettura per ritrovarla qui." action={<Button variant="outline">Mostra tutte le letture</Button>} />
           </div>
           <div className="mt-6">
-            <EmptyState icon={<Search className="size-5" aria-hidden />} title="Nessuna nota trovata" body="Nel diario non c’è nulla che corrisponda alla ricerca." />
+            <EmptyState icon={<Search className="size-5" aria-hidden />} title="Nessuna nota trovata" body="Nel quaderno non c’è nulla che corrisponda alla ricerca." />
           </div>
         </Section>
 

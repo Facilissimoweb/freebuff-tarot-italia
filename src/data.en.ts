@@ -88,7 +88,7 @@ export const NAV = [
   { label: 'Home', to: '/' },
   { label: 'Readings', to: '/letture' },
   { label: 'About me', to: '/chi-sono' },
-  { label: 'Journal', to: '/diario' },
+  { label: 'Notebook', to: '/diario' },
   { label: 'Contact', to: '/contatti' },
 ]
 
@@ -552,25 +552,25 @@ export const ABOUT_PAGE = {
 }
 
 export const JOURNAL = {
-  metaTitle: 'Journal',
+  metaTitle: 'Notebook',
   metaDescription: 'Articles and updates by Maria Teresa Rogani on tarot, symbolism and readings.',
-  eyebrow: 'Journal',
+  eyebrow: 'Notebook',
   title: 'notes from the table',
   intro: 'Short reflections on the cards, on practice and on readings online and in person.',
   filterAria: 'Filter by topic',
   all: 'All',
-  searchLabel: 'Search the journal',
+  searchLabel: 'Search the notebook',
   searchPlaceholder: 'Search',
   emptyTitle: 'No notes found',
   emptyBody: (query: string, topic: string | null) =>
-    `There is nothing in the journal that matches “${query}”${topic ? ` in ${topic}` : ''}.`,
+    `There is nothing in the notebook that matches “${query}”${topic ? ` in ${topic}` : ''}.`,
   clear: 'Clear search',
   readTime: (min: number) => `${min} min read`,
 }
 
 export const ARTICLE = {
   missingTitle: 'Note not found',
-  othersAria: 'Other notes from the journal',
+  othersAria: 'Other notes from the notebook',
   othersLabel: 'Other notes',
 }
 
