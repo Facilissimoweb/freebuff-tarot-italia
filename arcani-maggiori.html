@@ -362,6 +362,16 @@
     .arrow-link svg { width: 16px; height: 16px; transition: transform var(--duration-base) var(--ease-out-soft); }
     .arrow-link:hover svg { transform: translate(2px, -2px); }
     .footer-h { margin-bottom: 12px; font-size: 14px; color: var(--color-muted); }
+    /* Tasti di condivisione (stessi del piè di pagina del sito). */
+    .footer-share { margin-top: 24px; }
+    .share-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .share-btn {
+      display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px;
+      border: 1px solid var(--color-line-strong); border-radius: 999px; color: var(--color-ink);
+      transition: border-color var(--duration-fast) var(--ease-out-soft), background-color var(--duration-fast) var(--ease-out-soft);
+    }
+    .share-btn:hover { border-color: var(--color-ink); background: var(--color-mist); }
+    .share-btn svg { width: 16px; height: 16px; }
     .footer-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
     .footer-links a, .footer-contact a { display: inline-flex; align-items: center; min-height: 40px; min-width: 40px; font-size: 14px; text-decoration: none; border-radius: var(--radius-xs); }
     .footer-contact { font-size: 14px; }
@@ -552,6 +562,10 @@
           <span data-i18n="UI.footerBook">Prenota una lettura</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
         </a>
+        <div class="footer-share">
+          <p class="footer-h" data-i18n="UI.shareLabel">Condividi questa pagina</p>
+          <ul class="share-list" id="share-list"></ul>
+        </div>
       </div>
 
       <nav aria-label="Piè di pagina" data-i18n-aria="UI.footerNav">
@@ -599,6 +613,7 @@
     import * as IT from '/src/data.ts'
     import * as EN from '/src/data.en.ts'
     import { LANG_KEY, readLang, saveLang } from '/src/lib/language.ts'
+    import { SHARE_NETWORKS } from '/src/lib/share.ts'
 
     /* Un solo posto per i testi: src/data.ts (italiano) e src/data.en.ts (inglese). */
     const CONTENT = { it: IT, en: EN };
@@ -751,6 +766,19 @@
       img.src = "/images/arcani/" + card.slug + ".png";
     }
 
+    /* Tasti di condivisione: condividono la scheda aperta (indirizzo con #slug e titolo). */
+    function updateShare() {
+      const list = document.getElementById("share-list");
+      const url = C.SITE.url + "/arcani-maggiori.html#" + currentCard().slug;
+      const title = document.title;
+      list.setAttribute("aria-label", C.UI.shareLabel);
+      list.innerHTML = SHARE_NETWORKS.map(function (n) {
+        const label = C.UI.shareOn(n.name);
+        return '<li><a class="share-btn" href="' + n.href(url, title) + '" target="_blank" rel="noopener noreferrer" aria-label="' + label + '" title="' + label + '">' +
+          '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' + n.glyph + '"/></svg></a></li>';
+      }).join("");
+    }
+
     function render() {
       const card = currentCard();
       const data = card[state.orientation];
@@ -774,6 +802,7 @@
       document.getElementById("card-meta").textContent = page.cardMeta(page.elements[card.element], card.planet, card.num);
       document.getElementById("detail-footer-label").textContent = page.footerCard + card.num + ". " + card.name;
       document.title = page.cardTitle(card.num, card.name);
+      updateShare();
 
       document.getElementById("card-wrapper").classList.toggle("is-reversed", reversed);
       const btnUpright = document.getElementById("btn-upright");
