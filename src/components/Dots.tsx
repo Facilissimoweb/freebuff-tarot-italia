@@ -1,17 +1,19 @@
 import { cx } from '../lib/cx'
+import { useContent } from '../lib/i18n'
 import type { Force } from './Button'
 
 /** Slide pagination: a row of small dots; the current one is larger and dark. */
 export function Dots({ count, index, onSelect, labels, force, className }: { count: number; index: number; onSelect: (i: number) => void; labels?: string[]; force?: Force; className?: string }) {
+  const { UI } = useContent()
   return (
-    <div role="group" aria-label="Scegli una lettura" className={cx('flex items-center', className)}>
+    <div role="group" aria-label={UI.dotsGroup} className={cx('flex items-center', className)}>
       {Array.from({ length: count }, (_, i) => {
         const on = i === index
         return (
           <button
             key={i}
             type="button"
-            aria-label={labels?.[i] ? `Mostra ${labels[i]}` : `Mostra elemento ${i + 1}`}
+            aria-label={labels?.[i] ? UI.dotsShow(labels[i]) : UI.dotsShowIndex(i + 1)}
             aria-current={on ? 'true' : undefined}
             data-force={force}
             onClick={() => onSelect(i)}

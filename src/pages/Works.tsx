@@ -4,16 +4,17 @@ import { PageHeader, SectionLabel, Tag, WhatsAppIcon } from '../components/Bits'
 import { ButtonLink, whatsappBookingClass } from '../components/Button'
 import { ProductRender } from '../components/ProductRender'
 import { Reveal, RevealItem } from '../components/Reveal'
-import { CONSULTI, TONES, whatsappBooking } from '../data'
 import { pad } from '../lib/format'
+import { useContent } from '../lib/i18n'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function Works() {
-  useDocumentTitle('Letture', 'Tariffe e schede dei consulti di tarocchi: lettura breve, essenziale, evolutiva e sessione integrata.')
+  const { CONSULTI, TONES, WORKS, UI, whatsappBooking } = useContent()
+  useDocumentTitle(WORKS.metaTitle, WORKS.metaDescription)
 
   return (
     <>
-      <PageHeader eyebrow={CONSULTI.kicker} title="letture" intro={CONSULTI.intro}>
+      <PageHeader eyebrow={CONSULTI.kicker} title={WORKS.title} intro={CONSULTI.intro}>
         <ul className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
           {CONSULTI.notes.map((n, i) => (
             <li key={n} className="flex items-center gap-3">
@@ -28,7 +29,7 @@ export function Works() {
         </ul>
       </PageHeader>
 
-      <img src="/images/papessa-e-sole.webp" alt="La Papessa e il Sole, tarocco" className="mt-10 block w-full" loading="lazy" />
+      <img src="/images/papessa-e-sole.webp" alt={WORKS.photoAlt1} className="mt-10 block w-full" loading="lazy" />
 
       <section className="container-page mt-24" aria-labelledby="welcome-title">
         <div className="grid overflow-hidden rounded-[var(--radius-xl)] bg-surface shadow-[var(--shadow-card)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
@@ -40,7 +41,7 @@ export function Works() {
             <p className="mt-5 leading-relaxed">{CONSULTI.welcome.body}</p>
           </Reveal>
           <Reveal delay={0.08} className="relative h-64 overflow-hidden rounded-[var(--radius-xl)] bg-mist lg:h-full">
-            <img src="/images/pagina-letture-benvenuto.webp" alt="Cavallo e amore, tarocco" className="absolute inset-0 size-full object-cover" loading="lazy" />
+            <img src="/images/pagina-letture-benvenuto.webp" alt={WORKS.photoAlt2} className="absolute inset-0 size-full object-cover" loading="lazy" />
           </Reveal>
         </div>
         <ol className="mt-6 grid gap-6 md:grid-cols-3">
@@ -56,9 +57,9 @@ export function Works() {
 
       <section className="container-page mt-24" aria-labelledby="tariffe-title">
         <Reveal>
-          <SectionLabel>Tariffe · IVA inclusa</SectionLabel>
+          <SectionLabel>{WORKS.tariffsLabel}</SectionLabel>
           <h2 id="tariffe-title" className="font-display mt-4 scroll-mt-24 text-5xl leading-[0.9] md:text-7xl">
-            i consulti
+            {WORKS.tariffsTitle}
           </h2>
         </Reveal>
         <ul className="mt-10 grid gap-5 lg:grid-cols-2">
@@ -66,11 +67,11 @@ export function Works() {
             <RevealItem key={t.id} className="flex min-w-0 flex-col rounded-[var(--radius-xl)] bg-surface p-5 shadow-[var(--shadow-card)] md:p-7">
               <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
                 <p className="inline-flex items-center gap-2 text-sm text-muted">
-                  <Clock className="size-4" aria-hidden /> {t.minutes} min · IVA inclusa
+                  <Clock className="size-4" aria-hidden /> {t.minutes} min · {WORKS.vat}
                 </p>
                 {t.recommended && (
                   <Tag tone="teal">
-                    <BadgeCheck className="size-3.5" aria-hidden /> Il più scelto
+                    <BadgeCheck className="size-3.5" aria-hidden /> {UI.recommended}
                   </Tag>
                 )}
               </div>
@@ -105,8 +106,7 @@ export function Works() {
                   className={whatsappBookingClass('lg')}
                 >
                   <span className="inline-flex items-center gap-2">
-                    <WhatsAppIcon className="size-4" aria-hidden />
-                    Prenota
+                    <WhatsAppIcon className="size-4" aria-hidden /> {UI.book}
                   </span>
                   <span className="text-center">{t.title}</span>
                 </a>
@@ -120,14 +120,14 @@ export function Works() {
       <section className="container-page mt-24" aria-labelledby="faq-title">
         <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
           <Reveal>
-            <SectionLabel>Domande & Metodo · 01 – 05</SectionLabel>
+            <SectionLabel>{WORKS.faqLabel}</SectionLabel>
             <h2 id="faq-title" className="font-display mt-4 text-5xl leading-[0.9] md:text-7xl">
-              domande frequenti
+              {WORKS.faqTitle}
             </h2>
             <div className="mt-8 flex gap-3 rounded-[var(--radius-lg)] bg-teal-soft p-5 text-sm">
               <ShieldCheck className="mt-0.5 size-5 shrink-0 text-teal-deep" aria-hidden />
               <p>
-                <span className="font-semibold">Impegno etico. </span>
+                <span className="font-semibold">{WORKS.ethicsLabel}</span>
                 {CONSULTI.ethics}
               </p>
             </div>
@@ -154,13 +154,13 @@ export function Works() {
       <section className="container-page mt-24">
         <Reveal className="flex flex-col items-start justify-between gap-6 rounded-[var(--radius-xl)] bg-surface p-6 shadow-[var(--shadow-card)] md:flex-row md:items-center md:p-10">
           <div>
-            <p className="font-display text-4xl leading-none md:text-5xl">prenota il tuo consulto</p>
+            <p className="font-display text-4xl leading-none md:text-5xl">{WORKS.ctaTitle}</p>
             <p className="mt-3 max-w-lg text-muted">
-              Scrivimi per scegliere insieme durata e appuntamento, in chiamata vocale o in studio a Macerata, in Via Crispi 37.
+              {WORKS.ctaBody}
             </p>
           </div>
           <ButtonLink to="/contatti" size="lg" iconRight={<ArrowRight className="size-4" aria-hidden />}>
-            Contattami
+            {WORKS.ctaButton}
           </ButtonLink>
         </Reveal>
       </section>

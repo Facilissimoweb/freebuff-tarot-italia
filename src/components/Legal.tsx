@@ -1,11 +1,20 @@
+import { useContent } from '../lib/i18n'
 import { PageHeader } from './Bits'
 import { Reveal } from './Reveal'
 
 export function LegalPage({ title, intro, children }: { title: string; intro?: string; children: React.ReactNode }) {
+  const { LEGAL } = useContent()
   return (
     <>
-      <PageHeader eyebrow="Informazioni legali" title={title} intro={intro} />
-      <article className="container-page max-w-3xl pb-24 text-[15px] leading-relaxed">{children}</article>
+      <PageHeader eyebrow={LEGAL.eyebrow} title={title} intro={intro} />
+      <article className="container-page max-w-3xl pb-24 text-[15px] leading-relaxed">
+        {LEGAL.notice && (
+          <p className="mb-10 rounded-[var(--radius-md)] border border-line bg-surface px-4 py-3 text-sm text-muted">
+            {LEGAL.notice}
+          </p>
+        )}
+        {children}
+      </article>
     </>
   )
 }

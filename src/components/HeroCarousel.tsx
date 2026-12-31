@@ -2,7 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 
-import { CONSULTI, SITE, TONES } from '../data'
+import { useContent } from '../lib/i18n'
 import { Dots } from './Dots'
 import { ProductRender } from './ProductRender'
 
@@ -14,6 +14,7 @@ const INTERVAL = 6500
  * a one-line introduction beside it.
  */
 export function HeroCarousel() {
+  const { CONSULTI, SITE, TONES, HERO } = useContent()
   const items = CONSULTI.tariffs
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
@@ -32,7 +33,7 @@ export function HeroCarousel() {
   return (
     <section
       aria-roledescription="carousel"
-      aria-label="Consulti in evidenza"
+      aria-label={HERO.aria}
       className="relative flex flex-col overflow-hidden lg:min-h-[max(720px,100dvh)]"
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
@@ -85,7 +86,7 @@ export function HeroCarousel() {
         <Dots count={items.length} index={index} onSelect={go} labels={items.map((c) => c.title)} />
       </div>
       <p className="sr-only" aria-live="polite">
-        {`Consulto ${index + 1} di ${items.length}: ${consulto.title}`}
+        {HERO.status(index + 1, items.length, consulto.title)}
       </p>
 
       {/* name and introduction */}
@@ -93,7 +94,7 @@ export function HeroCarousel() {
         <div className="flex flex-col justify-end gap-4">
           <img
             src={SITE.logo}
-            alt={`Logo di ${SITE.name}`}
+            alt={HERO.logoAlt}
             width={512}
             height={512}
             className="h-40 w-40 rounded-full object-cover md:h-56 md:w-56"

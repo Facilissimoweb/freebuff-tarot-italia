@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-import { SITE } from '../data'
+import { useContent } from './i18n'
 
 function setMeta(name: string, content: string, attr: 'name' | 'property' = 'name') {
   let el = document.querySelector(`meta[${attr}="${name}"]`) as HTMLMetaElement | null
@@ -17,6 +17,7 @@ export function useDocumentTitle(
   description?: string,
   jsonLd?: Record<string, unknown>,
 ) {
+  const { SITE } = useContent()
   useEffect(() => {
     const fullTitle = title ? `${title} — ${SITE.name}` : `${SITE.name} — ${SITE.role}`
     document.title = fullTitle
@@ -36,5 +37,5 @@ export function useDocumentTitle(
       document.head.appendChild(script)
     }
     return () => { document.getElementById('page-jsonld')?.remove() }
-  }, [title, description, jsonLd])
+  }, [title, description, jsonLd, SITE])
 }

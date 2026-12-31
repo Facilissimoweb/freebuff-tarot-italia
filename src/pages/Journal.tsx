@@ -8,11 +8,13 @@ import { Chip } from '../components/Chip'
 import { Input } from '../components/Field'
 import { ProductRender } from '../components/ProductRender'
 import { RevealItem } from '../components/Reveal'
-import { POSTS, POST_TOPICS, TONES, type Post } from '../data'
+import type { Post } from '../data'
 import { formatDate } from '../lib/format'
+import { useContent, useLang } from '../lib/i18n'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function PostCover({ post, className }: { post: Post; className?: string }) {
+  const { TONES } = useContent()
   const c = post.cover
   return (
     <div className={className} style={{ background: TONES[c.tone].well }}>
@@ -24,19 +26,21 @@ export function PostCover({ post, className }: { post: Post; className?: string 
 }
 
 export function Journal() {
-  useDocumentTitle('Diario', 'Articoli e aggiornamenti di Maria Teresa Rogani sui tarocchi, il simbolismo e la lettura.')
+  const { POSTS, POST_TOPICS, JOURNAL } = useContent()
+  const { lang } = useLang()
+  useDocumentTitle(JOURNAL.metaTitle, JOURNAL.metaDescription)
   const [topic, setTopic] = useState<string | null>(null)
   const [query, setQuery] = useState('')
   const q = query.trim().toLowerCase()
   const shown = POSTS.filter((p) => (!topic || p.topic === topic) && (!q || (p.title + ' ' + p.excerpt).toLowerCase().includes(q)))
   return (
     <>
-      <PageHeader eyebrow="Diario" title="note dal tavolo" intro="Riflessioni brevi sulle carte, sulla pratica e sulle letture online e dal vivo." />
+      <PageHeader eyebrow={JOURNAL.eyebrow} title={JOURNAL.title} intro={JOURNAL.intro} />
       <div className="container-page">
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-y border-line py-3">
-          <div role="group" aria-label="Filtra per argomento" className="flex flex-wrap gap-2">
+          <div role="group" aria-label={JOURNAL.filterAria} className="flex flex-wrap gap-2">
             <Chip selected={!topic} onClick={() => setTopic(null)}>
-              Tutti
+              {JOURNAL.all}
             </Chip>
             {POST_TOPICS.map((t) => (
               <Chip key={t} selected={topic === t} onClick={() => setTopic(t)}>
@@ -45,16 +49,16 @@ export function Journal() {
             ))}
           </div>
           <label className="relative w-full sm:w-72">
-            <span className="sr-only">Cerca nel diario</span>
+            <span className="sr-only">{JOURNAL.searchLabel}</span>
             <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted" aria-hidden />
-            <Input type="search" placeholder="Cerca" value={query} onChange={(e) => setQuery(e.target.value)} className="pl-10" />
+            <Input type="search" placeholder={JOURNAL.searchPlaceholder} value={query} onChange={(e) => setQuery(e.target.value)} className="pl-10" />
           </label>
         </div>
         {shown.length === 0 ? (
           <EmptyState
             icon={<Search className="size-5" aria-hidden />}
-            title="Nessuna nota trovata"
-            body={`Nel diario non c’è nulla che corrisponda a “${query}”${topic ? ` in ${topic}` : ''}.`}
+            title={JOURNAL.emptyTitle}
+            body={JOURNAL.emptyBody(query, topic)}
             action={
               <Button
                 variant="outline"
@@ -63,7 +67,7 @@ export function Journal() {
                   setTopic(null)
                 }}
               >
-                Cancella ricerca
+                {JOURNAL.clear}
               </Button>
             }
           />
@@ -77,8 +81,8 @@ export function Journal() {
                   </div>
                   <div className="mt-4 flex items-center gap-3 text-sm text-muted">
                     <Tag>{p.topic}</Tag>
-                    <time dateTime={p.date}>{formatDate(p.date)}</time>
-                    <span>{p.readMinutes} min di lettura</span>
+                    <time dateTime={p.date}>{formatDate(p.date, lang)}</time>
+                    <span>{JOURNAL.readTime(p.readMinutes)}</span>
                   </div>
                   <h2 className="mt-3 text-2xl font-semibold tracking-[-0.03em] group-hover:underline group-hover:underline-offset-4">{p.title}</h2>
                   <p className="mt-1 text-muted">{p.excerpt}</p>

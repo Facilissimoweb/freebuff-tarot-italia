@@ -1,8 +1,8 @@
 import { RotateCcw } from 'lucide-react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 
-import { BUDGETS, PROJECT_TYPES, TIMELINES, enquiryReference, whatsappEnquiry } from '../data'
 import { KEYS, useStored } from '../lib/storage'
+import { useContent } from '../lib/i18n'
 import { validateEnquiry, type EnquiryInput, type FieldErrors } from '../shared/validation'
 import { Button, buttonClass } from './Button'
 import { Chip } from './Chip'
@@ -16,6 +16,7 @@ const EMPTY: EnquiryInput = { name: '', email: '', phone: '', projectType: '', b
  * scrivi; quando invii, il messaggio si apre in WhatsApp già compilato.
  */
 export function EnquiryForm({ initialType }: { initialType?: string }) {
+  const { BUDGETS, FORM, PROJECT_TYPES, TIMELINES, enquiryReference, whatsappEnquiry } = useContent()
   const [draft, setDraft] = useStored<EnquiryInput>(KEYS.enquiryDraft, EMPTY)
   const [errors, setErrors] = useState<FieldErrors>({})
   const [sent, setSent] = useState<{ href: string; ref: string } | null>(null)
@@ -23,7 +24,7 @@ export function EnquiryForm({ initialType }: { initialType?: string }) {
   const v = { ...EMPTY, ...draft }
 
   useEffect(() => {
-    if (initialType && (PROJECT_TYPES as readonly string[]).includes(initialType) && !v.projectType) setDraft((d) => ({ ...EMPTY, ...d, projectType: initialType }))
+    if (initialType && PROJECT_TYPES.includes(initialType) && !v.projectType) setDraft((d) => ({ ...EMPTY, ...d, projectType: initialType }))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialType])
 
@@ -40,7 +41,7 @@ export function EnquiryForm({ initialType }: { initialType?: string }) {
 
   function submit(e: FormEvent) {
     e.preventDefault()
-    const errs = validateEnquiry(v)
+    const errs = validateEnquiry(v, { projectTypes: PROJECT_TYPES, budgets: BUDGETS, timelines: TIMELINES, errors: FORM.errors })
     setErrors(errs)
     if (Object.keys(errs).length) {
       focusFirstError(errs)
@@ -59,18 +60,18 @@ export function EnquiryForm({ initialType }: { initialType?: string }) {
     return (
       <div className="space-y-6">
         <FormMessage tone="success">
-          <p>Si apre WhatsApp con il tuo messaggio già scritto. Controlla il testo e premi Invia nella chat. Se WhatsApp non si apre, usa il pulsante qui sotto.</p>
+          <p>{FORM.sentText}</p>
           <p className="mt-2 text-ink">
-            Riferimento della richiesta: <span className="font-semibold tabular-nums">{sent.ref}</span>
+            {FORM.sentRef} <span className="font-semibold tabular-nums">{sent.ref}</span>
           </p>
         </FormMessage>
         <div className="flex flex-wrap items-center gap-3">
           <a href={sent.href} target="_blank" rel="noreferrer" className={buttonClass('whatsapp', 'lg')}>
             <WhatsAppIcon className="size-4" aria-hidden />
-            <span>Apri WhatsApp</span>
+            <span>{FORM.openWhatsapp}</span>
           </a>
           <Button variant="outline" onClick={() => setSent(null)}>
-            Invia un’altra richiesta
+            {FORM.another}
           </Button>
         </div>
       </div>
@@ -78,20 +79,20 @@ export function EnquiryForm({ initialType }: { initialType?: string }) {
   }
 
   return (
-    <form ref={form} onSubmit={submit} noValidate className="space-y-6" aria-label="Richiesta di lettura">
+    <form ref={form} onSubmit={submit} noValidate className="space-y-6" aria-label={FORM.aria}>
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Il tuo nome" error={errors.name}>
+        <Field label={FORM.name} error={errors.name}>
           <Input name="name" autoComplete="name" value={v.name} onChange={(e) => set('name')(e.target.value)} />
         </Field>
-        <Field label="Email" error={errors.email}>
+        <Field label={FORM.email} error={errors.email}>
           <Input name="email" type="email" autoComplete="email" value={v.email} onChange={(e) => set('email')(e.target.value)} />
         </Field>
-        <Field label="Telefono" optional error={errors.phone}>
+        <Field label={FORM.phone} optional error={errors.phone}>
           <Input name="phone" type="tel" autoComplete="tel" value={v.phone} onChange={(e) => set('phone')(e.target.value)} />
         </Field>
-        <Field label="Tipo di lettura" error={errors.projectType}>
+        <Field label={FORM.readingType} error={errors.projectType}>
           <Select name="projectType" value={v.projectType} onChange={(e) => set('projectType')(e.target.value)}>
-            <option value="">Scegli una voce</option>
+            <option value="">{FORM.choose}</option>
             {PROJECT_TYPES.map((t) => (
               <option key={t}>{t}</option>
             ))}
@@ -99,7 +100,7 @@ export function EnquiryForm({ initialType }: { initialType?: string }) {
         </Field>
       </div>
       <fieldset aria-describedby={errors.budget ? 'budget-error' : undefined}>
-        <legend className="mb-2 text-sm font-medium">Modalità</legend>
+        <legend className="mb-2 text-sm font-medium">{FORM.mode}</legend>
         <div className="flex flex-wrap gap-2">
           {BUDGETS.map((b) => (
             <Chip key={b} name="budget" selected={v.budget === b} onClick={() => set('budget')(b)}>
@@ -113,20 +114,20 @@ export function EnquiryForm({ initialType }: { initialType?: string }) {
           </p>
         )}
       </fieldset>
-      <Field label="Quando" error={errors.timeline}>
+      <Field label={FORM.when} error={errors.timeline}>
         <Select name="timeline" value={v.timeline} onChange={(e) => set('timeline')(e.target.value)}>
-          <option value="">Scegli una voce</option>
+          <option value="">{FORM.choose}</option>
           {TIMELINES.map((t) => (
             <option key={t}>{t}</option>
           ))}
         </Select>
       </Field>
-      <Field label="La tua domanda o il tuo messaggio" hint="Racconta in poche righe cosa ti porta qui. Tutto è riservato." error={errors.message}>
+      <Field label={FORM.message} hint={FORM.messageHint} error={errors.message}>
         <Textarea name="message" value={v.message} onChange={(e) => set('message')(e.target.value)} />
       </Field>
       <div className="flex flex-wrap items-center gap-3">
         <Button type="submit" variant="whatsapp" size="lg" icon={<WhatsAppIcon className="size-4" aria-hidden />}>
-          Continua su WhatsApp
+          {FORM.submit}
         </Button>
         {hasDraft && (
           <Button
@@ -137,10 +138,10 @@ export function EnquiryForm({ initialType }: { initialType?: string }) {
               setErrors({})
             }}
           >
-            Svuota il modulo
+            {FORM.clear}
           </Button>
         )}
-        <p className="text-xs text-muted">{hasDraft ? 'La bozza è salvata in questo browser.' : 'Alla fine si apre WhatsApp con il messaggio già scritto.'}</p>
+        <p className="text-xs text-muted">{hasDraft ? FORM.draftSaved : FORM.opensWhatsapp}</p>
       </div>
     </form>
   )

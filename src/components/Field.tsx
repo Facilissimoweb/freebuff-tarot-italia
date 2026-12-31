@@ -2,6 +2,7 @@ import { ChevronDown, CircleAlert, CircleCheck } from 'lucide-react'
 import { cloneElement, isValidElement, useId, type InputHTMLAttributes, type ReactElement, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react'
 
 import { cx } from '../lib/cx'
+import { useContent } from '../lib/i18n'
 import type { Force } from './Button'
 
 const control =
@@ -11,6 +12,7 @@ type FieldProps = { label: string; hint?: string; error?: string; optional?: boo
 
 /** Label, control, hint and error, wired together for screen readers. `light` schiarisce i testi per i fondi scuri. */
 export function Field({ label, hint, error, optional, children, className, light }: FieldProps) {
+  const { UI } = useContent()
   const id = useId()
   const hintId = hint ? `${id}-hint` : undefined
   const errorId = error ? `${id}-error` : undefined
@@ -22,7 +24,7 @@ export function Field({ label, hint, error, optional, children, className, light
     <div className={cx('flex flex-col gap-1.5', className)}>
       <label htmlFor={id} className={cx('flex items-baseline justify-between text-sm font-medium', light ? 'text-white' : 'text-ink')}>
         {label}
-        {optional && <span className={cx('text-xs font-normal', light ? 'text-white/70' : 'text-muted')}>Facoltativo</span>}
+        {optional && <span className={cx('text-xs font-normal', light ? 'text-white/70' : 'text-muted')}>{UI.optional}</span>}
       </label>
       {child}
       {hint && !error && (

@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 
-import { SITE } from '../data'
 import { cx } from '../lib/cx'
+import { useContent } from '../lib/i18n'
 
 /** Il monogramma impilato TA/RO. */
 export function Monogram({ className }: { className?: string }) {
@@ -15,6 +15,7 @@ export function Monogram({ className }: { className?: string }) {
 
 /** `light` inverte il testo in bianco, per i fondi scuri. */
 export function Logo({ className, note, light }: { className?: string; note?: string; light?: boolean }) {
+  const { SITE, UI } = useContent()
   return (
     <Link
       to="/"
@@ -34,7 +35,7 @@ export function Logo({ className, note, light }: { className?: string; note?: st
           TAROT ITALIA<sup className="text-[0.6em]">®</sup>
         </span>
         <span className={cx('mt-0.5 hidden text-[9px] font-medium tracking-[0.02em] sm:block', light ? 'text-white/70' : 'text-muted')}>
-          di M. Teresa
+          {UI.logoBy}
         </span>
         {note && (
           <span className={cx('mt-1 hidden text-[9px] font-medium tracking-[0.12em] uppercase md:block', light ? 'text-white/70' : 'text-muted')}>

@@ -3,7 +3,23 @@
 
 const WHATSAPP = 'https://wa.me/393791038253'
 
-export const SITE = {
+export const SITE: {
+  name: string
+  logo: string
+  heroName: readonly string[]
+  designer: string
+  role: string
+  heroIntro: string
+  intro: string
+  city: string
+  email: string
+  phone: string
+  whatsapp: string
+  address: readonly string[]
+  hours: string
+  availability: string
+  socials: readonly { label: string; href: string }[]
+} = {
   name: 'Tarot Italia dal 2012',
   logo: '/images/logo.webp',
   /** Le due righe del grande nome in home page. */
@@ -23,7 +39,7 @@ export const SITE = {
     { label: 'Instagram', href: 'https://www.instagram.com/tarotitalia/' },
     { label: 'Facebook', href: 'https://www.facebook.com/tarocchimacerata' },
   ],
-} as const
+}
 
 /**
  * Link WhatsApp per prenotare un consulto: il messaggio è già scritto con
@@ -65,7 +81,15 @@ export const MAPS = {
   parking: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`parcheggio near ${STUDIO_MAPS_QUERY}`)}`,
 } as const
 
-export const PARKINGS = {
+export type Parking = { name: string; address: string; note: string; href: string; closest: boolean }
+
+export const PARKINGS: {
+  kicker: string
+  title: string
+  intro: string
+  searchLabel: string
+  list: readonly Parking[]
+} = {
   kicker: 'Arrivo in auto',
   title: 'parcheggi nelle vicinanze',
   intro:
@@ -101,15 +125,15 @@ export const PARKINGS = {
       closest: false,
     },
   ],
-} as const
+}
 
-export const NAV = [
+export const NAV: readonly { label: string; to: string }[] = [
   { label: 'Home', to: '/' },
   { label: 'Letture', to: '/letture' },
   { label: 'Chi sono', to: '/chi-sono' },
   { label: 'Diario', to: '/diario' },
   { label: 'Contatti', to: '/contatti' },
-] as const
+]
 
 // ---------------------------------------------------------------------------
 // Disegni geometrici. Il sito non usa fotografie: ogni vista mostra un disegno
@@ -151,7 +175,16 @@ export type Consulto = {
   recommended?: boolean
 }
 
-export const CONSULTI = {
+export const CONSULTI: {
+  kicker: string
+  intro: string
+  notes: readonly string[]
+  welcome: { kicker: string; heading: string; body: string; pillars: readonly { title: string; body: string }[] }
+  tariffs: Consulto[]
+  faq: readonly { category: string; question: string; answer: string }[]
+  ethics: string
+  payment: string
+} = {
   kicker: 'Tariffario trasparente · Durate e tariffe',
   intro:
     'Qui trovi uno spazio di ascolto consapevole, protetto e chiarificatore. Scegli la durata che senti giusta per te.',
@@ -257,7 +290,7 @@ export const CONSULTI = {
         'Indicato se desideri un lavoro completo in un unico spazio dedicato, con il miglior equilibrio tra tempo, profondità e investimento',
       ],
     },
-  ] satisfies Consulto[],
+  ],
   faq: [
     {
       category: 'Metodo Ibrido',
@@ -289,13 +322,20 @@ export const CONSULTI = {
     'Ogni consulto offre una lettura chiara del presente e delle tendenze future nel rispetto del libero arbitrio. Nessuna promessa miracolistica o sostituzione di pareri medici e legali.',
   payment:
     '«Prenota su WhatsApp» apre la chat con il consulto scelto già scritto nel messaggio. Ti rispondo con giorni e orari liberi e, quando l’appuntamento è fissato, ti mando il link di pagamento.',
-} as const
+}
 
 
 // ---------------------------------------------------------------------------
 // Chi sono
 
-export const ABOUT = {
+export const ABOUT: {
+  headline: string
+  bio: readonly string[]
+  stats: readonly { value: string; label: string }[]
+  closing: string
+  recognition: readonly { year: string; title: string; detail: string }[]
+  timeline: readonly { years: string; title: string; place: string }[]
+} = {
   headline: 'Innanzitutto i tarocchi e non le carte guidano con chiarezza il tuo intuito.',
   bio: [
     'La mia formazione accademica e umanistica guida il modo in cui osservo e leggo le carte. Mi sono formata come grafica e sono laureata in Tecniche della Comunicazione Visiva.',
@@ -331,7 +371,7 @@ export type Post = {
   excerpt: string
   date: string
   readMinutes: number
-  topic: 'Arcani' | 'Pratica' | 'Diario'
+  topic: string
   cover: { kind: RenderKind; tone: ToneKey; angle: number }
   body: string[]
 }
@@ -399,14 +439,14 @@ export const POSTS: Post[] = [
   },
 ]
 
-export const POST_TOPICS = ['Arcani', 'Pratica', 'Diario'] as const
+export const POST_TOPICS: readonly string[] = ['Arcani', 'Pratica', 'Diario']
 
 // ---------------------------------------------------------------------------
 // Scelte del modulo di contatto (condivise con la validazione del Worker)
 
-export const PROJECT_TYPES = ['Consulto Breve', 'Consulto Essenziale', 'Consulto Evolutivo Completo', 'Sessione Integrata', 'Non so ancora'] as const
-export const BUDGETS = ['Chiamata vocale online', 'Studio a Macerata', 'Non so ancora'] as const
-export const TIMELINES = ['Prima possibile', 'Entro due settimane', 'Entro un mese', 'Sto ancora pensando'] as const
+export const PROJECT_TYPES: readonly string[] = ['Consulto Breve', 'Consulto Essenziale', 'Consulto Evolutivo Completo', 'Sessione Integrata', 'Non so ancora']
+export const BUDGETS: readonly string[] = ['Chiamata vocale online', 'Studio a Macerata', 'Non so ancora']
+export const TIMELINES: readonly string[] = ['Prima possibile', 'Entro due settimane', 'Entro un mese', 'Sto ancora pensando']
 
 export type Review = {
   author: string
@@ -436,3 +476,243 @@ export const REVIEWS: Review[] = [
   { author: 'Valentina Sodano', date: '4 febbraio 2025', stars: 5, text: 'Ottima cartomante sia per problemi sentimentali e lavorativi. Disponibile e simpatica. La consiglio vivamente! Grazie Teresa' },
   { author: 'Laurie Capasso', date: '1 febbraio 2025', stars: 5, text: 'Seria e professionale. Disponibile all\'ascolto e vera. Consiglio!' },
 ] as const
+
+// ---------------------------------------------------------------------------
+// Testi dell'interfaccia e delle pagine (cambiano con la lingua).
+
+export const UI = {
+  skip: 'Vai al contenuto',
+  book: 'Prenota',
+  recommended: 'Il più scelto',
+  openMenu: 'Apri menu',
+  drawerTitle: 'Menu',
+  mainNav: 'Principale',
+  mobileNav: 'Menu mobile',
+  footerNav: 'Piè di pagina',
+  legalNav: 'Legale',
+  language: 'Lingua',
+  logoBy: 'di M. Teresa',
+  mode: 'Letture online · Dal vivo',
+  footerQ1: 'hai una domanda',
+  footerQ2: 'da fare alle carte?',
+  footerBook: 'Prenota una lettura',
+  footerSite: 'Sito',
+  styleguide: 'Guida di stile',
+  arcani: 'Arcani maggiori',
+  footerContacts: 'Contatti',
+  footerCredit: 'Maria Teresa Rogani, lettrice di tarocchi.',
+  privacyLink: 'Privacy e cookie',
+  termsLink: 'Termini di servizio',
+  disclaimerLink: 'Disclaimer',
+  optional: 'Facoltativo',
+  returnTop: 'Torna in cima alla pagina',
+  cookieAria: 'Informativa cookie',
+  cookieBefore: 'Questo sito utilizza solo cookie tecnici necessari al funzionamento. Non vengono installati cookie di profilazione o analisi. Maggiori dettagli nell’',
+  cookieLink: 'informativa privacy',
+  cookieAfter: '.',
+  cookieOk: 'Ho capito',
+  dotsGroup: 'Scegli una lettura',
+  dotsShow: (label: string) => `Mostra ${label}`,
+  dotsShowIndex: (i: number) => `Mostra elemento ${i}`,
+  drawerClose: 'Chiudi menu',
+  lightboxImage: (index: number, count: number, caption: string) => `Immagine ${index} di ${count}: ${caption}`,
+  lightboxClose: 'Chiudi visualizzazione',
+  lightboxPrev: 'Immagine precedente',
+  lightboxNext: 'Immagine successiva',
+}
+
+export const HERO = {
+  aria: 'Consulti in evidenza',
+  logoAlt: `Logo di ${SITE.name}`,
+  status: (index: number, total: number, title: string) => `Consulto ${index} di ${total}: ${title}`,
+}
+
+export const HOME = {
+  metaDescription:
+    'Letture di tarocchi online e dal vivo con Maria Teresa Rogani, per fare chiarezza e ritrovare la tua direzione.',
+  bannerAlt: 'Banner Tarot Italia',
+  reviewsLabel: 'Recensioni Google',
+  reviewsTitle: 'cosa dicono di me',
+  reviewsAction: 'Vedi tutte su Google',
+  consulenzeLabel: 'Tariffe trasparenti',
+  consulenzeTitle: 'i consulti',
+  consulenzeAction: 'Vedi il tariffario completo',
+  aboutLabel: 'Chi sono',
+  aboutTitle: 'M. Teresa Rogani Tarologa e Cartomante',
+  aboutBody:
+    'Unisco tarologia esoterica allo studio dell’ iconografia dei mazzi storici. Il mio ascolto è privo di giudizio e orientato alla ricerca di risposte pratiche, percorribili, che restituiscano al richiedente la totale libertà di azione.',
+  closeDetail: 'Chiudi scheda',
+}
+
+export const WORKS = {
+  metaTitle: 'Letture',
+  metaDescription: 'Tariffe e schede dei consulti di tarocchi: lettura breve, essenziale, evolutiva e sessione integrata.',
+  title: 'letture',
+  photoAlt1: 'La Papessa e il Sole, tarocco',
+  photoAlt2: 'Cavallo e amore, tarocco',
+  tariffsLabel: 'Tariffe · IVA inclusa',
+  tariffsTitle: 'i consulti',
+  vat: 'IVA inclusa',
+  faqLabel: 'Domande & Metodo · 01 – 05',
+  faqTitle: 'domande frequenti',
+  ethicsLabel: 'Impegno etico. ',
+  ctaTitle: 'prenota il tuo consulto',
+  ctaBody:
+    'Scrivimi per scegliere insieme durata e appuntamento, in chiamata vocale o in studio a Macerata, in Via Crispi 37.',
+  ctaButton: 'Contattami',
+}
+
+export const ABOUT_PAGE = {
+  metaTitle: 'Chi sono',
+  metaDescription:
+    'Chi è Maria Teresa Rogani, tarologa e operatrice olistica a Macerata: percorso, metodo e riconoscimenti.',
+  eyebrow: `Chi sono · ${SITE.name}`,
+  photoAlt: 'Amore e altre sciocchezze',
+  logoCaption: `Logo di ${SITE.name}`,
+  journeyAria: 'Percorso e formazione',
+  journeyLabel: 'Percorso',
+  trainingLabel: 'Formazione e tappe',
+  closingLabel: 'Dalla ricerca iconografica all’incontro individuale',
+  cta: 'Prenota un consulto',
+}
+
+export const JOURNAL = {
+  metaTitle: 'Diario',
+  metaDescription: 'Articoli e aggiornamenti di Maria Teresa Rogani sui tarocchi, il simbolismo e la lettura.',
+  eyebrow: 'Diario',
+  title: 'note dal tavolo',
+  intro: 'Riflessioni brevi sulle carte, sulla pratica e sulle letture online e dal vivo.',
+  filterAria: 'Filtra per argomento',
+  all: 'Tutti',
+  searchLabel: 'Cerca nel diario',
+  searchPlaceholder: 'Cerca',
+  emptyTitle: 'Nessuna nota trovata',
+  emptyBody: (query: string, topic: string | null) =>
+    `Nel diario non c’è nulla che corrisponda a “${query}”${topic ? ` in ${topic}` : ''}.`,
+  clear: 'Cancella ricerca',
+  readTime: (min: number) => `${min} min di lettura`,
+}
+
+export const ARTICLE = {
+  missingTitle: 'Nota non trovata',
+  othersAria: 'Altre note dal diario',
+  othersLabel: 'Altre note',
+}
+
+export const CONTACT = {
+  metaTitle: 'Contatti',
+  metaDescription: 'Contatta Tarot Italia per prenotare un consulto online o dal vivo a Macerata.',
+  eyebrow: 'Contatti',
+  title: 'scrivimi la tua domanda',
+  intro:
+    'Poche righe sono sufficienti. Compila il modulo: il messaggio si apre in WhatsApp già scritto e lo leggo personalmente.',
+  asideAria: 'Recapiti',
+  nextTitle: 'Cosa succede dopo',
+  nextSteps: [
+    'Ti rispondo con qualche domanda.',
+    'Fissiamo insieme l’appuntamento, online o dal vivo.',
+    'Ricevi i dettagli per collegarti o l’indirizzo dell’incontro.',
+  ],
+  closest: 'Più vicino',
+}
+
+export const FAQ_PAGE = {
+  metaTitle: 'FAQ',
+  metaDescription: 'Domande frequenti su metodo, deontologia e svolgimento dei consulti di Tarot Italia.',
+  eyebrow: 'Domande frequenti',
+  title: 'faq',
+  intro: 'Chiarimenti sul metodo olistico, i confini deontologici e lo svolgimento dei consulti.',
+  homepage: [
+    {
+      category: 'Approccio olistico',
+      q: 'Come le carte di Tarot Italia leggono il presente e prevedono il futuro?',
+      a: 'Nel metodo Tarot Italia gli Arcani illuminano le dinamiche attuali e tracciano linee predittive di sviluppo futuro. La lettura predittiva individua scenari, opportunità e snodi in arrivo rispettando sempre il tuo libero arbitrio, così puoi fare scelte lucide e consapevoli.',
+    },
+    {
+      category: 'Ruolo professionale',
+      q: 'Qual è il campo di azione di un Operatore Olistico ai sensi della Legge 4/2013?',
+      a: 'Maria Teresa Rogani opera come Operatore Olistico ai sensi della Legge 4/2013 sulle professioni non organizzate. Il counselling offre ascolto empatico, lettura simbolica e predittiva e stimoli per la consapevolezza interiore, senza mai sostituire medici, psicoterapeuti, psichiatri o consulenti legali.',
+    },
+    {
+      category: 'Codice deontologico',
+      q: 'Quali richieste sono escluse per deontologia professionale?',
+      a: 'Nessuna diagnosi o indicazione medica, nessuna prognosi su malattia o morte, nessun consiglio legale o finanziario vincolante. Sono categoricamente esclusi rituali magici, legamenti o promesse di risultati garantiti.',
+    },
+    {
+      category: 'Svolgimento del consulto',
+      q: 'Come mi preparo a una lettura di 20, 45, 60 o 90 minuti?',
+      a: 'Porta con te una o più domande chiare sul tuo percorso presente o sugli sviluppi futuri — professionali, creativi o relazionali. Le letture online avvengono esclusivamente in chiamata vocale privata: dopo la prenotazione riceverai i dati di connessione o l’indirizzo di Via Crispi 37 a Macerata per un incontro in studio.',
+    },
+    {
+      category: 'Riservatezza',
+      q: 'I temi condivisi durante l’incontro restano riservati?',
+      a: 'Sì. Ogni dialogo rispetta la massima riservatezza professionale: le sessioni non vengono registrate né condivise con terzi, e i dati di prenotazione sono trattati unicamente per gestire l’appuntamento.',
+    },
+  ],
+}
+
+export const NOT_FOUND = {
+  metaTitle: 'Non trovata',
+  metaDescription: 'Pagina non trovata su tarotitalia.com.',
+  line1: 'quattro',
+  line2: 'zero quattro',
+  body: (what: string) => `Questa ${what} è capovolta, oppure non è mai uscita dal mazzo.`,
+  home: 'Torna alla home',
+  readings: 'Vedi le letture',
+  whatPage: 'pagina',
+  whatNote: 'nota',
+}
+
+export const FORM = {
+  aria: 'Richiesta di lettura',
+  name: 'Il tuo nome',
+  email: 'Email',
+  phone: 'Telefono',
+  readingType: 'Tipo di lettura',
+  choose: 'Scegli una voce',
+  mode: 'Modalità',
+  when: 'Quando',
+  message: 'La tua domanda o il tuo messaggio',
+  messageHint: 'Racconta in poche righe cosa ti porta qui. Tutto è riservato.',
+  submit: 'Continua su WhatsApp',
+  clear: 'Svuota il modulo',
+  draftSaved: 'La bozza è salvata in questo browser.',
+  opensWhatsapp: 'Alla fine si apre WhatsApp con il messaggio già scritto.',
+  sentText:
+    'Si apre WhatsApp con il tuo messaggio già scritto. Controlla il testo e premi Invia nella chat. Se WhatsApp non si apre, usa il pulsante qui sotto.',
+  sentRef: 'Riferimento della richiesta:',
+  openWhatsapp: 'Apri WhatsApp',
+  another: 'Invia un’altra richiesta',
+  networkError: 'Non riusciamo a raggiungere il server. Controlla la connessione e riprova.',
+  newsletterLabel: 'Email per le novità',
+  newsletterPlaceholder: 'nome@esempio.it',
+  newsletterSubmit: 'Iscriviti',
+  newsletterThanks: (email: string) => `Grazie. Le novità arriveranno a ${email}.`,
+  newsletterOther: 'Usa un altro indirizzo',
+  errors: {
+    name: 'Inserisci il tuo nome.',
+    nameLong: 'Il nome deve avere meno di 120 caratteri.',
+    email: 'Inserisci un indirizzo email valido.',
+    phoneLong: 'Il numero di telefono è troppo lungo.',
+    projectType: 'Scegli un tipo di lettura.',
+    budget: 'Scegli una modalità.',
+    timeline: 'Scegli un periodo.',
+    messageShort: 'Raccontaci qualcosa in più sulla tua domanda (almeno 20 caratteri).',
+    messageLong: 'Il messaggio deve avere meno di 3.000 caratteri.',
+  },
+}
+
+export const REVIEWS_UI = {
+  badge: 'Recensione Google',
+  less: 'Mostra meno',
+  more: 'Continua a leggere',
+  prev: 'Recensione precedente',
+  next: 'Recensione successiva',
+  average: 'valutazione media 5/5 su Google',
+  stars: (n: number) => `${n} stelle su 5`,
+}
+
+export const LEGAL = {
+  eyebrow: 'Informazioni legali',
+  notice: '',
+}

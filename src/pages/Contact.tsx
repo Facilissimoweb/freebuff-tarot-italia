@@ -5,22 +5,23 @@ import { PageHeader, SectionLabel, Tag } from '../components/Bits'
 import { ArrowLink } from '../components/Button'
 import { EnquiryForm } from '../components/EnquiryForm'
 import { Reveal, RevealItem } from '../components/Reveal'
-import { MAPS, PARKINGS, SITE } from '../data'
 import { cx } from '../lib/cx'
+import { useContent } from '../lib/i18n'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 export function Contact() {
-  useDocumentTitle('Contatti', 'Contatta Tarot Italia per prenotare un consulto online o dal vivo a Macerata.')
+  const { CONTACT, MAPS, PARKINGS, SITE } = useContent()
+  useDocumentTitle(CONTACT.metaTitle, CONTACT.metaDescription)
   const [params] = useSearchParams()
   return (
     <>
-      <PageHeader eyebrow="Contatti" title="scrivimi la tua domanda" intro="Poche righe sono sufficienti. Compila il modulo: il messaggio si apre in WhatsApp già scritto e lo leggo personalmente." />
+      <PageHeader eyebrow={CONTACT.eyebrow} title={CONTACT.title} intro={CONTACT.intro} />
       <section className="container-page grid gap-14 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <Reveal>
           <EnquiryForm initialType={params.get('type') ?? undefined} />
         </Reveal>
         <Reveal delay={0.1}>
-        <aside className="space-y-8 text-sm md:border-l md:border-line md:pl-10" aria-label="Recapiti">
+        <aside className="space-y-8 text-sm md:border-l md:border-line md:pl-10" aria-label={CONTACT.asideAria}>
           <Tag tone="teal">{SITE.availability}</Tag>
           <ul className="space-y-3">
             <li>
@@ -54,11 +55,11 @@ export function Contact() {
           </ul>
           <p className="text-muted">{SITE.hours}</p>
           <div>
-            <p className="font-medium">Cosa succede dopo</p>
+            <p className="font-medium">{CONTACT.nextTitle}</p>
             <ol className="mt-3 list-decimal space-y-1.5 pl-4 text-muted">
-              <li>Ti rispondo con qualche domanda.</li>
-              <li>Fissiamo insieme l’appuntamento, online o dal vivo.</li>
-              <li>Ricevi i dettagli per collegarti o l’indirizzo dell’incontro.</li>
+              {CONTACT.nextSteps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
             </ol>
           </div>
         </aside>
@@ -96,7 +97,7 @@ export function Contact() {
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     <span className="font-medium">{p.name}</span>
-                    {p.closest && <Tag tone="teal">Più vicino</Tag>}
+                    {p.closest && <Tag tone="teal">{CONTACT.closest}</Tag>}
                   </span>
                   <span className="mt-0.5 block text-sm text-muted">{p.address}</span>
                   <span className="mt-1 block text-sm leading-relaxed text-muted">{p.note}</span>

@@ -8,8 +8,9 @@ import { HeroCarousel } from '../components/HeroCarousel'
 import { ProductRender } from '../components/ProductRender'
 import { Reveal } from '../components/Reveal'
 import { ReviewsCarousel } from '../components/ReviewsCarousel'
-import { ABOUT, CONSULTI, TONES, whatsappBooking, type Consulto } from '../data'
+import type { Consulto } from '../data'
 import { pad } from '../lib/format'
+import { useContent } from '../lib/i18n'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
 /** Titolo di sezione: numero, etichetta, titolo grande e link a destra. */
@@ -29,6 +30,7 @@ function SectionHead({ id, index, label, title, action }: { id: string; index: s
 
 /** Un consulto come card: apre una scheda con i dettagli, non WhatsApp direttamente. */
 function ConsultoCard({ consulto, index, onSelect }: { consulto: Consulto; index: number; onSelect: (c: Consulto) => void }) {
+  const { UI, TONES } = useContent()
   return (
     <article className="group relative">
       <button type="button" onClick={() => onSelect(consulto)} className="block w-full rounded-[var(--radius-lg)] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ink">
@@ -39,7 +41,7 @@ function ConsultoCard({ consulto, index, onSelect }: { consulto: Consulto; index
           <span className="absolute top-4 left-4 text-xs font-medium text-muted tabular-nums">{pad(index + 1)}</span>
           {consulto.recommended && (
             <Tag tone="teal" className="absolute top-3 right-3">
-              <BadgeCheck className="size-3.5" aria-hidden /> Il più scelto
+              <BadgeCheck className="size-3.5" aria-hidden /> {UI.recommended}
             </Tag>
           )}
         </div>
@@ -61,7 +63,8 @@ function ConsultoCard({ consulto, index, onSelect }: { consulto: Consulto; index
 }
 
 export function Home() {
-  useDocumentTitle(undefined, 'Letture di tarocchi online e dal vivo con Maria Teresa Rogani, per fare chiarezza e ritrovare la tua direzione.')
+  const { CONSULTI, ABOUT, TONES, HOME, UI, whatsappBooking } = useContent()
+  useDocumentTitle(undefined, HOME.metaDescription)
   const [selected, setSelected] = useState<Consulto | null>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
   useFocusTrap(!!selected, dialogRef, () => setSelected(null))
@@ -73,19 +76,19 @@ export function Home() {
       <div className="relative">
         <div
           role="img"
-          aria-label="Banner Tarot Italia"
+          aria-label={HOME.bannerAlt}
           className="block w-full aspect-[2048/1146] bg-cover bg-center bg-no-repeat bg-[url(/images/banner-home.webp)] lg:sticky lg:top-[calc(var(--nav-height)+1px)] lg:aspect-auto lg:h-[50vh]"
         />
 
         <section className="relative z-10 bg-paper container-page pt-24 md:pt-32" aria-labelledby="reviews-title">
-        <SectionHead id="reviews-title" index="01" label="Recensioni Google" title="cosa dicono di me" action={{ to: 'https://www.google.com/maps/search/?api=1&query=Tarot%20Italia%20Via%20Crispi%2037%20Macerata', text: 'Vedi tutte su Google', external: true }} />
+        <SectionHead id="reviews-title" index="01" label={HOME.reviewsLabel} title={HOME.reviewsTitle} action={{ to: 'https://www.google.com/maps/search/?api=1&query=Tarot%20Italia%20Via%20Crispi%2037%20Macerata', text: HOME.reviewsAction, external: true }} />
         <Reveal>
           <ReviewsCarousel />
         </Reveal>
       </section>
 
       <section className="relative z-10 bg-paper container-page pt-24 md:pt-32" aria-labelledby="consulenze-title">
-        <SectionHead id="consulenze-title" index="02" label="Tariffe trasparenti" title="i consulti" action={{ to: '/letture#tariffe-title', text: 'Vedi il tariffario completo' }} />
+        <SectionHead id="consulenze-title" index="02" label={HOME.consulenzeLabel} title={HOME.consulenzeTitle} action={{ to: '/letture#tariffe-title', text: HOME.consulenzeAction }} />
         <div className="grid gap-x-6 gap-y-12 md:grid-cols-2">
           {CONSULTI.tariffs.map((t, i) => (
             <Reveal key={t.id} delay={(i % 2) * 0.08}>
@@ -98,13 +101,13 @@ export function Home() {
       <section className="relative z-10 bg-paper container-page pt-24 md:pt-32" aria-labelledby="studio-title">
         <div className="grid gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
           <Reveal>
-            <SectionLabel index="03">Chi sono</SectionLabel>
+            <SectionLabel index="03">{HOME.aboutLabel}</SectionLabel>
             <h2 id="studio-title" className="font-display mt-4 text-5xl leading-[0.9] text-balance md:text-6xl">
-              M. Teresa Rogani Tarologa e Cartomante
+              {HOME.aboutTitle}
             </h2>
           </Reveal>
           <Reveal delay={0.1} className="md:pt-10">
-            <p className="max-w-xl text-xl leading-snug tracking-[-0.01em]">Unisco tarologia esoterica allo studio dell’ iconografia dei mazzi storici. Il mio ascolto è privo di giudizio e orientato alla ricerca di risposte pratiche, percorribili, che restituiscano al richiedente la totale libertà di azione.</p>
+            <p className="max-w-xl text-xl leading-snug tracking-[-0.01em]">{HOME.aboutBody}</p>
             <ul className="mt-6 border-t border-line">
               {ABOUT.recognition.map((r) => (
                 <li key={r.title + r.year} className="grid grid-cols-1 gap-4 border-b border-line py-3 text-sm md:grid-cols-[5rem_minmax(0,1fr)]">
@@ -147,14 +150,14 @@ export function Home() {
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="font-display text-4xl leading-none">€ {selected.price}</span>
-                  <button type="button" aria-label="Chiudi scheda" onClick={() => setSelected(null)} className="inline-flex size-10 items-center justify-center rounded-full text-muted hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+                  <button type="button" aria-label={HOME.closeDetail} onClick={() => setSelected(null)} className="inline-flex size-10 items-center justify-center rounded-full text-muted hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink">
                     <X className="size-5" aria-hidden />
                   </button>
                 </div>
               </div>
               {selected.recommended && (
                 <Tag tone="teal" className="mt-4">
-                  <BadgeCheck className="size-3.5" aria-hidden /> Il più scelto
+                  <BadgeCheck className="size-3.5" aria-hidden /> {UI.recommended}
                 </Tag>
               )}
               <div className="mt-5 grid gap-6 md:grid-cols-[minmax(0,1fr)_11rem]">
@@ -190,7 +193,7 @@ export function Home() {
                 >
                   <span className="inline-flex items-center gap-2">
                     <WhatsAppIcon className="size-4" aria-hidden />
-                    Prenota
+                    {UI.book}
                   </span>
                   <span className="text-center">{selected.title}</span>
                 </a>

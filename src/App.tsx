@@ -7,6 +7,7 @@ import { Footer } from './components/Footer'
 import { ReturnTop } from './components/ReturnTop'
 import { Nav } from './components/Nav'
 import { ToastProvider } from './components/Toast'
+import { useContent } from './lib/i18n'
 import { About } from './pages/About'
 import { Article } from './pages/Article'
 import { Disclaimer } from './pages/Disclaimer'
@@ -75,13 +76,14 @@ function Pages() {
 }
 
 export function App() {
+  const { UI } = useContent()
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <ToastProvider>
           <ScrollToTop />
           <a href="#main" className="sr-only z-[100] rounded-full bg-ink px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
-            Vai al contenuto
+            {UI.skip}
           </a>
           <div className="flex min-h-svh flex-col">
             <Nav />

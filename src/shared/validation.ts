@@ -1,11 +1,26 @@
 // Validazione condivisa tra i moduli (feedback immediato) e il Worker (fonte
 // di verità). Ogni funzione restituisce una mappa campo -> messaggio; vuota = valida.
-import { BUDGETS, PROJECT_TYPES, TIMELINES } from '../data'
+import { BUDGETS, FORM, PROJECT_TYPES, TIMELINES } from '../data'
 
 export type FieldErrors = Record<string, string>
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '')
+
+export type EnquiryRules = {
+  projectTypes: readonly string[]
+  budgets: readonly string[]
+  timelines: readonly string[]
+  errors: typeof FORM.errors
+}
+
+/** Italian rules, the same ones the Worker uses. */
+const DEFAULT_RULES: EnquiryRules = {
+  projectTypes: PROJECT_TYPES,
+  budgets: BUDGETS,
+  timelines: TIMELINES,
+  errors: FORM.errors,
+}
 
 export type EnquiryInput = {
   name: string
@@ -17,22 +32,23 @@ export type EnquiryInput = {
   message: string
 }
 
-export function validateEnquiry(input: Record<string, unknown>): FieldErrors {
+export function validateEnquiry(input: Record<string, unknown>, rules: EnquiryRules = DEFAULT_RULES): FieldErrors {
   const errors: FieldErrors = {}
+  const e = rules.errors
   const name = str(input.name)
-  if (name.length < 2) errors.name = 'Inserisci il tuo nome.'
-  else if (name.length > 120) errors.name = 'Il nome deve avere meno di 120 caratteri.'
-  if (!EMAIL.test(str(input.email))) errors.email = 'Inserisci un indirizzo email valido.'
-  if (str(input.phone).length > 40) errors.phone = 'Il numero di telefono è troppo lungo.'
-  if (!(PROJECT_TYPES as readonly string[]).includes(str(input.projectType))) errors.projectType = 'Scegli un tipo di lettura.'
-  if (!(BUDGETS as readonly string[]).includes(str(input.budget))) errors.budget = 'Scegli una modalità.'
-  if (!(TIMELINES as readonly string[]).includes(str(input.timeline))) errors.timeline = 'Scegli un periodo.'
+  if (name.length < 2) errors.name = e.name
+  else if (name.length > 120) errors.name = e.nameLong
+  if (!EMAIL.test(str(input.email))) errors.email = e.email
+  if (str(input.phone).length > 40) errors.phone = e.phoneLong
+  if (!rules.projectTypes.includes(str(input.projectType))) errors.projectType = e.projectType
+  if (!rules.budgets.includes(str(input.budget))) errors.budget = e.budget
+  if (!rules.timelines.includes(str(input.timeline))) errors.timeline = e.timeline
   const message = str(input.message)
-  if (message.length < 20) errors.message = 'Raccontaci qualcosa in più sulla tua domanda (almeno 20 caratteri).'
-  else if (message.length > 3000) errors.message = 'Il messaggio deve avere meno di 3.000 caratteri.'
+  if (message.length < 20) errors.message = e.messageShort
+  else if (message.length > 3000) errors.message = e.messageLong
   return errors
 }
 
-export function validateSubscribe(input: Record<string, unknown>): FieldErrors {
-  return EMAIL.test(str(input.email)) ? {} : { email: 'Inserisci un indirizzo email valido.' }
+export function validateSubscribe(input: Record<string, unknown>, invalidEmail: string = FORM.errors.email): FieldErrors {
+  return EMAIL.test(str(input.email)) ? {} : { email: invalidEmail }
 }

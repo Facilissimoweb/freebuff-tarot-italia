@@ -3,28 +3,30 @@ import { Link, useParams } from 'react-router'
 
 import { Tag } from '../components/Bits'
 import { ArrowLink } from '../components/Button'
-import { POSTS } from '../data'
 import { formatDate } from '../lib/format'
+import { useContent, useLang } from '../lib/i18n'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 import { PostCover } from './Journal'
 import { NotFound } from './NotFound'
 
 export function Article() {
   const { slug } = useParams()
+  const { POSTS, ARTICLE, JOURNAL, NOT_FOUND } = useContent()
+  const { lang } = useLang()
   const post = POSTS.find((p) => p.slug === slug)
-  useDocumentTitle(post?.title ?? 'Nota non trovata', post?.excerpt)
-  if (!post) return <NotFound what="nota" />
+  useDocumentTitle(post?.title ?? ARTICLE.missingTitle, post?.excerpt)
+  if (!post) return <NotFound what={NOT_FOUND.whatNote} />
   const others = POSTS.filter((p) => p.slug !== post.slug).slice(0, 2)
   return (
     <article className="container-page pt-24 md:pt-28">
       <Link to="/diario" className="link-underline inline-flex min-h-10 items-center gap-1.5 text-sm text-muted hover:text-ink">
-        <ArrowLeft className="size-4" aria-hidden /> Diario
+        <ArrowLeft className="size-4" aria-hidden /> {JOURNAL.eyebrow}
       </Link>
       <header className="mx-auto mt-8 max-w-3xl">
         <div className="flex flex-wrap items-center gap-3 text-sm text-muted">
           <Tag>{post.topic}</Tag>
-          <time dateTime={post.date}>{formatDate(post.date)}</time>
-          <span>{post.readMinutes} min di lettura</span>
+          <time dateTime={post.date}>{formatDate(post.date, lang)}</time>
+          <span>{JOURNAL.readTime(post.readMinutes)}</span>
         </div>
         <h1 className="font-display mt-5 text-5xl leading-[0.92] text-balance md:text-7xl">{post.title.toLowerCase()}</h1>
         <p className="mt-6 text-xl leading-snug text-muted">{post.excerpt}</p>
@@ -37,8 +39,8 @@ export function Article() {
           <p key={i}>{p}</p>
         ))}
       </div>
-      <aside className="mx-auto mt-20 max-w-3xl border-t border-line pt-8" aria-label="Altre note dal diario">
-        <p className="text-sm text-muted">Altre note</p>
+      <aside className="mx-auto mt-20 max-w-3xl border-t border-line pt-8" aria-label={ARTICLE.othersAria}>
+        <p className="text-sm text-muted">{ARTICLE.othersLabel}</p>
         <ul className="mt-4 space-y-2">
           {others.map((o) => (
             <li key={o.slug}>
