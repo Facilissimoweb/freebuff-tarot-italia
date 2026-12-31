@@ -2,7 +2,7 @@
 
 Sito di letture di tarocchi di Maria Teresa Rogani, online e dal vivo.
 Le pagine sono in italiano: Home, Letture (con schede dedicate), Servizi,
-Chi sono, Quaderno (articoli, percorso `/diario`), Contatti e una guida di stile su `/styleguide`.
+Chi sono, Quaderno (articoli, percorso `/diario`), Contatti e Arcani maggiori.
 
 ## Sviluppo locale
 

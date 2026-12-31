@@ -345,7 +345,7 @@ export const ABOUT: {
   headline: 'Cartomante e Tarologa',
   bio: [
     'Prendermi cura dell’altro è il cuore del mio lavoro: ti ascolto senza giudizio e ti accompagno con rispetto in un momento di domande, incertezze o scelte importanti.',
-    'Nei miei consulti le carte sono uno strumento per fare chiarezza, non una sentenza. Il percorso nasce dal tuo racconto e cresce insieme a te, perché le risposte restano sempre nelle tue mani.',
+    'Nei miei consulti i tarocchi sono uno strumento per fare chiarezza, non una sentenza. Il percorso nasce dal tuo racconto e cresce insieme a te, perché le risposte restano sempre nelle tue mani.',
     'Mi occupo del tuo benessere con attenzione e riservatezza, unendo la lettura dei tarocchi all’ascolto olistico. Sono Operatore Olistico ai sensi della Legge 4/2013.',
   ],
   stats: [
@@ -390,16 +390,16 @@ export const POSTS: Post[] = [
   {
     slug: 'la-torre-non-e-una-minaccia',
     title: 'La Torre non è una minaccia',
-    excerpt: 'Perché la carta che spaventa tutti parla spesso di liberazione.',
+    excerpt: 'Perché il tarocco che spaventa tutti parla spesso di liberazione.',
     date: '2026-10-14',
     readMinutes: 4,
     topic: 'Arcani',
     cover: { kind: 'card', tone: 'sand', angle: -6 },
     body: [
-      'La Torre è la carta che fa più paura quando esce in una lettura. Un fulmine, una corona che cade, due persone che precipitano: l’immagine è forte e nessuno la vorrebbe vedere.',
+      'La Torre è il tarocco che fa più paura quando esce in una lettura. Un fulmine, una corona che cade, due persone che precipitano: l’immagine è forte e nessuno la vorrebbe vedere.',
       'Ma guardiamola da vicino. La Torre non annuncia una disgrazia: mostra qualcosa che crolla perché era già fragile. Una convinzione, un ruolo, una relazione che ci stava stretta.',
       'Quando la incontro durante una lettura, la domanda che faccio è semplice: che cosa è già traballante, e che cosa succederebbe se smettessi di sorreggerlo?',
-      'Spesso le persone escono da quella carta più leggere. La Torre toglie di mezzo quello che non serviva più, e lascia spazio per costruire su basi più solide.',
+      'Spesso le persone escono da quel tarocco più leggere. La Torre toglie di mezzo quello che non serviva più, e lascia spazio per costruire su basi più solide.',
     ],
   },
   {
@@ -411,7 +411,7 @@ export const POSTS: Post[] = [
     topic: 'Pratica',
     cover: { kind: 'pentacle', tone: 'graphite', angle: 0 },
     body: [
-      'Le carte rispondono a ciò che chiediamo. Per questo la domanda conta più di ogni altra cosa.',
+      'I tarocchi rispondono a ciò che chiediamo. Per questo la domanda conta più di ogni altra cosa.',
       'Evito le domande con un sì o un no: chiudono il discorso e non lasciano spazio alle sfumature. Una domanda come «Che cosa mi sta allontanando da questa persona?» apre più di «Ci lasceremo?».',
       'Prima di una lettura ti chiedo di scrivere la domanda e di leggerla ad alta voce. Se suona come una paura, proviamo a capovolgerla: cosa voglio capire davvero?',
       'Non serve avere una domanda perfetta. Basta una domanda onesta, e il coraggio di ascoltare la risposta.',
@@ -428,7 +428,7 @@ export const POSTS: Post[] = [
     body: [
       'All’inizio ero scettica: pensavo che una lettura vera potesse esistere solo allo stesso tavolo.',
       'Poi è arrivata una chiamata da una signora che viveva lontano e che aveva bisogno di una parola di chiarezza. Abbiamo parlato un’ora. Alla fine mi ha detto: «È come se fosse stata qui».',
-      'In chiamata vocale stendo le carte davanti a me, una alla volta, e ti racconto quello che vedo: mi fermo dove serve, lascio silenzi. Quello che conta non è il mezzo, ma l’attenzione che mettiamo nell’incontro.',
+      'In chiamata vocale stendo i tarocchi davanti a me, una alla volta, e ti racconto quello che vedo: mi fermo dove serve, lascio silenzi. Quello che conta non è il mezzo, ma l’attenzione che mettiamo nell’incontro.',
       'Oggi ricevo richieste da tutta Italia. Ogni volta mi sorprende quanto lontano si possa arrivare restando davvero vicini.',
     ],
   },
@@ -443,7 +443,7 @@ export const POSTS: Post[] = [
     body: [
       'Chi si avvicina ai tarocchi mi chiede sempre quale mazzo comprare per primo.',
       'La mia risposta è poco romantica: prendi quello che ti fa venire voglia di guardarlo. Se un mazzo ti annoia, non ci passerai tempo.',
-      'Il Tarocco di Marsiglia e il Rider-Waite sono ottimi punti di partenza, ma conta soprattutto la pratica: pescare una carta al giorno e scrivere due righe su quello che ti dice.',
+      'Il Tarocco di Marsiglia e il Rider-Waite sono ottimi punti di partenza, ma conta soprattutto la pratica: pescare un tarocco al giorno e scrivere due righe su quello che ti dice.',
       'Il mazzo giusto si riconosce da una cosa soltanto: dopo un po’ lo apri e ci parli. Il resto viene da sé.',
     ],
   },
@@ -475,14 +475,14 @@ export const REVIEWS: Review[] = [
   { author: 'Maria Cristina Lombardo', date: '3 gennaio 2026', stars: 5, text: 'Teresa è stata gentilissima nei miei confronti, pronta ad ascoltarmi e a darmi qualunque risposta io volessi. Mi ha fatta sentire molto a mio agio🥰' },
   { author: 'Francesca D\'Emma', date: '30 settembre 2025', stars: 5, text: 'Persona seria e competente, le ho dato 5 stelle perché consiglio vivamente un consulto con lei!' },
   { author: 'Elisa Salutari', date: '2 settembre 2025', stars: 5, text: 'Teresa è una persona meravigliosa. Fin da subito mi sono sentita in sintonia con lei… È empatica, sa ascoltare e soprattutto non ti fa sentire giudicata. Dalle sue letture si percepisce gli anni di esperienza e sa sicuramente darti più strade e più visioni sulla propria situazione. Esperienza sicuramente da rifare 🥰 Teresa è indubbiamente la persona più affidabile anche per chi non ha mai conosciuto il mondo dei tarocchi e ci si vuole interfacciare 🫶🏻' },
-  { author: 'Adela Vasile', date: '30 agosto 2025', stars: 5, text: 'Ho conosciuto Teresa ieri sera, abbiamo iniziato a chiacchierare di questioni sentimentali e lei mi ha proposto di interrogare le carte. Molte cose che lei mi ha detto corrispondevano a quanto mi stesse accadendo e sono tornata a casa con il desiderio di verificare le altre. Sicura tornerò da lei, mi è sembrata molto brava.' },
+  { author: 'Adela Vasile', date: '30 agosto 2025', stars: 5, text: 'Ho conosciuto Teresa ieri sera, abbiamo iniziato a chiacchierare di questioni sentimentali e lei mi ha proposto di interrogare i tarocchi. Molte cose che lei mi ha detto corrispondevano a quanto mi stesse accadendo e sono tornata a casa con il desiderio di verificare le altre. Sicura tornerò da lei, mi è sembrata molto brava.' },
   { author: 'Martina Canesin', date: '27 agosto 2025', stars: 5, text: 'Professionalità, umanità e personale tecnicamente ineccepibile.' },
   { author: 'ELENA ANGELINI', date: '23 agosto 2025', stars: 5, text: 'Con lei mi sono sentita a mio agio: ascolta con attenzione e riesce a leggere i tarocchi con precisione e sensibilità. Le sue parole arrivano con delicatezza, senza giudicare. Un consulto sincero, umano e illuminante in un momento incerto' },
   { author: 'Fabbrica d\'Ideali', date: '22 agosto 2025', stars: 5, text: 'Ho contattato oggi Teresa per caso e il caso ha voluto che ci incontrassimo proprio oggi! Siamo entrate subito in sintonia e lei è stata molto precisa sulla sua lettura utilizzando diversi metodi! Mi ha ascoltata attentamente e mi ha dato anche consigli su come affrontare le situazioni! Sicuramente da provare 🌸' },
   { author: 'Ilaria', date: '3 maggio 2025', stars: 5, text: 'Professionista seria e preparata. Molto consigliata.' },
   { author: 'Silvia Scagnetti', date: '13 aprile 2025', stars: 5, text: 'Seria, profonda, brava. Ti accompagna per mano nel viaggio della tua vita, dei tuoi sentimenti e delle tue emozioni più profonde. Assolutamente la consiglio!!!!' },
   { author: 'cecilia massetani', date: '10 aprile 2025', stars: 5, text: 'Lettura molto esplicativa, ambiente ed energia accogliente e tranquillo. Esperienza da rifare assolutamente! ❤️✨' },
-  { author: 'Leonardo Sperandini', date: '10 aprile 2025', stars: 5, text: 'Teresa è stata eccezionale! La sua lettura delle carte è stata incredibilmente precisa e dettagliata, dandomi una visione chiara della mia situazione. Ho apprezzato molto la sua professionalità, empatia e capacità di ascolto. Non solo ha interpretato le carte, ma mi ha anche offerto consigli pratici e spunti di riflessione utili. La consiglio vivamente a chi cerca una cartomante seria e competente.' },
+  { author: 'Leonardo Sperandini', date: '10 aprile 2025', stars: 5, text: 'Teresa è stata eccezionale! La sua lettura dei tarocchi è stata incredibilmente precisa e dettagliata, dandomi una visione chiara della mia situazione. Ho apprezzato molto la sua professionalità, empatia e capacità di ascolto. Non solo ha interpretato i tarocchi, ma mi ha anche offerto consigli pratici e spunti di riflessione utili. La consiglio vivamente a chi cerca una cartomante seria e competente.' },
   { author: 'Valentina Sodano', date: '4 febbraio 2025', stars: 5, text: 'Ottima cartomante sia per problemi sentimentali e lavorativi. Disponibile e simpatica. La consiglio vivamente! Grazie Teresa' },
   { author: 'Laurie Capasso', date: '1 febbraio 2025', stars: 5, text: 'Seria e professionale. Disponibile all\'ascolto e vera. Consiglio!' },
 ] as const
@@ -504,10 +504,9 @@ export const UI = {
   logoBy: 'di M. Teresa',
   mode: 'Letture online · Dal vivo',
   footerQ1: 'hai una domanda',
-  footerQ2: 'da fare alle carte?',
+  footerQ2: 'da fare ai tarocchi?',
   footerBook: 'Prenota una lettura',
   footerSite: 'Sito',
-  styleguide: 'Guida di stile',
   arcani: 'Arcani maggiori',
   footerContacts: 'Contatti',
   footerCredit: 'Maria Teresa Rogani, lettrice di tarocchi.',
@@ -596,7 +595,7 @@ export const JOURNAL = {
   metaDescription: 'Articoli e aggiornamenti di Maria Teresa Rogani sui tarocchi, il simbolismo e la lettura.',
   eyebrow: 'Quaderno',
   title: 'note dal tavolo',
-  intro: 'Riflessioni brevi sulle carte, sulla pratica e sulle letture online e dal vivo.',
+  intro: 'Riflessioni brevi sui tarocchi, sulla pratica e sulle letture online e dal vivo.',
   filterAria: 'Filtra per argomento',
   all: 'Tutti',
   searchLabel: 'Cerca nel quaderno',
@@ -644,7 +643,7 @@ export const FAQ_PAGE = {
   homepage: [
     {
       category: 'Approccio olistico',
-      q: 'Come le carte di Tarot Italia leggono il presente e prevedono il futuro?',
+      q: 'Come i tarocchi di Tarot Italia leggono il presente e prevedono il futuro?',
       a: 'Nel metodo Tarot Italia gli Arcani illuminano le dinamiche attuali e tracciano linee predittive di sviluppo futuro. La lettura predittiva individua scenari, opportunità e snodi in arrivo rispettando sempre il tuo libero arbitrio, così puoi fare scelte lucide e consapevoli.',
     },
     {
@@ -771,7 +770,7 @@ export const ARCANI_PAGE = {
     "Le ventidue lame del viaggio, dal Matto al Mondo. Scegli un arcano dall'elenco: si apre la sua scheda con il significato dritto e rovesciato, le parole chiave e una domanda di riflessione.",
   listAria: 'Elenco degli Arcani Maggiori',
   listLabel: 'Le 22 lame',
-  orientationAria: 'Orientamento della carta',
+  orientationAria: 'Orientamento del tarocco',
   upright: 'Dritta',
   reversed: 'Rovesciata',
   arcano: 'Arcano maggiore',
@@ -789,7 +788,7 @@ export const ARCANI_PAGE = {
   srOpen: 'Scheda aperta: ',
   footerCard: 'Arcani maggiori · ',
   copyAffirmation: 'Affermazione: ',
-  cardAlt: (num: string, name: string) => `Carta dei tarocchi: ${num}, ${name}`,
+  cardAlt: (num: string, name: string) => `Tarocco: ${num}, ${name}`,
   cardMeta: (element: string, planet: string, num: string) =>
     `Elemento: ${element} · Pianeta: ${planet} · Numero: ${num}`,
   cardTitle: (num: string, name: string) => `${num}. ${name.toLowerCase()} — Arcani maggiori | Tarot Italia`,

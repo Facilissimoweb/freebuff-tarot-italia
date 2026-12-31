@@ -263,7 +263,7 @@
       .card-link.is-active .card-link-arrow { opacity: 1; transform: none; }
     }
 
-    /* Scheda: foglio bianco con carta, controlli e testi. */
+    /* Scheda: foglio bianco con tarocco, controlli e testi. */
     .detail { min-width: 0; }
     .sheet {
       display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px;
@@ -277,7 +277,7 @@
     .sheet-visual { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 320px; margin-inline: auto; }
     @media (min-width: 900px) { .sheet-visual { max-width: none; } }
     .card-well {
-      /* --well viene impostato da JavaScript in base all'elemento della carta. */
+      /* --well viene impostato da JavaScript in base all'elemento del tarocco. */
       padding: clamp(16px, 5vw, 24px); border-radius: var(--radius-lg);
       background: var(--well, #eef3f4);
       transition: background-color var(--duration-base) var(--ease-out-soft);
@@ -470,7 +470,7 @@
               </div>
             </div>
             <div class="visual-controls">
-              <div class="orientation" role="group" aria-label="Orientamento della carta" data-i18n-aria="ARCANI_PAGE.orientationAria">
+              <div class="orientation" role="group" aria-label="Orientamento del tarocco" data-i18n-aria="ARCANI_PAGE.orientationAria">
                 <div class="segmented">
                   <button type="button" id="btn-upright" class="is-active" aria-pressed="true" data-i18n="ARCANI_PAGE.upright">Dritta</button>
                   <button type="button" id="btn-reversed" aria-pressed="false" data-i18n="ARCANI_PAGE.reversed">Rovesciata</button>
@@ -547,7 +547,7 @@
             <span class="logo-sub" data-i18n="UI.logoBy">di M. Teresa</span>
           </span>
         </a>
-        <p class="footer-display"><span data-i18n="UI.footerQ1">hai una domanda</span><br><span data-i18n="UI.footerQ2">da fare alle carte?</span></p>
+        <p class="footer-display"><span data-i18n="UI.footerQ1">hai una domanda</span><br><span data-i18n="UI.footerQ2">da fare ai tarocchi?</span></p>
         <a class="arrow-link link-underline" href="/contatti">
           <span data-i18n="UI.footerBook">Prenota una lettura</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
@@ -631,7 +631,7 @@
       return ELEMENT_TONE[card.element] || IT.TONES.teal;
     }
 
-    /* Carta di fallback disegnata in SVG, nello stile dei disegni del sito
+    /* Tarocco di fallback disegnato in SVG, nello stile dei disegni del sito
        (TONES, sole a dodici raggi, luna crescente, stelle, colline morbide).
        Vale per tutte le lame: se esiste /images/arcani/<slug>.png viene mostrata quella. */
     function buildFallbackSvg(card) {

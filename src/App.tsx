@@ -18,7 +18,6 @@ import { Contact } from './pages/Contact'
 import { Home } from './pages/Home'
 import { Journal } from './pages/Journal'
 import { NotFound } from './pages/NotFound'
-import { Styleguide } from './pages/Styleguide'
 import { Works } from './pages/Works'
 
 function ScrollToTop() {
@@ -67,7 +66,6 @@ function Pages() {
           <Route path="termini-di-servizio" element={<Terms />} />
           <Route path="disclaimer" element={<Disclaimer />} />
           <Route path="faq" element={<Faq />} />
-          <Route path="styleguide" element={<Styleguide />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </motion.main>

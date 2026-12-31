@@ -472,7 +472,6 @@ export const UI = {
   footerQ2: 'for the cards?',
   footerBook: 'Book a reading',
   footerSite: 'Site',
-  styleguide: 'Style guide',
   arcani: 'Major Arcana',
   footerContacts: 'Contact',
   footerCredit: 'Maria Teresa Rogani, tarot reader.',

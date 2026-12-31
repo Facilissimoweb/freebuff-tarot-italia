@@ -53,11 +53,6 @@ export function Footer() {
               </li>
             ))}
             <li>
-              <Link to="/styleguide" className="link-underline inline-flex min-h-10 min-w-10 items-center text-sm">
-                {UI.styleguide}
-              </Link>
-            </li>
-            <li>
               <Link to="/faq" className="link-underline inline-flex min-h-10 min-w-10 items-center text-sm">
                 FAQ
               </Link>

@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 /* Design tokens. Every colour, font, radius, shadow and motion value the site
-   uses is declared here and documented live at /styleguide. */
+   uses is declared here. */
 @theme {
   --font-sans: 'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --nav-height: 64px;
