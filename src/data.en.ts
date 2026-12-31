@@ -466,6 +466,8 @@ export const UI = {
   footerNav: 'Footer',
   legalNav: 'Legal',
   language: 'Language',
+  shareLabel: 'Share this page',
+  shareOn: (name: string) => `Share on ${name}`,
   logoBy: 'by M. Teresa',
   mode: 'Online readings · In person',
   footerQ1: 'do you have a question',

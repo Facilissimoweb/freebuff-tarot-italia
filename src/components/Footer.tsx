@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 import { useContent } from '../lib/i18n'
 import { ArrowLink, buttonClass } from './Button'
 import { Logo } from './Logo'
+import { ShareButtons } from './ShareButtons'
 
 export function Footer() {
   const { SITE, NAV, UI, FORM } = useContent()
@@ -41,6 +42,7 @@ export function Footer() {
               <ArrowUpRight className="size-4" aria-hidden />
             </a>
           </div>
+          <ShareButtons onDark className="mt-8" />
         </div>
         <nav aria-label={UI.footerNav}>
           <p className="mb-3 text-sm text-white/70">{UI.footerSite}</p>

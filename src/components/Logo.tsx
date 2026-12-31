@@ -3,16 +3,6 @@ import { Link } from 'react-router'
 import { cx } from '../lib/cx'
 import { useContent } from '../lib/i18n'
 
-/** Il monogramma impilato TA/RO. */
-export function Monogram({ className }: { className?: string }) {
-  return (
-    <span aria-hidden className={cx('inline-flex flex-col font-display text-[15px] leading-[0.78] font-bold tracking-[-0.04em]', className)}>
-      <span>ta</span>
-      <span>ro</span>
-    </span>
-  )
-}
-
 /** `light` inverte il testo in bianco, per i fondi scuri. */
 export function Logo({ className, note, light }: { className?: string; note?: string; light?: boolean }) {
   const { SITE, UI } = useContent()

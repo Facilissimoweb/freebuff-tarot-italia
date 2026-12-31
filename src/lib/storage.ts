@@ -5,8 +5,6 @@ import { LANG_KEY } from './language'
 // Everything the site remembers lives in localStorage under these keys.
 export const KEYS = {
   lang: LANG_KEY,
-  appreciated: 'tarotitalia:salvate',
-  worksView: 'tarotitalia:vista',
   enquiryDraft: 'tarotitalia:bozza-richiesta',
 } as const
 
@@ -53,10 +51,4 @@ export function useStored<T>(key: string, fallback: T) {
     [key],
   )
   return [value, update] as const
-}
-
-export function useAppreciated() {
-  const [list, setList] = useStored<string[]>(KEYS.appreciated, [])
-  const toggle = useCallback((slug: string) => setList((l) => (l.includes(slug) ? l.filter((s) => s !== slug) : [...l, slug])), [setList])
-  return { list, has: (slug: string) => list.includes(slug), toggle }
 }

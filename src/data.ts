@@ -501,6 +501,8 @@ export const UI = {
   footerNav: 'Piè di pagina',
   legalNav: 'Legale',
   language: 'Lingua',
+  shareLabel: 'Condividi questa pagina',
+  shareOn: (name: string) => `Condividi su ${name}`,
   logoBy: 'di M. Teresa',
   mode: 'Letture online · Dal vivo',
   footerQ1: 'hai una domanda',

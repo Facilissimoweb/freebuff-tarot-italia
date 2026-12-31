@@ -71,8 +71,8 @@ git push -u origin HEAD:main
 
 ## Cosa salva il browser
 
-Tutto in `localStorage` (chiavi in `src/lib/storage.ts`): letture salvate, il
-tipo di modulo di contatto in bozza e la lingua.
+Tutto in `localStorage` (chiavi in `src/lib/storage.ts`): il tipo del modulo di
+contatto in bozza e la lingua.
 
 ## Nota su Freebuff Sites
 

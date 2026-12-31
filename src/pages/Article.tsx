@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router'
 
 import { Skeleton, Tag } from '../components/Bits'
 import { ArrowLink } from '../components/Button'
+import { ShareButtons } from '../components/ShareButtons'
 import { formatDate } from '../lib/format'
 import { useContent, useLang } from '../lib/i18n'
 import { useJournalPosts } from '../lib/posts'
@@ -57,6 +58,9 @@ export function Article() {
         {post.body.map((p, i) => (
           <p key={i}>{p}</p>
         ))}
+      </div>
+      <div className="mx-auto mt-10 max-w-2xl border-t border-line pt-8">
+        <ShareButtons title={post.title} url={`${SITE.url}/diario/${post.slug}`} />
       </div>
       {post.url && (
         <div className="mx-auto mt-10 max-w-2xl">

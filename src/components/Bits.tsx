@@ -53,20 +53,6 @@ export function Tag({ tone = 'neutral', children, className }: { tone?: TagTone;
   )
 }
 
-/** Definition list of facts (client, year, role...). */
-export function SpecList({ items, className }: { items: { label: string; value: ReactNode }[]; className?: string }) {
-  return (
-    <dl className={cx('divide-y divide-line border-y border-line', className)}>
-      {items.map((i) => (
-        <div key={i.label} className="grid grid-cols-1 gap-4 py-3 text-sm md:grid-cols-[7rem_minmax(0,1fr)]">
-          <dt className="text-muted">{i.label}</dt>
-          <dd className="text-ink">{i.value}</dd>
-        </div>
-      ))}
-    </dl>
-  )
-}
-
 export function EmptyState({ icon, title, body, action }: { icon?: ReactNode; title: string; body: string; action?: ReactNode }) {
   return (
     <div role="status" className="flex flex-col items-center rounded-[var(--radius-lg)] border border-dashed border-line-strong px-6 py-16 text-center">
