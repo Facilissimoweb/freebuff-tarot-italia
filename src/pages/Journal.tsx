@@ -2,7 +2,7 @@ import { ArrowUpRight, Search } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 
-import { EmptyState, PageHeader, Tag } from '../components/Bits'
+import { EmptyState, PageHeader, Skeleton, Tag } from '../components/Bits'
 import { Button, buttonClass } from '../components/Button'
 import { Chip } from '../components/Chip'
 import { Input } from '../components/Field'
@@ -36,7 +36,7 @@ export function PostCover({ post, className }: { post: Post; className?: string 
 export function Journal() {
   const { POSTS: BASE_POSTS, POST_TOPICS, JOURNAL, SITE } = useContent()
   const { lang } = useLang()
-  const { posts: POSTS } = useJournalPosts(BASE_POSTS, lang)
+  const { posts: POSTS, loaded } = useJournalPosts(BASE_POSTS, lang)
   useDocumentTitle(JOURNAL.metaTitle, JOURNAL.metaDescription)
   const [topic, setTopic] = useState<string | null>(null)
   const [query, setQuery] = useState('')
@@ -63,7 +63,21 @@ export function Journal() {
             <Input type="search" placeholder={JOURNAL.searchPlaceholder} value={query} onChange={(e) => setQuery(e.target.value)} className="pl-10" />
           </label>
         </div>
-        {shown.length === 0 ? (
+        {!loaded ? (
+          <ul aria-busy="true" aria-label={JOURNAL.title} className="grid gap-x-6 gap-y-12 md:grid-cols-2">
+            {[0, 1, 2, 3].map((i) => (
+              <li key={i}>
+                <Skeleton className="aspect-[16/10] w-full" />
+                <div className="mt-4 flex items-center gap-3">
+                  <Skeleton className="h-7 w-20 rounded-full" />
+                  <Skeleton className="h-4 w-28" />
+                </div>
+                <Skeleton className="mt-4 h-8 w-3/4" />
+                <Skeleton className="mt-2 h-4 w-full" />
+              </li>
+            ))}
+          </ul>
+        ) : shown.length === 0 ? (
           <EmptyState
             icon={<Search className="size-5" aria-hidden />}
             title={JOURNAL.emptyTitle}
