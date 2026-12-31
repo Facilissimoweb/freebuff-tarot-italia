@@ -90,21 +90,24 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="container-page relative flex flex-wrap items-center justify-between gap-2 border-t border-white/15 py-5 text-xs text-white/70">
-        <p>
-          © {new Date().getFullYear()} {SITE.name}. {UI.footerCredit}
-        </p>
-        <nav aria-label={UI.legalNav} className="flex flex-wrap gap-x-5">
-          <Link to="/privacy" className="link-underline inline-flex min-h-10 items-center">
-            {UI.privacyLink}
-          </Link>
-          <Link to="/termini-di-servizio" className="link-underline inline-flex min-h-10 items-center">
-            {UI.termsLink}
-          </Link>
-          <Link to="/disclaimer" className="link-underline inline-flex min-h-10 items-center">
-            {UI.disclaimerLink}
-          </Link>
-        </nav>
+      <div className="container-page relative border-t border-white/15 py-5 text-xs text-white/70">
+        {/* pr-14 aggiunge 56px al padding del contenitore: riserva lo spazio del pulsante flottante "torna in cima", in basso a destra. */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pr-14">
+          <p>
+            © {new Date().getFullYear()} {SITE.name}. {UI.footerCredit}
+          </p>
+          <nav aria-label={UI.legalNav} className="flex flex-wrap gap-x-5">
+            <Link to="/privacy" className="link-underline inline-flex min-h-10 items-center">
+              {UI.privacyLink}
+            </Link>
+            <Link to="/termini-di-servizio" className="link-underline inline-flex min-h-10 items-center">
+              {UI.termsLink}
+            </Link>
+            <Link to="/disclaimer" className="link-underline inline-flex min-h-10 items-center">
+              {UI.disclaimerLink}
+            </Link>
+          </nav>
+        </div>
       </div>
     </footer>
   )
