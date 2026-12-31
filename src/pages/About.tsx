@@ -11,7 +11,9 @@ export function About() {
   useDocumentTitle(ABOUT_PAGE.metaTitle, ABOUT_PAGE.metaDescription)
   return (
     <>
-      <PageHeader eyebrow={ABOUT_PAGE.eyebrow} title={ABOUT.headline.toLowerCase()} />
+      <PageHeader eyebrow={ABOUT_PAGE.eyebrow} title={ABOUT.headline}>
+        <p className="mt-6 text-base tracking-[0.04em] text-muted">{ABOUT_PAGE.signature}</p>
+      </PageHeader>
       <figure className="mt-12">
         <img src="/images/amore-e-altre-sciocchezze.webp" alt={ABOUT_PAGE.photoAlt} width={2944} height={1648} className="block h-auto w-full" decoding="async" />
       </figure>

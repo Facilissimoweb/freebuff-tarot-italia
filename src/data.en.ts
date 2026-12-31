@@ -233,11 +233,11 @@ export const CONSULTI = {
 }
 
 export const ABOUT = {
-  headline: 'First of all the tarot, not the cards, guides your intuition with clarity.',
+  headline: 'Cartomancer and Tarot Reader',
   bio: [
-    'My academic and humanistic training guides the way I look at and read the cards. I trained as a graphic designer and I hold a degree in Visual Communication Techniques.',
-    'I studied contemporary sculpture and classical philosophy. This path trains my eye for composition, colour and symbols, always read in their historical, iconographic and symbolic context.',
-    'My path joins esoteric tarology, iconographic tradition and holistic practices of listening and awareness. I am a Holistic Operator under Italian Law 4/2013.',
+    'Taking care of others is the heart of my work: I listen to you without judgement and walk with you, with respect, through a time of questions, doubts or important choices.',
+    'In my readings the cards are a tool for clarity, not a verdict. The path starts from your story and grows with you, because the answers always stay in your hands.',
+    'I care for your well-being with attention and discretion, joining tarot reading with holistic listening. I am a Holistic Operator under Italian Law 4/2013.',
   ],
   stats: [
     { value: '6', label: 'Training paths' },
@@ -541,6 +541,7 @@ export const ABOUT_PAGE = {
   metaDescription:
     'Who Maria Teresa Rogani is: tarot reader and holistic practitioner in Macerata, her path, method and awards.',
   eyebrow: 'About me · Tarot Italia dal 2012',
+  signature: 'M.Teresa Rogani',
   photoAlt: 'Love and other nonsense',
   logoCaption: `Logo of ${SITE.name}`,
   journeyAria: 'Path and training',

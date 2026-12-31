@@ -336,11 +336,11 @@ export const ABOUT: {
   recognition: readonly { year: string; title: string; detail: string }[]
   timeline: readonly { years: string; title: string; place: string }[]
 } = {
-  headline: 'Innanzitutto i tarocchi e non le carte guidano con chiarezza il tuo intuito.',
+  headline: 'Cartomante e Tarologa',
   bio: [
-    'La mia formazione accademica e umanistica guida il modo in cui osservo e leggo le carte. Mi sono formata come grafica e sono laureata in Tecniche della Comunicazione Visiva.',
-    'Ho approfondito la scultura contemporanea e la filosofia classica. Questo percorso cura il mio sguardo per la composizione, il colore e i simboli, sempre letti nel loro contesto storico, iconografico e simbolico.',
-    'Il mio cammino unisce tarologia esoterica, tradizione iconografica, pratiche olistiche di ascolto e consapevolezza. Sono Operatore Olistico ai sensi della Legge 4/2013.',
+    'Prendermi cura dell’altro è il cuore del mio lavoro: ti ascolto senza giudizio e ti accompagno con rispetto in un momento di domande, incertezze o scelte importanti.',
+    'Nei miei consulti le carte sono uno strumento per fare chiarezza, non una sentenza. Il percorso nasce dal tuo racconto e cresce insieme a te, perché le risposte restano sempre nelle tue mani.',
+    'Mi occupo del tuo benessere con attenzione e riservatezza, unendo la lettura dei tarocchi all’ascolto olistico. Sono Operatore Olistico ai sensi della Legge 4/2013.',
   ],
   stats: [
     { value: '6', label: 'Percorsi di formazione' },
@@ -568,6 +568,7 @@ export const ABOUT_PAGE = {
   metaDescription:
     'Chi è Maria Teresa Rogani, tarologa e operatrice olistica a Macerata: percorso, metodo e riconoscimenti.',
   eyebrow: `Chi sono · ${SITE.name}`,
+  signature: 'M.Teresa Rogani',
   photoAlt: 'Amore e altre sciocchezze',
   logoCaption: `Logo di ${SITE.name}`,
   journeyAria: 'Percorso e formazione',
