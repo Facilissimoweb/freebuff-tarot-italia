@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
 
+import { LANG_KEY } from './language'
+
 // Everything the site remembers lives in localStorage under these keys.
 export const KEYS = {
-  lang: 'tarotitalia:lingua',
+  lang: LANG_KEY,
   appreciated: 'tarotitalia:salvate',
   worksView: 'tarotitalia:vista',
   enquiryDraft: 'tarotitalia:bozza-richiesta',

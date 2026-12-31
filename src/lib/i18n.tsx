@@ -1,10 +1,11 @@
-import { createContext, useCallback, useContext, useEffect, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, type ReactNode } from 'react'
 
 import * as IT from '../data'
 import * as EN from '../data.en'
+import type { Lang } from './language'
 import { KEYS, useStored } from './storage'
 
-export type Lang = 'it' | 'en'
+export type { Lang }
 
 /** All texts of the site in the current language. */
 type Content = typeof IT | typeof EN
@@ -19,7 +20,7 @@ const CONTENT: Record<Lang, Content> = { it: IT, en: EN }
 export function LangProvider({ children }: { children: ReactNode }) {
   const [stored, setStored] = useStored<Lang>(KEYS.lang, 'it')
   const lang: Lang = stored === 'en' ? 'en' : 'it'
-  const setLang = useCallback((next: Lang) => setStored(next), [setStored])
+  const setLang: (lang: Lang) => void = setStored
 
   useEffect(() => {
     document.documentElement.lang = lang

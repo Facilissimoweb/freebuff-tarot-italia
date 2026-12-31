@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arcani maggiori — Guida ai tarocchi | Tarot Italia</title>
+  <meta name="description" content="Gli Arcani Maggiori dei tarocchi: le 22 lame, dal Matto al Mondo, con significato dritto e rovesciato, parole chiave, amore, lavoro, spirito e una domanda di riflessione.">
+  <meta name="theme-color" content="#f5f5f3">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+  <link rel="icon" type="image/webp" href="/favicon.webp" sizes="64x64">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* Design tokens del sito Tarot Italia (vedi src/styles.css). */
+    :root {
+      --font-sans: 'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --nav-height: 64px;
+
+      --color-paper: #f5f5f3;
+      --color-surface: #ffffff;
+      --color-mist: #ebebe8;
+      --color-line: #e1e1dd;
+      --color-line-strong: #c6c6c0;
+      --color-ink: #17181b;
+      --color-ink-2: #2c2d31;
+      --color-muted: #5d5e63;
+      --color-teal-deep: #3a6570;
+      --color-teal-soft: #e3edef;
+
+      --radius-xs: 4px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+
+      --shadow-card: 0 1px 2px rgb(23 24 27 / 0.04), 0 16px 40px -24px rgb(23 24 27 / 0.22);
+
+      --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+      --duration-fast: 160ms;
+      --duration-base: 280ms;
+      --duration-slow: 700ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-color: var(--color-line);
+      overflow-wrap: break-word;
+    }
+    [hidden] { display: none !important; }
+    html {
+      background: var(--color-paper);
+      color-scheme: light;
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      margin: 0;
+      padding-top: var(--nav-height);
+      min-height: 100vh;
+      background: var(--color-paper);
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+    body.menu-open { overflow: hidden; }
+    h1, h2, h3, h4, p, ol, ul, figure, blockquote, address { margin: 0; }
+    ol, ul { padding: 0; list-style: none; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; touch-action: manipulation; }
+    button:not(:disabled) { cursor: pointer; }
+    img, svg { user-select: none; }
+    :focus-visible { outline: 2px solid var(--color-teal-deep); outline-offset: 3px; }
+    ::selection { background: var(--color-teal-soft); color: var(--color-ink); }
+
+    .container-page { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: 20px; }
+    @media (min-width: 768px) { .container-page { padding-inline: 32px; } }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+    /* Tipografia: display = Inter Tight 600, minuscolo, tracking stretto (come il sito). */
+    .display,
+    .detail-title,
+    .footer-display,
+    .mobile-nav a {
+      font-weight: 600;
+      letter-spacing: -0.065em;
+      font-feature-settings: 'ss01', 'cv11';
+      text-transform: lowercase;
+    }
+    .eyebrow { font-size: 14px; font-weight: 500; color: var(--color-muted); }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .link-underline {
+      background-image: linear-gradient(currentColor, currentColor);
+      background-repeat: no-repeat;
+      background-size: 0% 1px;
+      background-position: 0 100%;
+      transition: background-size var(--duration-base) var(--ease-out-soft), color var(--duration-fast) var(--ease-out-soft);
+    }
+    .link-underline:hover, .link-underline:focus-visible, .link-underline[aria-current='page'] { background-size: 100% 1px; }
+
+    .skip-link {
+      position: fixed; top: 12px; left: 16px; z-index: 80;
+      display: inline-flex; align-items: center; height: 40px; padding: 0 16px;
+      border-radius: 999px; background: var(--color-ink); color: var(--color-paper);
+      font-size: 13px; font-weight: 500; text-decoration: none;
+      transform: translateY(-200%); transition: transform var(--duration-fast) var(--ease-out-soft);
+    }
+    .skip-link:focus-visible { transform: none; }
+
+    /* Bottoni (stile Button del sito). */
+    .btn {
+      position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      white-space: nowrap; border-radius: 999px; border: 1px solid transparent;
+      font-family: inherit; font-weight: 500; letter-spacing: -0.01em; text-decoration: none; cursor: pointer;
+      transition: background-color var(--duration-fast) var(--ease-out-soft), color var(--duration-fast) var(--ease-out-soft),
+        border-color var(--duration-fast) var(--ease-out-soft), transform var(--duration-fast) var(--ease-out-soft);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn svg { width: 16px; height: 16px; flex: none; }
+    .btn-sm { height: 40px; padding: 0 16px; font-size: 13px; }
+    .btn-lg { height: 52px; padding: 0 28px; font-size: 15px; }
+    .btn-solid { background: var(--color-ink); color: var(--color-paper); }
+    .btn-solid:hover { background: var(--color-ink-2); }
+    .btn-solid:active { background: #000; }
+    .btn-outline { border-color: var(--color-line-strong); color: var(--color-ink); background: transparent; }
+    .btn-outline:hover { border-color: var(--color-ink); }
+    .btn-outline:active { background: var(--color-mist); }
+
+    .icon-btn {
+      display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+      border: 0; border-radius: 999px; background: transparent; color: var(--color-ink);
+      transition: background-color var(--duration-fast) var(--ease-out-soft);
+    }
+    .icon-btn:hover { background: var(--color-mist); }
+    .icon-btn:active { background: var(--color-line); }
+    .icon-btn svg { width: 20px; height: 20px; }
+
+    /* Navigazione: barra sticky identica al Nav del sito. */
+    .site-nav {
+      position: fixed; inset: 0 0 auto 0; z-index: 50;
+      border-bottom: 1px solid var(--color-line);
+      background: color-mix(in srgb, var(--color-paper) 80%, transparent);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .nav-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      width: 100%; max-width: 1152px; height: var(--nav-height); margin-inline: auto; padding-inline: 16px;
+    }
+    @media (min-width: 768px) { .nav-bar { padding-inline: 24px; gap: 24px; } }
+    .logo { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; flex: none; text-decoration: none; color: var(--color-ink); border-radius: var(--radius-xs); }
+    .logo img { width: 40px; height: 40px; flex: none; border-radius: 999px; object-fit: cover; }
+    .logo-text { display: flex; flex-direction: column; line-height: 1; }
+    .logo-name { font-weight: 700; font-size: 15px; letter-spacing: -0.04em; white-space: nowrap; font-feature-settings: 'ss01', 'cv11'; }
+    .logo-name sup { font-size: 0.6em; }
+    .logo-sub { margin-top: 2px; font-size: 9px; font-weight: 500; letter-spacing: 0.02em; color: var(--color-muted); display: none; }
+    .logo-note { margin-top: 4px; font-size: 9px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); display: none; }
+    @media (min-width: 640px) { .logo-sub { display: block; } }
+    @media (min-width: 768px) { .logo-note { display: block; } }
+    .nav-links { display: none; }
+    .nav-links ul { display: flex; align-items: center; gap: 28px; }
+    .nav-links a {
+      display: inline-flex; align-items: center; height: 40px; white-space: nowrap;
+      font-size: 14px; color: var(--color-muted); text-decoration: none; border-radius: var(--radius-xs);
+    }
+    .nav-links a:hover { color: var(--color-ink); }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .lang-switch {
+      display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; flex: none;
+      border: 1px solid var(--color-line-strong); border-radius: 999px; background: transparent;
+      font-family: inherit; font-size: 13px; font-weight: 500; color: var(--color-muted);
+      transition: border-color var(--duration-fast) var(--ease-out-soft);
+    }
+    .lang-switch:hover { border-color: var(--color-ink); }
+    .lang-switch [data-lang].is-active { color: var(--color-ink); }
+    .lang-sep { color: #9a9a9f; }
+    .nav-cta { display: none; }
+    @media (min-width: 1024px) {
+      .nav-links { display: block; }
+      .nav-cta { display: inline-flex; }
+      .nav-toggle { display: none; }
+    }
+
+    /* Menu mobile a tutto schermo, come il Drawer del sito. */
+    .mobile-menu {
+      position: fixed; inset: var(--nav-height) 0 0 0; z-index: 45;
+      background: var(--color-paper); overflow-y: auto; padding: 20px 20px 40px;
+    }
+    @media (min-width: 1024px) { .mobile-menu { display: none !important; } }
+    .mobile-inner { max-width: 640px; margin-inline: auto; }
+    .mobile-nav a {
+      display: flex; align-items: center; gap: 12px; min-height: 48px;
+      border-bottom: 1px solid var(--color-line); font-size: 30px; line-height: 1;
+      color: var(--color-muted); text-decoration: none; white-space: nowrap;
+      transition: color var(--duration-fast) var(--ease-out-soft);
+    }
+    .mobile-nav a:hover { color: var(--color-ink); }
+    .mobile-nav a[aria-current='page'] { color: var(--color-ink); }
+    .mobile-dot { width: 8px; height: 8px; flex: none; border-radius: 999px; background: var(--color-teal-deep); }
+    .mobile-note { margin-top: 20px; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); }
+    .mobile-actions { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .mobile-actions .btn { width: 100%; }
+    .mobile-contact { display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: var(--color-muted); }
+    .mobile-contact a { display: inline-flex; align-items: center; min-height: 40px; color: var(--color-ink); text-decoration: none; }
+
+    /* Intestazione pagina (PageHeader del sito). */
+    .page-head { padding-top: 44px; padding-bottom: 32px; }
+    @media (min-width: 768px) { .page-head { padding-top: 68px; padding-bottom: 44px; } }
+    .page-head .eyebrow { margin-bottom: 20px; }
+    .page-head-grid { display: grid; gap: 24px; }
+    @media (min-width: 768px) { .page-head-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: end; gap: 32px; } }
+    .display { font-size: clamp(3rem, 1.4rem + 4.6vw, 6rem); line-height: 0.92; text-wrap: balance; }
+    .page-intro { max-width: 28rem; font-size: 17px; line-height: 1.4; color: var(--color-muted); }
+    @media (min-width: 768px) { .page-intro { padding-bottom: 6px; } }
+
+    /* Corpo: elenco delle lame + scheda. */
+    .layout { display: grid; gap: 28px; align-items: start; }
+    @media (min-width: 1120px) { .layout { grid-template-columns: 280px minmax(0, 1fr); gap: 40px; } }
+    .index { min-width: 0; }
+    @media (min-width: 1120px) { .index { position: sticky; top: 92px; } }
+    .section-label { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; font-size: 14px; font-weight: 500; color: var(--color-muted); }
+    .section-label .sl-ink { color: var(--color-ink); }
+    .card-list {
+      position: relative; display: flex; gap: 8px; margin-inline: -6px; padding: 6px;
+      overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .card-list::-webkit-scrollbar { display: none; }
+    .card-list li { flex: 0 0 auto; }
+    .card-link {
+      display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; white-space: nowrap;
+      border: 1px solid var(--color-line); border-radius: 999px; background: var(--color-surface);
+      text-decoration: none; color: var(--color-ink);
+      transition: background-color var(--duration-fast) var(--ease-out-soft), color var(--duration-fast) var(--ease-out-soft), border-color var(--duration-fast) var(--ease-out-soft);
+    }
+    .card-link:hover { border-color: var(--color-line-strong); }
+    .card-link-num { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--color-muted); }
+    .card-link-name { font-size: 13px; font-weight: 500; letter-spacing: -0.01em; text-transform: lowercase; }
+    .card-link-arrow { display: none; }
+    .card-link.is-active { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+    .card-link.is-active .card-link-num { color: rgb(245 245 243 / 0.6); }
+    @media (min-width: 1120px) {
+      .card-list {
+        display: block; margin-inline: 0; padding: 6px; overflow-x: hidden; overflow-y: auto;
+        max-height: calc(100vh - 156px); scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent;
+        background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-card); corner-shape: squircle;
+      }
+      .card-list::-webkit-scrollbar { display: block; width: 6px; }
+      .card-list::-webkit-scrollbar-thumb { background: var(--color-line-strong); border-radius: 999px; }
+      .card-list::-webkit-scrollbar-track { background: transparent; }
+      .card-list li + li { margin-top: 2px; }
+      .card-link { gap: 12px; padding: 0 12px; border-color: transparent; background: transparent; }
+      .card-link:not(.is-active):hover { background: var(--color-mist); border-color: transparent; }
+      .card-link-num { flex: none; min-width: 34px; letter-spacing: 0.02em; }
+      .card-link-name { flex: 1; font-size: 15px; }
+      .card-link-arrow { display: block; width: 16px; height: 16px; flex: none; opacity: 0; transform: translate(-3px, 3px); transition: opacity var(--duration-fast) var(--ease-out-soft), transform var(--duration-fast) var(--ease-out-soft); }
+      .card-link:hover .card-link-arrow { opacity: 0.45; transform: none; }
+      .card-link.is-active .card-link-arrow { opacity: 1; transform: none; }
+    }
+
+    /* Scheda: foglio bianco con carta, controlli e testi. */
+    .detail { min-width: 0; }
+    .sheet {
+      display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px;
+      padding: 20px; background: var(--color-surface); border: 1px solid var(--color-line);
+      border-radius: var(--radius-xl); box-shadow: var(--shadow-card);
+    }
+    @media (min-width: 640px) { .sheet { padding: 28px; } }
+    @media (min-width: 900px) { .sheet { grid-template-columns: minmax(0, 270px) minmax(0, 1fr); gap: 36px; align-items: start; } }
+    @media (min-width: 1280px) { .sheet { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 44px; padding: 32px; } }
+
+    .sheet-visual { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 320px; margin-inline: auto; }
+    @media (min-width: 900px) { .sheet-visual { max-width: none; } }
+    .card-well {
+      /* --well viene impostato da JavaScript in base all'elemento della carta. */
+      padding: clamp(16px, 5vw, 24px); border-radius: var(--radius-lg);
+      background: var(--well, #eef3f4);
+      transition: background-color var(--duration-base) var(--ease-out-soft);
+    }
+    .card-wrapper {
+      width: 100%; max-width: 290px; margin-inline: auto;
+      transition: transform var(--duration-slow) var(--ease-out-soft);
+    }
+    .card-wrapper.is-reversed { transform: rotate(180deg); }
+    .tarot-img, .card-fallback { display: block; width: 100%; }
+    .tarot-img { height: auto; }
+    .card-fallback svg { display: block; width: 100%; height: auto; }
+    .visual-controls { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+    .card-meta { font-size: 13px; line-height: 1.5; color: var(--color-muted); text-align: center; }
+
+    /* Controllo segmentato (Segmented del sito). */
+    .segmented {
+      display: inline-flex; align-items: center; height: 44px; padding: 1px;
+      border: 1px solid var(--color-line-strong); border-radius: 999px; background: var(--color-surface);
+    }
+    .segmented button {
+      flex: 1; height: 100%; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; white-space: nowrap;
+      font-size: 13px; font-weight: 500; letter-spacing: -0.01em; color: var(--color-muted);
+      transition: background-color var(--duration-fast) var(--ease-out-soft), color var(--duration-fast) var(--ease-out-soft);
+    }
+    .segmented button:hover { color: var(--color-ink); }
+    .segmented button.is-active { background: var(--color-ink); color: var(--color-paper); }
+    .orientation { display: flex; }
+    .orientation .segmented { width: 100%; }
+
+    .sheet-body { min-width: 0; }
+    .detail-head { margin-bottom: 20px; }
+    .detail-head .eyebrow { margin-bottom: 10px; }
+    .detail-title { font-size: clamp(2.5rem, 1.6rem + 3.2vw, 4rem); line-height: 0.95; text-wrap: balance; }
+    .tabs { display: flex; width: 100%; max-width: 280px; margin-bottom: 22px; }
+    .tabs button { padding: 0 18px; }
+    .tab-content.is-hidden { display: none; }
+
+    .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tag {
+      display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px;
+      background: var(--color-mist); color: var(--color-ink); font-size: 12px; font-weight: 500; white-space: nowrap;
+    }
+    .tag:first-child { background: var(--color-teal-soft); color: var(--color-teal-deep); }
+
+    #meaning-title { margin-bottom: 8px; font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; color: var(--color-ink); }
+    #meaning-desc { margin-bottom: 22px; font-size: 17px; line-height: 1.6; color: var(--color-ink-2); }
+    .facets { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(144px, 1fr)); }
+    .facet { padding: 16px; background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius-lg); corner-shape: squircle; }
+    .facet h4 { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); }
+    .facet h4 svg { width: 14px; height: 14px; flex: none; color: var(--color-teal-deep); }
+        .facet p { margin-top: 10px; font-size: 14px; line-height: 1.55; color: var(--color-ink-2); }
+    .affirmation { margin-bottom: 16px; padding: 24px; border-radius: var(--radius-lg); background: var(--color-teal-soft); corner-shape: squircle; }
+    #affirmation-text {
+      font-size: clamp(1.25rem, 1.05rem + 1vw, 1.75rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.25;
+      color: var(--color-teal-deep); text-wrap: pretty; font-feature-settings: 'ss01', 'cv11';
+    }
+    .affirmation figcaption { margin-top: 14px; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-teal-deep); opacity: 0.72; }
+    .question-box { padding: 22px 24px; background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius-lg); corner-shape: squircle; }
+    .mini-label { margin-bottom: 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-muted); }
+    .question { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.3; color: var(--color-ink); text-wrap: pretty; }
+
+    .sheet-footer {
+      grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px;
+      padding-top: 18px; border-top: 1px solid var(--color-line);
+    }
+    .sheet-footer-label { font-size: 13px; color: var(--color-muted); }
+
+    /* Piè di pagina (Footer del sito). */
+    .site-footer { margin-top: 96px; border-top: 1px solid var(--color-line); }
+    .footer-grid { display: grid; gap: 48px; padding-top: 56px; padding-bottom: 56px; }
+    @media (min-width: 768px) { .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .footer-brand { grid-column: span 2; } }
+    @media (min-width: 1024px) { .footer-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); } .footer-brand { grid-column: auto; } }
+    .footer-brand { max-width: 448px; }
+    .footer-logo { margin-bottom: 24px; }
+    .footer-logo img { width: 56px; height: 56px; }
+    .footer-display { font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3rem); line-height: 0.85; }
+    .arrow-link {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 20px;
+      font-size: 14px; font-weight: 500; text-decoration: none; color: var(--color-ink); border-radius: var(--radius-xs);
+    }
+    .arrow-link svg { width: 16px; height: 16px; transition: transform var(--duration-base) var(--ease-out-soft); }
+    .arrow-link:hover svg { transform: translate(2px, -2px); }
+    .footer-h { margin-bottom: 12px; font-size: 14px; color: var(--color-muted); }
+    .footer-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+    .footer-links a, .footer-contact a { display: inline-flex; align-items: center; min-height: 40px; min-width: 40px; font-size: 14px; text-decoration: none; border-radius: var(--radius-xs); }
+    .footer-contact { font-size: 14px; }
+    .footer-contact address { font-style: normal; line-height: 1.6; }
+    .footer-contact > a { margin-top: 12px; }
+    .footer-row { display: flex; flex-wrap: wrap; column-gap: 20px; margin-top: 4px; }
+    .footer-row .muted-link { color: var(--color-muted); }
+    .footer-row .muted-link:hover { color: var(--color-ink); }
+    .footer-bottom {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+      padding-top: 18px; padding-bottom: 18px; border-top: 1px solid var(--color-line); font-size: 12px; color: var(--color-muted);
+    }
+    .footer-legal { display: flex; flex-wrap: wrap; column-gap: 20px; }
+    .footer-legal a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: none; border-radius: var(--radius-xs); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#scheda" data-i18n="ARCANI_PAGE.skip">Vai alla scheda</a>
+
+  <header class="site-nav">
+    <div class="nav-bar">
+      <a class="logo" href="/" aria-label="Tarot Italia dal 2012, home">
+        <img src="/images/logo.webp" alt="Tarot Italia — logo" width="512" height="512" decoding="async">
+        <span class="logo-text">
+          <span class="logo-name">TAROT ITALIA<sup>®</sup></span>
+          <span class="logo-sub" data-i18n="UI.logoBy">di M. Teresa</span>
+          <span class="logo-note" data-i18n="UI.mode">Letture online · Dal vivo</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principale" data-i18n-aria="UI.mainNav">
+        <ul>
+          <li><a class="link-underline" href="/" data-nav="0">Home</a></li>
+          <li><a class="link-underline" href="/letture" data-nav="1">Letture</a></li>
+          <li><a class="link-underline" href="/chi-sono" data-nav="2">Chi sono</a></li>
+          <li><a class="link-underline" href="/diario" data-nav="3">Diario</a></li>
+          <li><a class="link-underline" href="/contatti" data-nav="4">Contatti</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <button type="button" class="lang-switch" id="lang-switch" aria-label="Lingua: English">
+          <span data-lang="it" class="is-active">IT</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span data-lang="en">EN</span>
+        </button>
+        <a class="btn btn-solid btn-sm nav-cta" href="/letture" data-i18n="UI.book">Prenota</a>
+        <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-label="Apri menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <div class="mobile-inner">
+      <nav class="mobile-nav" aria-label="Menu mobile" data-i18n-aria="UI.mobileNav">
+        <ul>
+          <li><a href="/" data-nav="0">Home</a></li>
+          <li><a href="/letture" data-nav="1">Letture</a></li>
+          <li><a href="/chi-sono" data-nav="2">Chi sono</a></li>
+          <li><a href="/diario" data-nav="3">Diario</a></li>
+          <li><a href="/contatti" data-nav="4">Contatti</a></li>
+          <li><a href="/arcani-maggiori.html" aria-current="page"><span class="mobile-dot" aria-hidden="true"></span><span data-i18n="UI.arcani">Arcani maggiori</span></a></li>
+        </ul>
+      </nav>
+      <p class="mobile-note" data-i18n="UI.mode">Letture online · Dal vivo</p>
+      <div class="mobile-actions">
+        <a class="btn btn-solid btn-lg" href="/letture" data-i18n="UI.book">Prenota</a>
+        <div class="mobile-contact">
+          <span data-i18n="SITE.availability">Disponibile per nuove letture, online e dal vivo</span>
+          <a class="link-underline" href="mailto:info@tarotitalia.com">info@tarotitalia.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <header class="container-page page-head">
+      <p class="eyebrow" data-i18n="ARCANI_PAGE.eyebrow">Guida ai tarocchi</p>
+      <div class="page-head-grid">
+        <h1 class="display" data-i18n="ARCANI_PAGE.title">arcani maggiori</h1>
+        <p class="page-intro" data-i18n="ARCANI_PAGE.intro">Le ventidue lame del viaggio, dal Matto al Mondo. Scegli un arcano dall'elenco: si apre la sua scheda con il significato dritto e rovesciato, le parole chiave e una domanda di riflessione.</p>
+      </div>
+    </header>
+
+    <div class="container-page layout">
+      <aside class="index" aria-label="Elenco degli Arcani Maggiori" data-i18n-aria="ARCANI_PAGE.listAria">
+        <p class="section-label"><span class="tabular">01</span><span class="sl-ink" data-i18n="ARCANI_PAGE.listLabel">Le 22 lame</span></p>
+        <ol id="card-list" class="card-list"></ol>
+      </aside>
+
+      <section id="scheda" class="detail" aria-labelledby="detail-title">
+        <p id="sr-status" class="sr-only" role="status"></p>
+        <article class="sheet">
+          <div class="sheet-visual">
+            <div id="card-well" class="card-well">
+              <div id="card-wrapper" class="card-wrapper">
+                <img id="tarot-img" class="tarot-img" alt="" hidden>
+                <div id="card-fallback" class="card-fallback"></div>
+              </div>
+            </div>
+            <div class="visual-controls">
+              <div class="orientation" role="group" aria-label="Orientamento della carta" data-i18n-aria="ARCANI_PAGE.orientationAria">
+                <div class="segmented">
+                  <button type="button" id="btn-upright" class="is-active" aria-pressed="true" data-i18n="ARCANI_PAGE.upright">Dritta</button>
+                  <button type="button" id="btn-reversed" aria-pressed="false" data-i18n="ARCANI_PAGE.reversed">Rovesciata</button>
+                </div>
+              </div>
+              <p id="card-meta" class="card-meta"></p>
+            </div>
+          </div>
+
+          <div class="sheet-body">
+            <div class="detail-head">
+              <p class="eyebrow" data-i18n="ARCANI_PAGE.arcano">Arcano maggiore</p>
+              <h2 id="detail-title" class="detail-title"></h2>
+            </div>
+
+            <div class="segmented tabs" role="tablist" aria-label="Sezioni della scheda" data-i18n-aria="ARCANI_PAGE.tabsAria">
+              <button type="button" id="tab-meaning" class="is-active" role="tab" aria-selected="true" aria-controls="content-meaning" data-i18n="ARCANI_PAGE.tabMeaning">Significato</button>
+              <button type="button" id="tab-reflection" role="tab" aria-selected="false" aria-controls="content-reflection" tabindex="-1" data-i18n="ARCANI_PAGE.tabReflection">Riflessione</button>
+            </div>
+
+            <div id="content-meaning" class="tab-content" role="tabpanel" aria-labelledby="tab-meaning">
+              <div id="keywords" class="keywords"></div>
+              <div class="meaning">
+                <h3 id="meaning-title"></h3>
+                <p id="meaning-desc"></p>
+              </div>
+              <div class="facets">
+                <section class="facet">
+                  <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span data-i18n="ARCANI_PAGE.love">Amore</span></h4>
+                  <p id="meaning-love"></p>
+                </section>
+                <section class="facet">
+                  <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="6" rx="2"/><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span data-i18n="ARCANI_PAGE.work">Lavoro</span></h4>
+                  <p id="meaning-work"></p>
+                </section>
+                <section class="facet">
+                  <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span data-i18n="ARCANI_PAGE.spirit">Spirito</span></h4>
+                  <p id="meaning-spirit"></p>
+                </section>
+              </div>
+            </div>
+
+            <div id="content-reflection" class="tab-content is-hidden" role="tabpanel" aria-labelledby="tab-reflection">
+              <figure class="affirmation">
+                <blockquote id="affirmation-text"></blockquote>
+                <figcaption data-i18n="ARCANI_PAGE.affirmationLabel">Affermazione del giorno</figcaption>
+              </figure>
+              <div class="question-box">
+                <p class="mini-label" data-i18n="ARCANI_PAGE.questionLabel">Domanda per la meditazione</p>
+                <p id="reflection-question" class="question"></p>
+              </div>
+            </div>
+          </div>
+
+          <footer class="sheet-footer">
+            <span id="detail-footer-label" class="sheet-footer-label"></span>
+            <button type="button" id="copy-btn" class="btn btn-outline btn-sm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2m-6 12h8a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2z"/></svg>
+              <span id="copy-label" aria-live="polite" data-i18n="ARCANI_PAGE.copy">Copia sintesi</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-page footer-grid">
+      <div class="footer-brand">
+        <a class="logo footer-logo" href="/" aria-label="Tarot Italia dal 2012, home">
+          <img src="/images/logo.webp" alt="Tarot Italia — logo" width="512" height="512" decoding="async">
+          <span class="logo-text">
+            <span class="logo-name">TAROT ITALIA<sup>®</sup></span>
+            <span class="logo-sub" data-i18n="UI.logoBy">di M. Teresa</span>
+          </span>
+        </a>
+        <p class="footer-display"><span data-i18n="UI.footerQ1">hai una domanda</span><br><span data-i18n="UI.footerQ2">da fare alle carte?</span></p>
+        <a class="arrow-link link-underline" href="/contatti">
+          <span data-i18n="UI.footerBook">Prenota una lettura</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <nav aria-label="Piè di pagina" data-i18n-aria="UI.footerNav">
+        <p class="footer-h" data-i18n="UI.footerSite">Sito</p>
+        <ul class="footer-links">
+          <li><a class="link-underline" href="/" data-nav="0">Home</a></li>
+          <li><a class="link-underline" href="/letture" data-nav="1">Letture</a></li>
+          <li><a class="link-underline" href="/chi-sono" data-nav="2">Chi sono</a></li>
+          <li><a class="link-underline" href="/diario" data-nav="3">Diario</a></li>
+          <li><a class="link-underline" href="/contatti" data-nav="4">Contatti</a></li>
+          <li><a class="link-underline" href="/faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-contact">
+        <p class="footer-h" data-i18n="UI.footerContacts">Contatti</p>
+        <address>
+          Tarot Italia dal 2012<br>
+          Via Crispi 37<br>
+          62100 Macerata
+        </address>
+        <a class="link-underline" href="mailto:info@tarotitalia.com">info@tarotitalia.com</a>
+        <div class="footer-row">
+          <a class="link-underline" href="tel:+393791038253">+39 379 103 82 53</a>
+          <a class="link-underline" id="wa-link" href="https://wa.me/393791038253?text=Buongiorno%20Maria%20Teresa%2C%20vorrei%20richiedere%20un%20consulto." target="_blank" rel="noreferrer">WhatsApp</a>
+        </div>
+        <ul class="footer-row">
+          <li><a class="link-underline muted-link" href="https://www.instagram.com/tarotitalia/" target="_blank" rel="noreferrer">Instagram</a></li>
+          <li><a class="link-underline muted-link" href="https://www.facebook.com/tarocchimacerata" target="_blank" rel="noreferrer">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container-page footer-bottom">
+      <p id="footer-credit">© 2026 Tarot Italia dal 2012. Maria Teresa Rogani, lettrice di tarocchi.</p>
+      <nav class="footer-legal" aria-label="Legale" data-i18n-aria="UI.legalNav">
+        <a class="link-underline" href="/privacy" data-i18n="UI.privacyLink">Privacy e cookie</a>
+        <a class="link-underline" href="/termini-di-servizio" data-i18n="UI.termsLink">Termini di servizio</a>
+        <a class="link-underline" href="/disclaimer" data-i18n="UI.disclaimerLink">Disclaimer</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module">
+    import * as IT from '/src/data.ts'
+    import * as EN from '/src/data.en.ts'
+    import { LANG_KEY, readLang, saveLang } from '/src/lib/language.ts'
+
+    /* Un solo posto per i testi: src/data.ts (italiano) e src/data.en.ts (inglese). */
+    const CONTENT = { it: IT, en: EN };
+    const LANG_NAMES = { it: "Italiano", en: "English" };
+    let lang = readLang();
+    let C = CONTENT[lang];
+
+    /* Legge un testo dal contenuto della lingua attiva, es. "ARCANI_PAGE.title" o "UI.book". */
+    function pick(path) {
+      return path.split(".").reduce(function (obj, key) { return obj == null ? obj : obj[key]; }, C);
+    }
+
+    const state = { slug: null, orientation: "upright", tab: "meaning" };
+    let copyTimer = null;
+
+    function currentCard() {
+      return C.ARCANI.find(function (c) { return c.slug === state.slug; }) || C.ARCANI[0];
+    }
+
+    function slugFromHash() {
+      let raw = "";
+      try { raw = decodeURIComponent(location.hash.slice(1)).toLowerCase(); } catch (err) { raw = ""; }
+      return C.ARCANI.some(function (c) { return c.slug === raw; }) ? raw : C.ARCANI[0].slug;
+    }
+
+    /* Palette dei disegni del sito (TONES in src/data.ts): ogni elemento ha il suo tono. */
+    const ELEMENT_TONE = { Acqua: IT.TONES.teal, Terra: IT.TONES.sand, Fuoco: IT.TONES.coral, Aria: IT.TONES.sage };
+
+    function toneFor(card) {
+      return ELEMENT_TONE[card.element] || IT.TONES.teal;
+    }
+
+    /* Carta di fallback disegnata in SVG, nello stile dei disegni del sito
+       (TONES, sole a dodici raggi, luna crescente, stelle, colline morbide).
+       Vale per tutte le lame: se esiste /images/arcani/<slug>.png viene mostrata quella. */
+    function buildFallbackSvg(card) {
+      const t = toneFor(card);
+      const lower = card.name.toLowerCase();
+      const size = lower.length <= 12 ? 21 : lower.length <= 16 ? 19 : lower.length <= 21 ? 17 : 15.5;
+      const numSize = card.num.length >= 4 ? 18 : 22;
+
+      let rays = "";
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2;
+        rays += '<line x1="' + (Math.cos(a) * 46).toFixed(1) + '" y1="' + (Math.sin(a) * 46).toFixed(1) +
+          '" x2="' + (Math.cos(a) * 76).toFixed(1) + '" y2="' + (Math.sin(a) * 76).toFixed(1) + '"/>';
+      }
+
+      const starAt = function (x, y, s) {
+        return '<path d="M ' + x + ' ' + (y - s) + ' Q ' + (x + s * 0.22) + ' ' + (y - s * 0.22) + ' ' + (x + s) + ' ' + y +
+          ' Q ' + (x + s * 0.22) + ' ' + (y + s * 0.22) + ' ' + x + ' ' + (y + s) +
+          ' Q ' + (x - s * 0.22) + ' ' + (y + s * 0.22) + ' ' + (x - s) + ' ' + y +
+          ' Q ' + (x - s * 0.22) + ' ' + (y - s * 0.22) + ' ' + x + ' ' + (y - s) + ' Z"/>';
+      };
+      const starSpots = [[70, 112, 6], [68, 90, 4], [236, 104, 5], [68, 156, 4.5]];
+      let stars = "";
+      for (let i = 0; i < 2 + (card.number % 3); i++) {
+        stars += starAt(starSpots[i][0], starSpots[i][1], starSpots[i][2]);
+      }
+
+      return [
+        '<svg viewBox="0 0 300 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + C.ARCANI_PAGE.cardAlt(card.num, lower) + '">',
+        '  <defs>',
+        '    <linearGradient id="fbBg" x1="0" y1="0" x2="0" y2="1">',
+        '      <stop offset="0" stop-color="' + t.well + '"/>',
+        '      <stop offset="1" stop-color="' + t.light + '"/>',
+        '    </linearGradient>',
+        '    <filter id="fbShadow" x="-20%" y="-10%" width="140%" height="125%">',
+        '      <feGaussianBlur stdDeviation="6"/>',
+        '    </filter>',
+        '  </defs>',
+        '  <rect x="16" y="18" width="268" height="444" rx="22" fill="#17181b" opacity="0.18" filter="url(#fbShadow)"/>',
+        '  <rect x="10" y="8" width="280" height="452" rx="22" fill="url(#fbBg)" stroke="' + t.shade + '" stroke-width="4"/>',
+        '  <rect x="22" y="20" width="256" height="428" rx="14" fill="none" stroke="' + t.shade + '" stroke-opacity="0.5" stroke-width="1.5"/>',
+        '  <g fill="' + t.base + '" opacity="0.75">',
+        '    <circle cx="32" cy="30" r="3.5"/><circle cx="268" cy="30" r="3.5"/>',
+        '    <circle cx="32" cy="438" r="3.5"/><circle cx="268" cy="438" r="3.5"/>',
+        '  </g>',
+        '  <g transform="translate(150 190)">',
+        '    <circle r="66" fill="' + t.base + '" opacity="0.22"/>',
+        '    <circle r="40" fill="' + t.base + '"/>',
+        '    <circle r="22" fill="' + t.light + '"/>',
+        '    <g stroke="' + t.deep + '" stroke-width="4" stroke-linecap="round">' + rays + '</g>',
+        '  </g>',
+        '  <path d="M 224 140 A 18 18 0 0 1 224 176 A 27 27 0 0 0 224 140 Z" fill="' + t.shade + '" opacity="0.85"/>',
+        '  <g fill="' + t.deep + '" opacity="0.7">' + stars + '</g>',
+        '  <path d="M 22 332 C 62 302 96 302 132 320 C 168 338 212 330 278 292 L 278 380 C 204 394 94 396 22 384 Z" fill="' + t.shade + '" opacity="0.28"/>',
+        '  <path d="M 22 364 C 70 340 118 344 156 362 C 196 380 240 368 278 344 L 278 388 C 206 398 92 398 22 388 Z" fill="' + t.deep + '" opacity="0.16"/>',
+        '  <text x="150" y="66" text-anchor="middle" font-family="Inter Tight, ui-sans-serif, sans-serif" font-size="' + numSize + '" font-weight="600" letter-spacing="-0.04em" fill="' + t.deep + '">' + card.num + '</text>',
+        '  <text x="150" y="428" text-anchor="middle" font-family="Inter Tight, ui-sans-serif, sans-serif" font-size="' + size + '" font-weight="600" letter-spacing="-0.03em" fill="' + t.deep + '">' + lower + '</text>',
+        '</svg>'
+      ].join("\n");
+    }
+
+    const ARROW_SVG = '<svg class="card-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
+
+    function buildList() {
+      const list = document.getElementById("card-list");
+      list.innerHTML = C.ARCANI.map(function (card) {
+        return '<li><a class="card-link" href="#' + card.slug + '" data-slug="' + card.slug + '">' +
+          '<span class="card-link-num">' + card.num + '</span>' +
+          '<span class="card-link-name">' + card.name + '</span>' +
+          ARROW_SVG +
+          '</a></li>';
+      }).join("");
+      list.onclick = function (event) {
+        const link = event.target.closest(".card-link");
+        if (!link) return;
+        event.preventDefault();
+        selectCard(link.dataset.slug, { push: true, scroll: true, announce: true });
+      };
+    }
+
+    /* Tiene la voce attiva visibile dentro l'elenco (in verticale su desktop, in orizzontale su mobile). */
+    function revealActive(link) {
+      const list = document.getElementById("card-list");
+      const behavior = prefersReducedMotion() ? "auto" : "smooth";
+      if (window.matchMedia("(min-width: 1120px)").matches) {
+        if (list.scrollHeight > list.clientHeight + 4) {
+          const top = link.offsetTop - (list.clientHeight - link.offsetHeight) / 2;
+          list.scrollTo({ top: Math.max(0, top), behavior: behavior });
+        }
+      } else if (list.scrollWidth > list.clientWidth + 4) {
+        const left = link.offsetLeft - (list.clientWidth - link.offsetWidth) / 2;
+        list.scrollTo({ left: Math.max(0, left), behavior: behavior });
+      }
+    }
+
+    function prefersReducedMotion() {
+      return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    }
+
+    function loadCardVisual(card) {
+      const img = document.getElementById("tarot-img");
+      const fallback = document.getElementById("card-fallback");
+      const tone = toneFor(card);
+      document.getElementById("card-well").style.setProperty("--well", tone.well);
+      fallback.innerHTML = buildFallbackSvg(card);
+      img.hidden = true;
+      fallback.hidden = false;
+      img.alt = C.ARCANI_PAGE.cardAlt(card.num, card.name);
+      img.onload = function () {
+        img.hidden = false;
+        fallback.hidden = true;
+      };
+      img.onerror = function () {
+        img.hidden = true;
+        fallback.hidden = false;
+      };
+      img.src = "/images/arcani/" + card.slug + ".png";
+    }
+
+    function render() {
+      const card = currentCard();
+      const data = card[state.orientation];
+      const reversed = state.orientation === "reversed";
+      const page = C.ARCANI_PAGE;
+      let activeLink = null;
+
+      document.querySelectorAll(".card-link").forEach(function (link) {
+        const active = link.dataset.slug === card.slug;
+        link.classList.toggle("is-active", active);
+        if (active) {
+          link.setAttribute("aria-current", "true");
+          activeLink = link;
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+      if (activeLink) revealActive(activeLink);
+
+      document.getElementById("detail-title").textContent = card.name;
+      document.getElementById("card-meta").textContent = page.cardMeta(page.elements[card.element], card.planet, card.num);
+      document.getElementById("detail-footer-label").textContent = page.footerCard + card.num + ". " + card.name;
+      document.title = page.cardTitle(card.num, card.name);
+
+      document.getElementById("card-wrapper").classList.toggle("is-reversed", reversed);
+      const btnUpright = document.getElementById("btn-upright");
+      const btnReversed = document.getElementById("btn-reversed");
+      btnUpright.classList.toggle("is-active", !reversed);
+      btnReversed.classList.toggle("is-active", reversed);
+      btnUpright.setAttribute("aria-pressed", String(!reversed));
+      btnReversed.setAttribute("aria-pressed", String(reversed));
+
+      document.getElementById("keywords").innerHTML = data.keywords.map(function (k) {
+        return '<span class="tag">' + k + '</span>';
+      }).join("");
+      document.getElementById("meaning-title").textContent = data.title;
+      document.getElementById("meaning-desc").textContent = data.desc;
+      document.getElementById("meaning-love").textContent = data.love;
+      document.getElementById("meaning-work").textContent = data.work;
+      document.getElementById("meaning-spirit").textContent = data.spirit;
+      document.getElementById("affirmation-text").textContent = data.affirmation;
+      document.getElementById("reflection-question").textContent = data.question;
+    }
+
+    function switchTab(name) {
+      state.tab = name;
+      ["meaning", "reflection"].forEach(function (n) {
+        const btn = document.getElementById("tab-" + n);
+        const panel = document.getElementById("content-" + n);
+        const active = n === name;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", String(active));
+        btn.tabIndex = active ? 0 : -1;
+        panel.classList.toggle("is-hidden", !active);
+      });
+    }
+
+    function selectCard(slug, options) {
+      const opts = options || {};
+      if (!C.ARCANI.some(function (c) { return c.slug === slug; })) slug = C.ARCANI[0].slug;
+      const changed = state.slug !== slug;
+      state.slug = slug;
+      if (changed) {
+        state.orientation = "upright";
+        loadCardVisual(currentCard());
+        switchTab("meaning");
+        if (opts.push) history.pushState(null, "", "#" + slug);
+      }
+      render();
+      if (opts.scroll && window.matchMedia("(max-width: 1119px)").matches) {
+        document.getElementById("scheda").scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+      }
+      if (opts.announce) {
+        const now = currentCard();
+        document.getElementById("sr-status").textContent = C.ARCANI_PAGE.srOpen + now.num + ", " + now.name;
+      }
+    }
+
+    function setOrientation(orientation) {
+      state.orientation = orientation;
+      render();
+    }
+
+    async function copySummary() {
+      const card = currentCard();
+      const data = card[state.orientation];
+      const page = C.ARCANI_PAGE;
+      const orientLabel = state.orientation === "reversed" ? page.reversed : page.upright;
+      const text = card.num + ". " + card.name + " (" + orientLabel + ")\n" + data.title + "\n\n" + data.desc + "\n\n" + page.copyAffirmation + "\"" + data.affirmation + "\"";
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      } catch (err) {
+        /* il browser non concede gli appunti: si passa alla copia di riserva */
+      }
+      if (!copied) {
+        // Copia di riserva per i browser che non concedono l'accesso agli appunti.
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try { copied = document.execCommand("copy"); } catch (err) { copied = false; }
+        document.body.removeChild(area);
+      }
+      const label = document.getElementById("copy-label");
+      label.textContent = copied ? page.copied : page.copyFailed;
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () { label.textContent = C.ARCANI_PAGE.copy; }, 2000);
+    }
+
+    /* Menu mobile: si apre sotto la barra, si chiude con Esc, con il tasto o cambiando pagina. */
+    const ICON_CLOSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+
+    function initMenu() {
+      const toggle = document.getElementById("nav-toggle");
+      const menu = document.getElementById("mobile-menu");
+      const page = document.querySelectorAll("main, .site-footer");
+      const iconMenu = toggle.innerHTML;
+      function setMenu(open) {
+        menu.hidden = !open;
+        document.body.classList.toggle("menu-open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? C.UI.closeMenu : C.UI.openMenu);
+        toggle.innerHTML = open ? ICON_CLOSE : iconMenu;
+        page.forEach(function (el) { el.inert = open; });
+        if (open) {
+          menu.tabIndex = -1;
+          menu.focus({ preventScroll: true });
+        }
+      }
+      toggle.addEventListener("click", function () { setMenu(menu.hidden); });
+      menu.addEventListener("click", function (event) {
+        if (event.target.closest("a")) setMenu(false);
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !menu.hidden) {
+          setMenu(false);
+          toggle.focus();
+        }
+      });
+      window.addEventListener("resize", function () {
+        if (!menu.hidden && window.matchMedia("(min-width: 1024px)").matches) setMenu(false);
+      });
+    }
+
+    /* Applica la lingua a testi fissi, menu, piè di pagina, elenco e scheda. */
+    function applyLanguage() {
+      C = CONTENT[lang];
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = pick(el.dataset.i18n); });
+      document.querySelectorAll("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", pick(el.dataset.i18nAria)); });
+      document.querySelectorAll("[data-nav]").forEach(function (el) {
+        const item = C.NAV[Number(el.dataset.nav)];
+        if (item) {
+          el.textContent = item.label;
+          el.setAttribute("href", item.to);
+        }
+      });
+      document.querySelectorAll(".lang-switch [data-lang]").forEach(function (el) {
+        el.classList.toggle("is-active", el.dataset.lang === lang);
+      });
+      document.getElementById("lang-switch").setAttribute("aria-label", C.UI.language + ": " + LANG_NAMES[lang === "it" ? "en" : "it"]);
+      const toggle = document.getElementById("nav-toggle");
+      if (document.getElementById("mobile-menu").hidden) toggle.setAttribute("aria-label", C.UI.openMenu);
+      document.getElementById("wa-link").href = C.SITE.whatsapp;
+      document.getElementById("footer-credit").textContent = "© " + new Date().getFullYear() + " " + C.SITE.name + ". " + C.UI.footerCredit;
+      const meta = document.querySelector('meta[name="description"]');
+      if (meta) meta.content = C.ARCANI_PAGE.metaDescription;
+      document.title = C.ARCANI_PAGE.metaTitle + " | Tarot Italia";
+      buildList();
+      loadCardVisual(currentCard());
+      render();
+    }
+
+    function setLang(next) {
+      lang = next;
+      saveLang(lang);
+      applyLanguage();
+    }
+
+    function init() {
+      initMenu();
+      applyLanguage();
+      document.getElementById("lang-switch").addEventListener("click", function () { setLang(lang === "it" ? "en" : "it"); });
+      window.addEventListener("storage", function (event) {
+        if (event.key !== LANG_KEY) return;
+        lang = readLang();
+        applyLanguage();
+      });
+      document.getElementById("btn-upright").addEventListener("click", function () { setOrientation("upright"); });
+      document.getElementById("btn-reversed").addEventListener("click", function () { setOrientation("reversed"); });
+      document.getElementById("tab-meaning").addEventListener("click", function () { switchTab("meaning"); });
+      document.getElementById("tab-reflection").addEventListener("click", function () { switchTab("reflection"); });
+      document.querySelector(".tabs").addEventListener("keydown", function (event) {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        event.preventDefault();
+        const next = state.tab === "meaning" ? "reflection" : "meaning";
+        switchTab(next);
+        document.getElementById("tab-" + next).focus();
+      });
+      document.getElementById("copy-btn").addEventListener("click", copySummary);
+
+      const initial = slugFromHash();
+      selectCard(initial);
+      if (!location.hash) history.replaceState(null, "", "#" + initial);
+
+      window.addEventListener("hashchange", function () {
+        if (location.hash === "#scheda") {
+          document.getElementById("scheda").scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+          return;
+        }
+        selectCard(slugFromHash(), { announce: true });
+      });
+    }
+
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+    else init();
+  </script>
+</body>
+</html>

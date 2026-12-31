@@ -716,3 +716,948 @@ export const LEGAL = {
   eyebrow: 'Informazioni legali',
   notice: '',
 }
+
+// ---------------------------------------------------------------------------
+// Arcani maggiori: le 22 schede della pagina /arcani-maggiori.html.
+
+export type ArcanoSide = {
+  title: string
+  keywords: string[]
+  desc: string
+  love: string
+  work: string
+  spirit: string
+  affirmation: string
+  question: string
+}
+
+export type Arcano = {
+  slug: string
+  num: string
+  number: number
+  name: string
+  /** Tono del disegno: una chiave di TONES. */
+  element: 'Acqua' | 'Terra' | 'Fuoco' | 'Aria'
+  planet: string
+  upright: ArcanoSide
+  reversed: ArcanoSide
+}
+
+export const ARCANI_PAGE = {
+  metaTitle: 'Arcani maggiori — Guida ai tarocchi',
+  metaDescription:
+    'Gli Arcani Maggiori dei tarocchi: le 22 lame, dal Matto al Mondo, con significato dritto e rovesciato, parole chiave, amore, lavoro, spirito e una domanda di riflessione.',
+  skip: 'Vai alla scheda',
+  eyebrow: 'Guida ai tarocchi',
+  title: 'arcani maggiori',
+  intro:
+    "Le ventidue lame del viaggio, dal Matto al Mondo. Scegli un arcano dall'elenco: si apre la sua scheda con il significato dritto e rovesciato, le parole chiave e una domanda di riflessione.",
+  listAria: 'Elenco degli Arcani Maggiori',
+  listLabel: 'Le 22 lame',
+  orientationAria: 'Orientamento della carta',
+  upright: 'Dritta',
+  reversed: 'Rovesciata',
+  arcano: 'Arcano maggiore',
+  tabsAria: 'Sezioni della scheda',
+  tabMeaning: 'Significato',
+  tabReflection: 'Riflessione',
+  love: 'Amore',
+  work: 'Lavoro',
+  spirit: 'Spirito',
+  affirmationLabel: 'Affermazione del giorno',
+  questionLabel: 'Domanda per la meditazione',
+  copy: 'Copia sintesi',
+  copied: 'Copiato!',
+  copyFailed: 'Copia non riuscita',
+  srOpen: 'Scheda aperta: ',
+  footerCard: 'Arcani maggiori · ',
+  copyAffirmation: 'Affermazione: ',
+  cardAlt: (num: string, name: string) => `Carta dei tarocchi: ${num}, ${name}`,
+  cardMeta: (element: string, planet: string, num: string) =>
+    `Elemento: ${element} · Pianeta: ${planet} · Numero: ${num}`,
+  cardTitle: (num: string, name: string) => `${num}. ${name.toLowerCase()} — Arcani maggiori | Tarot Italia`,
+  elements: { Acqua: 'Acqua', Terra: 'Terra', Fuoco: 'Fuoco', Aria: 'Aria' },
+}
+
+export const ARCANI: readonly Arcano[] = [
+  {
+    "slug": "matto",
+    "num": "0",
+    "number": 0,
+    "name": "Il Matto",
+    "element": "Aria",
+    "planet": "Urano",
+    "upright": {
+      "title": "Inizio, Libertà e Fiducia",
+      "keywords": [
+        "Inizio",
+        "Libertà",
+        "Fiducia",
+        "Spontaneità",
+        "Avventura"
+      ],
+      "desc": "Il Matto apre il viaggio dei tarocchi: cammina leggero sul ciglio del mondo, con un fagotto in spalla e lo sguardo rivolto in alto. Rappresenta la spinta a cominciare senza garanzie, a fare spazio all'imprevisto e a fidarti del passo che viene dopo.",
+      "love": "Un incontro inatteso o una ventata di freschezza. La relazione chiede leggerezza e curiosità, senza troppe aspettative.",
+      "work": "È il momento di sperimentare, cambiare strada o lanciare un'idea nuova. Meglio muoversi con coraggio che restare fermi a pianificare.",
+      "spirit": "Ascolta la parte di te che vuole giocare e rischiare. Il cammino si rivela mentre lo fai.",
+      "affirmation": "Faccio il primo passo con cuore leggero e fiducia.",
+      "question": "Dove ti trattieni perché aspetti di sentirti pronto, mentre la vita ti chiede solo di iniziare?"
+    },
+    "reversed": {
+      "title": "Imprudenza, Paura di Osare e Dispersione",
+      "keywords": [
+        "Imprudenza",
+        "Paura",
+        "Incertezza",
+        "Dispersione",
+        "Naività"
+      ],
+      "desc": "Rovesciato, il Matto segnala un salto nel vuoto fatto senza guardare, oppure la paura di muovere il primo passo. L'energia si disperde in mille direzioni o resta bloccata.",
+      "love": "Attenzione a promesse avventate o a chi non sa ancora cosa vuole. La leggerezza può nascondere una fuga dalle responsabilità.",
+      "work": "Progetti poco ponderati o esitazioni continue. Serve un piano semplice e un obiettivo realistico.",
+      "spirit": "Resta curioso, ma radicato. Metti un limite al caos e scegli una direzione.",
+      "affirmation": "Procedo con entusiasmo e con i piedi ben piantati a terra.",
+      "question": "Quale passo stai facendo senza guardare, e quale stai evitando per paura?"
+    }
+  },
+  {
+    "slug": "mago",
+    "num": "I",
+    "number": 1,
+    "name": "Il Mago",
+    "element": "Aria",
+    "planet": "Mercurio",
+    "upright": {
+      "title": "Capacità, Iniziativa e Potere Personale",
+      "keywords": [
+        "Talento",
+        "Volontà",
+        "Iniziativa",
+        "Comunicazione",
+        "Abilità"
+      ],
+      "desc": "Il Mago ha davanti a sé gli strumenti del mondo e sa come usarli. Indica un momento in cui idee e risorse sono allineate: basta dare forma a ciò che pensi, parlando, creando e agendo.",
+      "love": "Hai il potere di attirare e di comunicare con chiarezza. Un incontro può nascere da una parola giusta o da un gesto sicuro.",
+      "work": "Ottimo per presentare, negoziare, avviare un'attività o mostrare il tuo talento. Le idee diventano progetto.",
+      "spirit": "Riconosci le tue capacità e usale. Ciò che pensi con forza tende a prendere forma.",
+      "affirmation": "Ho gli strumenti giusti e li metto al servizio di ciò che desidero.",
+      "question": "Quale talento stai usando a metà, e cosa succederebbe se lo usassi fino in fondo?"
+    },
+    "reversed": {
+      "title": "Manipolazione, Incertezza e Talento Sprecato",
+      "keywords": [
+        "Manipolazione",
+        "Incertezza",
+        "Dispersione",
+        "Blocco",
+        "Inganno"
+      ],
+      "desc": "Rovesciato, il Mago parla di potenziale inutilizzato o di parole usate per confondere. Può indicare una persona abile nelle apparenze, o la paura di mostrare ciò che sai fare.",
+      "love": "Attenzione alle promesse troppo facili e ai giochi di seduzione. La sincerità vale più del fascino.",
+      "work": "Idee confuse, ritardi o mancanza di preparazione. Rimetti ordine e scegli un solo obiettivo.",
+      "spirit": "Non serve un altro trucco: serve la verità. Torna a ciò che fai davvero bene.",
+      "affirmation": "Uso le mie capacità con onestà e scelgo un solo obiettivo alla volta.",
+      "question": "Dove stai usando le parole per nascondere invece che per creare?"
+    }
+  },
+  {
+    "slug": "sacerdotessa",
+    "num": "II",
+    "number": 2,
+    "name": "La Sacerdotessa",
+    "element": "Acqua",
+    "planet": "Luna",
+    "upright": {
+      "title": "Intuito, Mistero e Conoscenza Interiore",
+      "keywords": [
+        "Intuito",
+        "Silenzio",
+        "Mistero",
+        "Saggezza",
+        "Ascolto"
+      ],
+      "desc": "La Sacerdotessa, detta anche La Papessa, custodisce ciò che non è ancora detto. Invita a fermare il rumore e ad ascoltare l'intuizione, a osservare prima di agire e a fidarsi di una conoscenza più profonda dei fatti.",
+      "love": "Un legame intenso e delicato, fatto di sguardi e silenzi. C'è qualcosa che non è ancora chiaro: lascialo maturare.",
+      "work": "Momento di studio, ricerca o attesa strategica. Non rivelare tutti i tuoi piani.",
+      "spirit": "La risposta è dentro di te. Sogna, annota, ascolta ciò che senti prima di parlare.",
+      "affirmation": "Ascolto il mio intuito e lascio che la saggezza interiore mi guidi.",
+      "question": "Quale verità senti già dentro di te, e perché hai paura di dirla ad alta voce?"
+    },
+    "reversed": {
+      "title": "Segreti, Confusione e Silenzio che Isola",
+      "keywords": [
+        "Segreti",
+        "Confusione",
+        "Rimozione",
+        "Isolamento",
+        "Sospetto"
+      ],
+      "desc": "Rovesciata, la Sacerdotessa indica segreti che pesano, emozioni represse o un'intuizione che viene ignorata. Il silenzio può diventare chiusura e diffidenza.",
+      "love": "Non detto e gelosie. Serve un dialogo aperto per evitare che l'altro diventi un mistero.",
+      "work": "Informazioni incomplete o poca trasparenza. Chiarisci prima di decidere.",
+      "spirit": "Spezza il silenzio con te stesso: ammetti ciò che provi invece di nasconderlo.",
+      "affirmation": "Lascio andare i segreti che mi pesano e parlo con sincerità.",
+      "question": "Quale silenzio ti protegge e quale, invece, ti allontana dagli altri?"
+    }
+  },
+  {
+    "slug": "imperatrice",
+    "num": "III",
+    "number": 3,
+    "name": "L'Imperatrice",
+    "element": "Terra",
+    "planet": "Venere",
+    "upright": {
+      "title": "Abbondanza, Creatività e Nutrimento",
+      "keywords": [
+        "Fertilità",
+        "Abbondanza",
+        "Creatività",
+        "Natura",
+        "Armonia"
+      ],
+      "desc": "L'Imperatrice incarna l'energia generativa della Grande Madre: è il momento in cui le idee prendono forma concreta e fioriscono. Ti invita a rallentare, connetterti con i sensi e nutrire con amore ciò che desideri veder crescere nella tua vita.",
+      "love": "Periodo di grande tenerezza, sensualità e complicità. Per le coppie favorisce la progettualità condivisa; per i single annuncia un incontro caloroso e autentico.",
+      "work": "Ottimo momento per progetti creativi, artistici o nuove iniziative imprenditoriali. Le tue idee sono mature per dare frutti concreti.",
+      "spirit": "Connettiti con la natura e ascolta il tuo corpo. Pratica la gratitudine per l'abbondanza già presente intorno a te.",
+      "affirmation": "Accolgo l'abbondanza della vita e nutro con amore ogni mio seme creativo.",
+      "question": "Quale progetto, relazione o aspetto di te ha bisogno in questo momento di maggiore cura, pazienza e dolcezza per fiorire?"
+    },
+    "reversed": {
+      "title": "Blocco Creativo ed Eccesso di Dipendenza",
+      "keywords": [
+        "Blocco",
+        "Insicurezza",
+        "Esaurimento",
+        "Iperprotezione",
+        "Negligenza"
+      ],
+      "desc": "Quando esce rovesciata, L'Imperatrice segnala che la tua energia creativa o emotiva sta ristagnando. Potresti dare troppo agli altri trascurando te stesso, oppure sentirti iper-critico e disconnesso dai tuoi bisogni reali.",
+      "love": "Attenzione a dinamiche di iperprotezione, gelosia o dipendenza affettiva. È necessario ritrovare il proprio equilibrio individuale.",
+      "work": "Possibile calo di ispirazione o stallo in un progetto. Prenditi una pausa rigenerante invece di forzare i risultati.",
+      "spirit": "Riporta l'attenzione su te stesso: impara a mettere confini sani e a concederti il riposo che meriti.",
+      "affirmation": "Mi prendo cura prima di tutto del mio equilibrio, così che la mia energia possa rifluire liberamente.",
+      "question": "Dove stai disperdendo le tue energie per compiacere gli altri, dimenticando di nutrire il tuo benessere interiore?"
+    }
+  },
+  {
+    "slug": "imperatore",
+    "num": "IV",
+    "number": 4,
+    "name": "L'Imperatore",
+    "element": "Fuoco",
+    "planet": "Ariete",
+    "upright": {
+      "title": "Stabilità, Ordine e Autorità",
+      "keywords": [
+        "Stabilità",
+        "Struttura",
+        "Responsabilità",
+        "Protezione",
+        "Ordine"
+      ],
+      "desc": "L'Imperatore rappresenta il principio della struttura: confini chiari, decisioni ferme e responsabilità assunte. Indica un momento per costruire basi solide e dare forma concreta a ciò che dura.",
+      "love": "Una relazione stabile, protettiva e leale. Si cercano sicurezza e impegno più che emozioni fugaci.",
+      "work": "Ruoli di guida, contratti, organizzazione. È il momento di pianificare e di prendere il comando.",
+      "spirit": "Datti regole giuste e rispettale. La disciplina rende liberi.",
+      "affirmation": "Costruisco con ordine e assumo con serenità le mie responsabilità.",
+      "question": "Quale struttura nella tua vita ti dà forza, e quale ti sta trattenendo?"
+    },
+    "reversed": {
+      "title": "Rigidità, Controllo e Abuso di Potere",
+      "keywords": [
+        "Rigidità",
+        "Controllo",
+        "Testardaggine",
+        "Autoritarismo",
+        "Insicurezza"
+      ],
+      "desc": "Rovesciato, l'Imperatore mostra un'autorità che schiaccia o una mancanza di solidità. Può indicare ostinazione, paura di perdere il controllo o la difficoltà a mettere limiti sani.",
+      "love": "Gelosia, possessività o distacco. La relazione soffre se uno dei due vuole comandare.",
+      "work": "Ambiente rigido o capi prepotenti; oppure difficoltà a gestire il potere. Serve flessibilità.",
+      "spirit": "Allenta la presa. Non tutto va controllato per essere al sicuro.",
+      "affirmation": "Rinuncio al controllo assoluto e mi fido di un ordine più morbido.",
+      "question": "Dove confondi la fermezza con la rigidità?"
+    }
+  },
+  {
+    "slug": "papa",
+    "num": "V",
+    "number": 5,
+    "name": "Il Papa",
+    "element": "Terra",
+    "planet": "Toro",
+    "upright": {
+      "title": "Insegnamento, Tradizione e Guida",
+      "keywords": [
+        "Guida",
+        "Insegnamento",
+        "Tradizione",
+        "Ascolto",
+        "Condivisione"
+      ],
+      "desc": "Il Papa è il ponte tra cielo e terra: porta un insegnamento e lo condivide. Indica il valore delle regole condivise, dei maestri e delle comunità, e la spinta a imparare o a trasmettere.",
+      "love": "Relazione seria, con valori comuni. Un incontro con qualcuno di più esperto o una consulenza familiare.",
+      "work": "Formazione, mentorship, lavori di squadra. Un consiglio autorevole ti apre una strada.",
+      "spirit": "Cerca una guida e una pratica. La fede cresce nella condivisione.",
+      "affirmation": "Imparo dalle persone sagge e condivido ciò che ho capito.",
+      "question": "A chi stai dando ascolto, e a chi invece dovresti darlo?"
+    },
+    "reversed": {
+      "title": "Dogma, Ribellione e Consiglio Sbagliato",
+      "keywords": [
+        "Dogma",
+        "Ribellione",
+        "Conformismo",
+        "Sfiducia",
+        "Consiglio errato"
+      ],
+      "desc": "Rovesciato, il Papa mette in dubbio le regole e i maestri. Può segnalare un ambiente troppo rigido, un consiglio di cui non fidarsi o il bisogno di trovare una propria strada.",
+      "love": "Aspettative sociali o familiari che pesano. Una relazione va vissuta secondo i propri valori.",
+      "work": "Regole rigide o una formazione poco utile. Meglio cercare un'altra fonte.",
+      "spirit": "Non accettare risposte pronte: cerca, sbaglia e costruisci la tua fede.",
+      "affirmation": "Scelgo ciò in cui credere con la mia testa e il mio cuore.",
+      "question": "Quale regola stai seguendo solo perché non hai il coraggio di metterla in dubbio?"
+    }
+  },
+  {
+    "slug": "innamorati",
+    "num": "VI",
+    "number": 6,
+    "name": "Gli Innamorati",
+    "element": "Aria",
+    "planet": "Gemelli",
+    "upright": {
+      "title": "Amore, Scelta e Unione",
+      "keywords": [
+        "Amore",
+        "Scelta",
+        "Unione",
+        "Armonia",
+        "Valori"
+      ],
+      "desc": "Gli Innamorati parlano di legami e di scelte fatte col cuore. Indica attrazione, sintonia e la necessità di decidere secondo i propri valori, lasciando da parte i compromessi.",
+      "love": "Incontro importante, riconoscimento reciproco, coppia in armonia. Una storia che chiede una scelta.",
+      "work": "Collaborazione riuscita o scelta tra due opportunità. Segui ciò che ti entusiasma.",
+      "spirit": "Unisci le parti di te che sono in conflitto. L'amore chiede coerenza.",
+      "affirmation": "Faccio la mia scelta con il cuore e con onestà.",
+      "question": "Tra quale desiderio e quale paura stai cercando di scegliere?"
+    },
+    "reversed": {
+      "title": "Indecisione, Conflitto e Disarmonia",
+      "keywords": [
+        "Indecisione",
+        "Conflitto",
+        "Tentazione",
+        "Distanza",
+        "Scelta rinviata"
+      ],
+      "desc": "Rovesciati, gli Innamorati segnalano una scelta rimandata, un legame incerto o un conflitto interiore che genera confusione. Le relazioni soffrono per mancanza di chiarezza.",
+      "love": "Dubbio tra due persone o due strade; freddezza, incomprensioni. Serve parlare, non rimandare.",
+      "work": "Collaborazioni tese o scelta che non arriva. Chiarisci i tuoi obiettivi.",
+      "spirit": "Riconosci la parte di te che non vuole scegliere: spesso è quella che ha paura di perdere.",
+      "affirmation": "Scelgo ciò che mi fa bene, anche se rinuncio a qualcosa.",
+      "question": "Quale scelta continui a rimandare, e cosa ti costa restare fermo?"
+    }
+  },
+  {
+    "slug": "carro",
+    "num": "VII",
+    "number": 7,
+    "name": "Il Carro",
+    "element": "Acqua",
+    "planet": "Cancro",
+    "upright": {
+      "title": "Vittoria, Determinazione e Controllo di Sé",
+      "keywords": [
+        "Vittoria",
+        "Determinazione",
+        "Coraggio",
+        "Movimento",
+        "Successo"
+      ],
+      "desc": "Il Carro avanza quando volontà e istinto imparano a obbedire alla stessa guida. Indica progresso, successo conquistato con impegno e la capacità di tenere la rotta anche tra forze opposte.",
+      "love": "Una relazione che cresce verso una meta comune. Qualcuno può fare il primo passo con decisione.",
+      "work": "Traguardi raggiunti, viaggi, trasferimenti, promozioni. È il momento di accelerare.",
+      "spirit": "Tieni le redini delle tue emozioni: la forza non sta nel frenare, ma nel dirigere.",
+      "affirmation": "So dove voglio andare e tengo la rotta con determinazione.",
+      "question": "Quali forze dentro di te stanno tirando il carro in direzioni opposte?"
+    },
+    "reversed": {
+      "title": "Perdita di Controllo, Ostacoli e Impazienza",
+      "keywords": [
+        "Ostacoli",
+        "Sbandamento",
+        "Impazienza",
+        "Senso di sconfitta",
+        "Freno"
+      ],
+      "desc": "Rovesciato, il Carro indica un progetto che rallenta o sfugge di mano. La fretta e l'orgoglio possono far sbattere contro un muro, oppure le emozioni guidano al posto della ragione.",
+      "love": "Incomprensioni e litigi che fanno deviare la relazione. Frenare e ascoltare è meglio che vincere.",
+      "work": "Ritardi, blocchi o conflitti. Rivedi la strategia prima di insistere.",
+      "spirit": "Fermati e respira. La meta non scappa: sei tu che stai correndo nella direzione sbagliata.",
+      "affirmation": "Accetto di rallentare e riprendo il controllo con calma.",
+      "question": "Dove stai spingendo troppo, e perché tanta fretta?"
+    }
+  },
+  {
+    "slug": "giustizia",
+    "num": "VIII",
+    "number": 8,
+    "name": "La Giustizia",
+    "element": "Aria",
+    "planet": "Bilancia",
+    "upright": {
+      "title": "Equilibrio, Onestà e Responsabilità",
+      "keywords": [
+        "Equilibrio",
+        "Verità",
+        "Giustizia",
+        "Responsabilità",
+        "Chiarezza"
+      ],
+      "desc": "La Giustizia pesa ogni cosa con lucidità. Indica un momento di verità, in cui le scelte producono conseguenze e conviene agire con onestà e misura.",
+      "love": "Relazione equilibrata, basata su rispetto e reciprocità. Tempo di chiarire torti e aspettative.",
+      "work": "Contratti, accordi, questioni legali o valutazioni. Le decisioni prese con equità danno frutti.",
+      "spirit": "Guarda te stesso con sincerità. Ogni azione ha un peso e una responsabilità.",
+      "affirmation": "Agisco con onestà e mi assumo la responsabilità delle mie scelte.",
+      "question": "Dove stai chiedendo agli altri una giustizia che per primo non dai a loro?"
+    },
+    "reversed": {
+      "title": "Squilibrio, Ingiustizia e Autoinganno",
+      "keywords": [
+        "Squilibrio",
+        "Ingiustizia",
+        "Disonestà",
+        "Rancore",
+        "Scelta rinviata"
+      ],
+      "desc": "Rovesciata, la Giustizia segnala un torto subito o commesso, una decisione presa con parzialità o la fatica di ammettere le proprie colpe. Qualcosa non è più in equilibrio.",
+      "love": "Rapporti sbilanciati, torti non detti, rancore. Serve riportare le parti sullo stesso piano.",
+      "work": "Accordi poco chiari o ingiustizie. Rileggi ciò che firmi e non tacere.",
+      "spirit": "Smetti di giustificarti. Riconoscere l'errore è il primo passo per rimediare.",
+      "affirmation": "Rimetto ordine e dico la verità su ciò che non è giusto.",
+      "question": "Quale torto continui a giustificare perché ti conviene?"
+    }
+  },
+  {
+    "slug": "eremita",
+    "num": "IX",
+    "number": 9,
+    "name": "L'Eremita",
+    "element": "Terra",
+    "planet": "Vergine",
+    "upright": {
+      "title": "Riflessione, Saggezza e Ricerca Interiore",
+      "keywords": [
+        "Introspezione",
+        "Saggezza",
+        "Silenzio",
+        "Ricerca",
+        "Luce"
+      ],
+      "desc": "L'Eremita si ritira dal rumore per vedere più lontano. Indica il bisogno di solitudine, di studio e di una luce interiore che si accende quando si smette di rincorrere gli altri.",
+      "love": "Un momento di pausa e introspezione, anche nella coppia. Si cercano profondità e verità più che compagnia.",
+      "work": "Studio, ricerca, lavoro solitario o revisione dei propri obiettivi. Meglio la qualità alla quantità.",
+      "spirit": "Ritaglati un tempo di silenzio. Le risposte arrivano quando smetti di chiedere a tutti.",
+      "affirmation": "Ascolto la mia luce interiore e cammino con calma.",
+      "question": "Quando è stata l'ultima volta che hai ascoltato te stesso senza fretta?"
+    },
+    "reversed": {
+      "title": "Isolamento, Solitudine e Paura di Guardare",
+      "keywords": [
+        "Isolamento",
+        "Solitudine",
+        "Chiusura",
+        "Rifiuto",
+        "Fuga"
+      ],
+      "desc": "Rovesciato, l'Eremita mostra una solitudine che pesa invece di illuminare, o il rifiuto di affrontare una verità interiore. La luce si nasconde dietro la paura.",
+      "love": "Chiusura, distacco e difficoltà a fidarsi. L'altro può sentire la distanza.",
+      "work": "Lavoro solitario che isola o rifiuto dei consigli. Attenzione a non perderti nei dettagli.",
+      "spirit": "Esci dal guscio: il silenzio serve per capire, non per nascondersi.",
+      "affirmation": "Esco dalla mia solitudine e chiedo aiuto quando serve.",
+      "question": "Da cosa ti stai proteggendo con questo isolamento?"
+    }
+  },
+  {
+    "slug": "ruota-della-fortuna",
+    "num": "X",
+    "number": 10,
+    "name": "La Ruota della Fortuna",
+    "element": "Fuoco",
+    "planet": "Giove",
+    "upright": {
+      "title": "Cambiamento, Cicli e Opportunità",
+      "keywords": [
+        "Cambiamento",
+        "Ciclo",
+        "Fortuna",
+        "Movimento",
+        "Svolta"
+      ],
+      "desc": "La Ruota gira e porta con sé un cambiamento di fase. Indica un'opportunità inattesa, una svolta o la fine di un periodo statico: occorre salire sul carro quando passa.",
+      "love": "La relazione entra in una fase nuova; per i single è possibile un incontro inatteso.",
+      "work": "Cambiamenti di ruolo, occasioni improvvise, viaggi. Restare flessibili conviene.",
+      "spirit": "Accetta che tutto scorre. Ciò che va, lascia spazio a ciò che arriva.",
+      "affirmation": "Accolgo il cambiamento e salgo sull'onda della fortuna.",
+      "question": "Quale cambiamento stai subendo, e quale invece potresti scegliere?"
+    },
+    "reversed": {
+      "title": "Resistenza al Cambiamento e Ciclo Sfortunato",
+      "keywords": [
+        "Resistenza",
+        "Ritardo",
+        "Sfortuna",
+        "Stallo",
+        "Ripetizione"
+      ],
+      "desc": "Rovesciata, la Ruota segnala un cambiamento che si teme o una fase sfortunata che sembra ripetersi. Si resta aggrappati a ciò che non funziona, e il tempo sembra rallentare.",
+      "love": "La relazione si ripete in schemi stantii o si allontana per negligenza. Serve qualcosa di nuovo.",
+      "work": "Ritardi e imprevisti. Non è il momento di forzare: prepara il terreno per la prossima occasione.",
+      "spirit": "Osserva il ciclo che si ripete. Solo riconoscendolo puoi uscirne.",
+      "affirmation": "Lascio andare ciò che non gira più e mi apro a un nuovo ciclo.",
+      "question": "Quale situazione sembra ripetersi, e cosa fai sempre allo stesso modo?"
+    }
+  },
+  {
+    "slug": "forza",
+    "num": "XI",
+    "number": 11,
+    "name": "La Forza",
+    "element": "Fuoco",
+    "planet": "Leone",
+    "upright": {
+      "title": "Forza Interiore, Dolcezza e Padronanza",
+      "keywords": [
+        "Forza",
+        "Dolcezza",
+        "Pazienza",
+        "Coraggio",
+        "Fiducia"
+      ],
+      "desc": "La Forza non è violenza: è la capacità di tenere a bada l'istinto con calma e fiducia. Indica coraggio, perseveranza e il potere di una dolcezza che vince la paura.",
+      "love": "Coppia in cui la pazienza e la tenerezza risolvono i conflitti. Un legame che rende più forti.",
+      "work": "Situazione difficile affrontata con calma. Determinazione e diplomazia aprono le porte.",
+      "spirit": "Accogli la tua parte istintiva senza combatterla. La calma è la tua vera forza.",
+      "affirmation": "Affronto le difficoltà con calma e con fiducia in me.",
+      "question": "Dove stai combattendo contro te stesso invece di guidarti con dolcezza?"
+    },
+    "reversed": {
+      "title": "Debolezza, Rabbia Repressa e Paura",
+      "keywords": [
+        "Debolezza",
+        "Impulsività",
+        "Dubbio",
+        "Sottomissione",
+        "Esaurimento"
+      ],
+      "desc": "Rovesciata, la Forza mostra una fiducia incrinata: l'istinto prende il sopravvento, oppure la paura fa cedere. La fatica accumulata ha spento la grinta.",
+      "love": "Sottomissione, gelosia o scatti d'ira. La relazione chiede più ascolto e meno lotta.",
+      "work": "Poca sicurezza e difficoltà a dire di no. Ritrova il tuo centro prima di rilanciare.",
+      "spirit": "Abbi compassione di te. La forza si rigenera con il riposo, non con la vergogna.",
+      "affirmation": "Ritrovo la mia forza con pazienza e tenerezza verso me stesso.",
+      "question": "Quale istinto stai lasciando decidere al posto tuo?"
+    }
+  },
+  {
+    "slug": "appeso",
+    "num": "XII",
+    "number": 12,
+    "name": "L'Appeso",
+    "element": "Acqua",
+    "planet": "Nettuno",
+    "upright": {
+      "title": "Attesa, Nuovo Punto di Vista e Resa",
+      "keywords": [
+        "Attesa",
+        "Sospensione",
+        "Cambio di vista",
+        "Sacrificio",
+        "Riflessione"
+      ],
+      "desc": "L'Appeso sta con la testa in giù e vede il mondo al contrario. Indica una pausa forzata, un cambio di prospettiva o la resa sana a ciò che non si può controllare.",
+      "love": "Relazione sospesa, in attesa di una decisione. Guardare l'altro da un altro angolo è utile.",
+      "work": "Progetti fermi, rinvii o vincoli. Usa il tempo per osservare e preparare la prossima mossa.",
+      "spirit": "Lascia andare la necessità di controllare. Nella sosta nasce una nuova comprensione.",
+      "affirmation": "Accetto la pausa e guardo la mia vita da un nuovo punto di vista.",
+      "question": "Quale cosa stai cercando di trattenere, mentre dovresti lasciarla andare?"
+    },
+    "reversed": {
+      "title": "Stallo, Impazienza e Sacrificio Inutile",
+      "keywords": [
+        "Stallo",
+        "Impazienza",
+        "Rifiuto",
+        "Sforzo vano",
+        "Rigidità"
+      ],
+      "desc": "Rovesciato, l'Appeso indica un'attesa che non produce frutti o un sacrificio fatto nel modo sbagliato. Ci si consuma per abitudine, senza cambiare davvero prospettiva.",
+      "love": "Attesa che logora o rapporto in cui si rinuncia a se stessi senza motivo.",
+      "work": "Lavoro fermo e sforzi che non vanno a segno. Cambia metodo, non intensità.",
+      "spirit": "Smetti di martirizzarti. Il cambiamento chiede decisione, non altra pazienza.",
+      "affirmation": "Smetto di aspettare in silenzio e agisco con saggezza.",
+      "question": "A cosa stai rinunciando invano, e per quale motivo?"
+    }
+  },
+  {
+    "slug": "morte",
+    "num": "XIII",
+    "number": 13,
+    "name": "La Morte",
+    "element": "Acqua",
+    "planet": "Scorpione",
+    "upright": {
+      "title": "Fine, Trasformazione e Rinascita",
+      "keywords": [
+        "Fine",
+        "Trasformazione",
+        "Chiusura",
+        "Rinascita",
+        "Cambiamento"
+      ],
+      "desc": "La Morte nei tarocchi non è una minaccia: è la fine di un ciclo e l'inizio di un altro. Indica una trasformazione profonda, il lasciare andare ciò che non ha più vita.",
+      "love": "Fine di un capitolo o rinnovamento profondo del legame. Ciò che nasce dopo sarà diverso.",
+      "work": "Cambio di lavoro, fine di un progetto, chiusura di una fase. Fare spazio è essenziale.",
+      "spirit": "Accetta che qualcosa muoia in te: è il prezzo di una vita nuova.",
+      "affirmation": "Lascio andare ciò che è finito e accolgo ciò che nasce.",
+      "question": "Quale parte della tua vita ha già smesso di vivere, anche se tu la tieni in piedi?"
+    },
+    "reversed": {
+      "title": "Resistenza al Cambiamento e Attaccamento",
+      "keywords": [
+        "Resistenza",
+        "Paura",
+        "Attaccamento",
+        "Stagnazione",
+        "Rinascita rinviata"
+      ],
+      "desc": "Rovesciata, la Morte mostra la paura di lasciare andare: si allunga la vita a qualcosa che è già finito. La trasformazione è in ritardo e pesa.",
+      "love": "Legame che si trascina per abitudine o paura della solitudine. Serve coraggio.",
+      "work": "Progetti finiti che si tengono in vita a forza. Meglio chiudere con dignità.",
+      "spirit": "Affronta il lutto del vecchio. Eludere il passaggio non ti risparmia il dolore, lo allunga.",
+      "affirmation": "Ho il coraggio di lasciare andare ciò che non mi appartiene più.",
+      "question": "Quale porta stai tenendo chiusa per paura di ciò che c'è dall'altra parte?"
+    }
+  },
+  {
+    "slug": "temperanza",
+    "num": "XIV",
+    "number": 14,
+    "name": "La Temperanza",
+    "element": "Fuoco",
+    "planet": "Sagittario",
+    "upright": {
+      "title": "Equilibrio, Pazienza e Rigenerazione",
+      "keywords": [
+        "Equilibrio",
+        "Misura",
+        "Pazienza",
+        "Guarigione",
+        "Armonia"
+      ],
+      "desc": "La Temperanza mescola acqua e fuoco con mano ferma. Indica armonia tra opposti, moderazione, guarigione e la pazienza di far maturare le cose con il ritmo giusto.",
+      "love": "Relazione serena e matura, capace di mediazione. Per i single è tempo di ritrovare equilibrio.",
+      "work": "Mediazione, collaborazione, recupero di un equilibrio. Nessun colpo di testa.",
+      "spirit": "Unisci ragione e cuore, azione e riposo. La misura è la tua medicina.",
+      "affirmation": "Trovo il mio centro e procedo con calma e misura.",
+      "question": "Quali due aspetti di te chiedono di essere mescolati con più pazienza?"
+    },
+    "reversed": {
+      "title": "Eccesso, Squilibrio e Impazienza",
+      "keywords": [
+        "Eccesso",
+        "Squilibrio",
+        "Impazienza",
+        "Intolleranza",
+        "Dispersione"
+      ],
+      "desc": "Rovesciata, la Temperanza segnala eccessi, impazienza o una vita senza misura. Le energie si consumano in fretta e manca il tempo per rigenerarsi.",
+      "love": "Altalena emotiva, gelosia o mancanza di moderazione. La relazione chiede calma.",
+      "work": "Ritmi insostenibili o fretta che produce errori. Fai una cosa alla volta.",
+      "spirit": "Ritaglia pause vere. Il corpo e lo spirito chiedono ascolto.",
+      "affirmation": "Ritrovo la giusta misura tra i miei bisogni e i miei eccessi.",
+      "question": "Dove stai esagerando, e cosa ti manca per fermarti?"
+    }
+  },
+  {
+    "slug": "diavolo",
+    "num": "XV",
+    "number": 15,
+    "name": "Il Diavolo",
+    "element": "Terra",
+    "planet": "Capricorno",
+    "upright": {
+      "title": "Desiderio, Legami e Ombra",
+      "keywords": [
+        "Desiderio",
+        "Tentazione",
+        "Legame",
+        "Potere",
+        "Ombra"
+      ],
+      "desc": "Il Diavolo mostra ciò che ci tiene legati: dipendenze, abitudini, passioni che dominano. Non è solo punizione: indica la forza del desiderio e il potere che diamo a ciò che ci possiede.",
+      "love": "Attrazione forte, passione intensa o rapporto dipendente. Attenzione a gelosia e possessività.",
+      "work": "Ambizione, denaro, contratti vincolanti. Un piacere o un guadagno può diventare catena.",
+      "spirit": "Nomina la tua ombra senza giudizio: solo così puoi scegliere se liberarti.",
+      "affirmation": "Riconosco ciò che mi tiene legato e riprendo il potere sulle mie scelte.",
+      "question": "Quale abitudine o legame stai chiamando amore o bisogno, mentre ti toglie libertà?"
+    },
+    "reversed": {
+      "title": "Liberazione, Consapevolezza e Catene Sciolte",
+      "keywords": [
+        "Liberazione",
+        "Consapevolezza",
+        "Rinuncia",
+        "Distacco",
+        "Verità"
+      ],
+      "desc": "Rovesciato, il Diavolo indica la possibilità di sciogliere un legame tossico o di vedere finalmente la catena. La consapevolezza rende possibile il distacco.",
+      "love": "Fine di una dipendenza o di un rapporto sbagliato. Si torna a respirare.",
+      "work": "Rifiuto di un compromesso poco sano; ritorno alla propria autonomia.",
+      "spirit": "Le catene sono più lasche di quanto sembrino. Un passo basta per uscire.",
+      "affirmation": "Mi libero da ciò che mi trattiene e scelgo la mia libertà.",
+      "question": "Quale catena è pronta per essere sciolta, se solo la guardassi?"
+    }
+  },
+  {
+    "slug": "torre",
+    "num": "XVI",
+    "number": 16,
+    "name": "La Torre",
+    "element": "Fuoco",
+    "planet": "Marte",
+    "upright": {
+      "title": "Rottura, Verità e Cambiamento Improvviso",
+      "keywords": [
+        "Crollo",
+        "Rivelazione",
+        "Cambiamento",
+        "Verità",
+        "Liberazione"
+      ],
+      "desc": "La Torre è il crollo improvviso di ciò che stava in piedi su basi fragili. Un evento inatteso squarcia le apparenze: fa male, ma libera e obbliga a ricostruire su verità più solide.",
+      "love": "Rivelazione o crisi improvvisa. Cade ciò che era falso; il legame può ripartire più onesto.",
+      "work": "Cambiamenti bruschi, licenziamenti o imprevisti. Le certezze vacillano, le opportunità si aprono.",
+      "spirit": "Non temere il crollo: ciò che crolla non poteva reggere.",
+      "affirmation": "Accolgo la verità che scardina le mie illusioni e ricostruisco su basi solide.",
+      "question": "Quale illusione stai difendendo, mentre sarebbe più saggio lasciarla cadere?"
+    },
+    "reversed": {
+      "title": "Crisi Evitata, Cambiamento Rinviato o Paura del Crollo",
+      "keywords": [
+        "Resistenza",
+        "Crollo rinviato",
+        "Paura",
+        "Tensione",
+        "Fuga"
+      ],
+      "desc": "Rovesciata, la Torre segnala un cambiamento che si teme e si tenta di evitare, oppure una crisi che cova sotto la superficie. Le crepe sono qui: meglio affrontarle.",
+      "love": "Problemi taciuti che si accumulano. Rimandare la crisi la rende più violenta.",
+      "work": "Strutture fragili che si reggono a stento. Meglio intervenire adesso.",
+      "spirit": "Smetti di puntellare il vecchio. Chiediti cosa vuoi davvero ricostruire.",
+      "affirmation": "Guardo in faccia la crisi e scelgo un cambiamento consapevole.",
+      "question": "Quale crollo stai rimandando, e quanto ti sta costando l'attesa?"
+    }
+  },
+  {
+    "slug": "stella",
+    "num": "XVII",
+    "number": 17,
+    "name": "La Stella",
+    "element": "Aria",
+    "planet": "Acquario",
+    "upright": {
+      "title": "Speranza, Ispirazione e Guarigione",
+      "keywords": [
+        "Speranza",
+        "Ispirazione",
+        "Fiducia",
+        "Guarigione",
+        "Serenità"
+      ],
+      "desc": "La Stella brilla dopo la tempesta. Indica rinascita, fiducia ritrovata, ispirazione e la calma di chi torna a credere nel futuro.",
+      "love": "Amore tenero e sincero, incontri luminosi. Guarigione di vecchie ferite.",
+      "work": "Idea ispirata, progetto che torna a piacere. Visibilità positiva e riconoscimenti.",
+      "spirit": "La speranza non è ingenuità: è la guida che orienta i passi.",
+      "affirmation": "Credo nel futuro e lascio che la speranza guidi le mie scelte.",
+      "question": "Quale desiderio continua a brillare, anche dopo le delusioni?"
+    },
+    "reversed": {
+      "title": "Sfiducia, Scoraggiamento e Speranza Offuscata",
+      "keywords": [
+        "Sfiducia",
+        "Scoraggiamento",
+        "Pessimismo",
+        "Blocco",
+        "Disillusione"
+      ],
+      "desc": "Rovesciata, la Stella mostra una fede incrinata: ci si sente persi, oppure si guarda solo il cielo senza mettere radici. La delusione ha spento l'entusiasmo.",
+      "love": "Scoraggiamento, paura di soffrire ancora, poca fiducia nel partner.",
+      "work": "Progetti che sembrano inutili e creatività bloccata. Torna alle piccole gioie.",
+      "spirit": "Non forzare la speranza: comincia da una piccola cura quotidiana.",
+      "affirmation": "Ritrovo fiducia nelle piccole cose e nella mia luce.",
+      "question": "Dove hai smesso di credere, e cosa potrebbe riaccendere la fiducia?"
+    }
+  },
+  {
+    "slug": "luna",
+    "num": "XVIII",
+    "number": 18,
+    "name": "La Luna",
+    "element": "Acqua",
+    "planet": "Pesci",
+    "upright": {
+      "title": "Oscurità, Sogni e Verità Nascoste",
+      "keywords": [
+        "Mistero",
+        "Sogni",
+        "Intuizione",
+        "Paura",
+        "Inconscio"
+      ],
+      "desc": "La Luna illumina la notte senza renderla chiara. Indica emozioni profonde, sogni, paure e un cammino in cui bisogna fidarsi dell'intuizione più che delle apparenze.",
+      "love": "Sensazioni intense e ambigue, forte attrazione emotiva. C'è qualcosa di non detto da scoprire.",
+      "work": "Situazione poco chiara, informazioni parziali. Meglio aspettare che le acque si calmino.",
+      "spirit": "Ascolta i sogni e i segnali del corpo. Il buio nasconde una guida.",
+      "affirmation": "Accolgo la mia intuizione e lascio che le acque si chiariscano.",
+      "question": "Quale paura ti sta mostrando un'ombra più grande della realtà?"
+    },
+    "reversed": {
+      "title": "Illusioni, Paure Infondate e Chiarezza Ritrovata",
+      "keywords": [
+        "Illusione",
+        "Confusione",
+        "Ansia",
+        "Rivelazione",
+        "Chiarezza"
+      ],
+      "desc": "Rovesciata, la Luna indica che le nebbie stanno diradandosi, oppure che si sta cedendo a paure e illusioni. Ciò che era nascosto comincia a mostrarsi.",
+      "love": "Una verità viene a galla e chiarisce la relazione. Le paure vanno affrontate con realismo.",
+      "work": "Confusione in via di risoluzione; attenzione a non vedere complotti dove non ce ne sono.",
+      "spirit": "Fidati di ciò che riesci finalmente a vedere: la chiarezza arriva.",
+      "affirmation": "Guardo la realtà con lucidità e lascio andare le illusioni.",
+      "question": "Quale paura infondata sta svanendo, e cosa ti mostra la realtà?"
+    }
+  },
+  {
+    "slug": "sole",
+    "num": "XIX",
+    "number": 19,
+    "name": "Il Sole",
+    "element": "Fuoco",
+    "planet": "Sole",
+    "upright": {
+      "title": "Gioia, Successo e Luce",
+      "keywords": [
+        "Gioia",
+        "Successo",
+        "Chiarezza",
+        "Vitalità",
+        "Abbondanza"
+      ],
+      "desc": "Il Sole illumina tutto senza ombra. Indica gioia autentica, successo, salute e chiarezza: è il momento in cui ciò che desideri si mostra alla luce del giorno.",
+      "love": "Relazione felice e aperta, incontri luminosi. Per i single una nuova e allegra conoscenza.",
+      "work": "Riconoscimenti, traguardi e visibilità. Le idee funzionano.",
+      "spirit": "Esci allo scoperto e condividi la tua luce. La vita gioisce con te.",
+      "affirmation": "Accolgo con gratitudine la luce e la gioia di questo momento.",
+      "question": "Quale gioia stai nascondendo, e a chi potresti mostrarla?"
+    },
+    "reversed": {
+      "title": "Ottimismo Eccessivo, Ritardi e Gioia Offuscata",
+      "keywords": [
+        "Orgoglio",
+        "Ritardo",
+        "Sfiducia",
+        "Eccesso",
+        "Tristezza"
+      ],
+      "desc": "Rovesciato, il Sole indica una luce che viene velata: successi rinviati, tristezza senza apparente motivo oppure un ottimismo che non vede i problemi.",
+      "love": "Incomprensioni o bilancio deluso. Serve ritrovare la sincerità e la leggerezza.",
+      "work": "Progetti rimandati o risultati inferiori alle attese. Ridefinisci gli obiettivi.",
+      "spirit": "Non pretendere di brillare sempre. Anche i giorni grigi hanno qualcosa da dire.",
+      "affirmation": "Ritrovo la mia gioia interiore, anche nei giorni più semplici.",
+      "question": "Dove stai fingendo che vada tutto bene, invece di ascoltare ciò che senti?"
+    }
+  },
+  {
+    "slug": "giudizio",
+    "num": "XX",
+    "number": 20,
+    "name": "Il Giudizio",
+    "element": "Fuoco",
+    "planet": "Plutone",
+    "upright": {
+      "title": "Risveglio, Valutazione e Rinnovamento",
+      "keywords": [
+        "Risveglio",
+        "Consapevolezza",
+        "Rinascita",
+        "Chiamata",
+        "Valutazione"
+      ],
+      "desc": "Il Giudizio segna il momento in cui si fa il punto e si risponde a una chiamata interiore. Indica una rinascita, un risveglio della coscienza e la forza di lasciarsi alle spalle il passato.",
+      "love": "Un legame che rinasce o una verità che cambia la relazione. Perdono e ritrovata intesa.",
+      "work": "Momento di bilancio e scelta decisiva. Un'opportunità ripensata con occhi nuovi.",
+      "spirit": "Ascolta la chiamata: qualcosa ti chiede di essere finalmente te stesso.",
+      "affirmation": "Rispondo alla mia chiamata interiore e rinasco con consapevolezza.",
+      "question": "Quale chiamata stai sentendo, e cosa ti trattiene dal rispondere?"
+    },
+    "reversed": {
+      "title": "Autogiudizio, Senso di Colpa e Cambiamento Rinviato",
+      "keywords": [
+        "Giudizio severo",
+        "Colpa",
+        "Dubbio",
+        "Rimpianto",
+        "Rinascita rinviata"
+      ],
+      "desc": "Rovesciato, il Giudizio parla di una voce interiore troppo severa, di rimpianti che bloccano o di una rinascita che si teme. Ci si giudica più aspramente di quanto si meriti.",
+      "love": "Critiche e sensi di colpa pesano sulla relazione. Serve perdonare, prima di tutto se stessi.",
+      "work": "Paura di essere giudicato o di fallire. Un esame interiore può rimetterti in cammino.",
+      "spirit": "Lascia cadere il giudizio su ciò che eri. Puoi ricominciare da qui.",
+      "affirmation": "Mi perdono per ciò che è stato e scelgo di rinascere con più leggerezza.",
+      "question": "Quale voce giudicante dentro di te potresti smettere di ascoltare?"
+    }
+  },
+  {
+    "slug": "mondo",
+    "num": "XXI",
+    "number": 21,
+    "name": "Il Mondo",
+    "element": "Terra",
+    "planet": "Saturno",
+    "upright": {
+      "title": "Compimento, Integrazione e Successo",
+      "keywords": [
+        "Compimento",
+        "Realizzazione",
+        "Integrazione",
+        "Traguardo",
+        "Totalità"
+      ],
+      "desc": "Il Mondo chiude il viaggio degli arcani: un percorso giunge a compimento e ogni parte trova il suo posto. Indica riuscita, pienezza, riconoscimento e la porta che si apre verso una nuova avventura.",
+      "love": "Relazione completa e soddisfacente, un progetto di coppia che si realizza. Per i single, un incontro che apre una nuova fase.",
+      "work": "Obiettivi raggiunti, successo internazionale o riconoscimento del proprio lavoro.",
+      "spirit": "Sentiti parte del tutto. Ringrazia per il cammino fatto e preparati a un nuovo inizio.",
+      "affirmation": "Celebro ciò che ho raggiunto e mi apro al prossimo viaggio.",
+      "question": "Quale traguardo ti manca poco per raggiungere, e cosa vuoi imparare prima del prossimo passo?"
+    },
+    "reversed": {
+      "title": "Mancanza di Chiusura, Ritardo e Senso di Incompiuto",
+      "keywords": [
+        "Incompiuto",
+        "Ritardo",
+        "Chiusura mancata",
+        "Sconforto",
+        "Dispersione"
+      ],
+      "desc": "Rovesciato, il Mondo segnala un ciclo che fatica a chiudersi, un obiettivo vicino ma non raggiunto o la sensazione che manchi sempre qualcosa. Serve completare prima di ripartire.",
+      "love": "Relazione che non trova stabilità o passi mancanti verso la felicità. Chiudi ciò che è rimasto aperto.",
+      "work": "Progetto quasi finito che si blocca; riconoscimenti rinviati. Serve un'ultima rifinitura.",
+      "spirit": "Accetta di essere quasi arrivato e goditi il presente. La pienezza si costruisce un passo alla volta.",
+      "affirmation": "Chiudo ciò che è rimasto aperto e accolgo la pienezza del presente.",
+      "question": "Cosa devi completare o lasciare andare, prima di poter voltare pagina?"
+    }
+  }
+]
