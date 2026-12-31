@@ -29,6 +29,7 @@ bun run typecheck
 Le rotte stanno in `src/server/app.ts`:
 
 - `GET /api/health` risponde `{ ok: true }`.
+- `GET /api/posts` legge il feed pubblico di Substack (`https://tarotitalia.substack.com/feed`), in cache per 5 minuti, e restituisce gli articoli del Diario in JSON. Il sito li mostra in `/diario` insieme agli articoli statici di `src/data.ts`: la categoria viene dai tag Substack (`Arcani`, `Pratica`, `Diario`; altrimenti `Diario`), la copertina dall'immagine dell'articolo se c'è.
 - `POST /api/enquiries` valida il modulo di richiesta e risponde `201` con un
   riferimento, `422` con `fieldErrors` o `400` se il corpo non è un oggetto JSON.
 - `POST /api/subscribe` valida l'iscrizione alla newsletter (`201` o `422`).

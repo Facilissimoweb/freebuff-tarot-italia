@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
 
 import { validateEnquiry, validateSubscribe, type FieldErrors } from '../shared/validation'
+import { getSubstackPosts } from './substack'
 
 // Le rotte API del sito: le usano sia il Worker Cloudflare (in locale e su
 // Freebuff Sites) sia le funzioni serverless di Vercel (cartella api/).
@@ -22,6 +23,16 @@ const invalid = (fieldErrors: FieldErrors) =>
 const badJson = () => Response.json({ error: 'Invia un oggetto JSON.' }, { status: 400 })
 
 app.get('/api/health', (c) => c.json({ ok: true }))
+
+// Articoli del Diario pubblicati su Substack (letti dal feed pubblico).
+app.get('/api/posts', async (c) => {
+  try {
+    const posts = await getSubstackPosts()
+    return c.json({ posts }, 200, { 'cache-control': 'public, max-age=300, s-maxage=300' })
+  } catch {
+    return c.json({ error: 'Impossibile leggere gli articoli da Substack.' }, 502)
+  }
+})
 
 app.post('/api/enquiries', async (c) => {
   const body = await readBody(c.req.raw)

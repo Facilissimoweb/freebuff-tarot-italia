@@ -373,6 +373,8 @@ export type Post = {
   readMinutes: number
   topic: string
   cover: { kind: RenderKind; tone: ToneKey; angle: number }
+  /** Foto di copertina da Substack; se manca si usa la grafica astratta. */
+  coverImage?: string
   body: string[]
 }
 
