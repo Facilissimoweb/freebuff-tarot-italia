@@ -105,6 +105,9 @@ export function Home() {
             <h2 id="studio-title" className="font-display mt-4 text-5xl leading-[0.9] text-balance md:text-6xl">
               {HOME.aboutTitle}
             </h2>
+            <p className="mt-4 text-base tracking-[0.04em] text-muted">
+              {HOME.aboutSubtitle}
+            </p>
           </Reveal>
           <Reveal delay={0.1} className="md:pt-10">
             <p className="max-w-xl text-xl leading-snug tracking-[-0.01em]">{HOME.aboutBody}</p>

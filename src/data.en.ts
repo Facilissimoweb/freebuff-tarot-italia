@@ -511,7 +511,8 @@ export const HOME = {
   consulenzeTitle: 'the readings',
   consulenzeAction: 'See the full price list',
   aboutLabel: 'About me',
-  aboutTitle: 'M. Teresa Rogani Tarot Reader and Cartomancer',
+  aboutTitle: 'Cartomancer and Tarot Reader',
+  aboutSubtitle: 'M.Teresa Rogani',
   aboutBody:
     'I join esoteric tarology with the study of the iconography of historic decks. My listening has no judgement and looks for practical, workable answers that give the person back full freedom to act.',
   closeDetail: 'Close details',

@@ -538,7 +538,8 @@ export const HOME = {
   consulenzeTitle: 'i consulti',
   consulenzeAction: 'Vedi il tariffario completo',
   aboutLabel: 'Chi sono',
-  aboutTitle: 'M. Teresa Rogani Tarologa e Cartomante',
+  aboutTitle: 'Cartomante e Tarologa',
+  aboutSubtitle: 'M.Teresa Rogani',
   aboutBody:
     'Unisco tarologia esoterica allo studio dell’ iconografia dei mazzi storici. Il mio ascolto è privo di giudizio e orientato alla ricerca di risposte pratiche, percorribili, che restituiscano al richiedente la totale libertà di azione.',
   closeDetail: 'Chiudi scheda',
