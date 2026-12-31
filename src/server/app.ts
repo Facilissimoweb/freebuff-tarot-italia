@@ -1,7 +1,7 @@
 import { Hono } from 'hono'
 
 import { validateEnquiry, validateSubscribe, type FieldErrors } from '../shared/validation'
-import { articleHtml, htmlHeaders } from './share'
+import { sharePage } from './share'
 import { getSubstackPosts } from './substack'
 
 // Le rotte API del sito: le usano sia il Worker Cloudflare (in locale e su
@@ -28,21 +28,7 @@ app.get('/api/health', (c) => c.json({ ok: true }))
 // Pagina HTML di un articolo con i metadati per la condivisione. Su Vercel la
 // rotta /diario/:slug viene riscritta qui (vedi vercel.json), così WhatsApp e
 // gli altri programmi che leggono i link trovano titolo e copertina.
-app.get('/api/share', async (c) => {
-  const slug = c.req.query('slug') ?? ''
-  if (!slug) return c.redirect('/diario', 302)
-  const origin = new URL(c.req.url).origin
-  let html: string
-  try {
-    const page = await fetch(new URL('/index.html', origin))
-    if (!page.ok) throw new Error(`HTTP ${page.status}`)
-    html = await page.text()
-  } catch {
-    return c.redirect('/diario', 302)
-  }
-  const withMeta = await articleHtml(html, slug, origin)
-  return new Response(withMeta ?? html, { status: 200, headers: htmlHeaders(new Headers({ 'content-type': 'text/html; charset=utf-8' })) })
-})
+app.get('/api/share', (c) => sharePage(c.req.raw))
 
 // Articoli del Diario pubblicati su Substack (letti dal feed pubblico).
 app.get('/api/posts', async (c) => {

@@ -31,7 +31,7 @@ export const SITE = {
   ],
   substack: 'https://tarotitalia.substack.com/',
   substackSubscribe: 'https://tarotitalia.substack.com/subscribe',
-  url: 'https://tarotitalia.com',
+  url: 'https://www.tarotitalia.com',
 }
 
 export function whatsappBooking(consulto: { title: string; minutes: number; price: number }) {

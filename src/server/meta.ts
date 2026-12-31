@@ -55,6 +55,8 @@ export function injectMeta(html: string, meta: ShareMeta): string {
   ].join('\n    ')
   const cleaned = html
     .replace(/<title>[\s\S]*?<\/title>/i, `<title>${title}</title>`)
+    .replace(/<link\s+rel="canonical"[^>]*>\r?\n?/gi, '')
     .replace(/[ \t]*<meta\s+(?:name|property)="(?:description|og:[^"]+|twitter:[^"]+)"[^>]*>\r?\n?/gi, '')
-  return cleaned.replace(/<\/head>/i, `    ${tags}\n  </head>`)
+  const canonical = `<link rel="canonical" href="${escapeHtml(meta.url)}" />`
+  return cleaned.replace(/<\/head>/i, `    ${tags}\n    ${canonical}\n  </head>`)
 }

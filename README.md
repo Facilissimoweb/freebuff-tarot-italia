@@ -33,7 +33,7 @@ Le rotte stanno in `src/server/app.ts`:
 - `POST /api/enquiries` valida il modulo di richiesta e risponde `201` con un
   riferimento, `422` con `fieldErrors` o `400` se il corpo non è un oggetto JSON.
 - `POST /api/subscribe` valida un'iscrizione (`201` o `422`); il sito ora non lo usa: la newsletter si gestisce su Substack (`SITE.substackSubscribe`).
-- `GET /api/share?slug=…` restituisce l'HTML di un articolo con titolo, descrizione e copertina per l'anteprima dei link. Su Vercel la rotta `/diario/:slug` viene riscritta qui; nel Worker la stessa cosa avviene in `src/worker/index.ts`.
+- `GET /api/share?slug=…` restituisce l'HTML di un articolo con titolo, descrizione e copertina per l'anteprima dei link. Su Vercel la rotta `/diario/:slug` viene riscritta su `/api/share` (file `api/share.ts`; Vercel aggiunge `slug` come parametro); nel Worker la stessa cosa avviene in `src/worker/index.ts`.
 - Qualsiasi altra `/api/*` risponde `404` in JSON.
 
 Le stesse rotte girano in due modi:
