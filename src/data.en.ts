@@ -30,6 +30,8 @@ export const SITE = {
     { label: 'Facebook', href: 'https://www.facebook.com/tarocchimacerata' },
   ],
   substack: 'https://tarotitalia.substack.com/',
+  substackSubscribe: 'https://tarotitalia.substack.com/subscribe',
+  url: 'https://tarotitalia.com',
 }
 
 export function whatsappBooking(consulto: { title: string; minutes: number; price: number }) {
@@ -517,6 +519,9 @@ export const HOME = {
   aboutBody:
     'I join esoteric tarology with the study of the iconography of historic decks. My listening has no judgement and looks for practical, workable answers that give the person back full freedom to act.',
   closeDetail: 'Close details',
+  notesLabel: 'From the notebook',
+  notesTitle: 'latest notes',
+  notesAction: 'All notes',
 }
 
 export const WORKS = {
@@ -664,11 +669,9 @@ export const FORM = {
   openWhatsapp: 'Open WhatsApp',
   another: 'Send another request',
   networkError: 'We cannot reach the server. Check your connection and try again.',
-  newsletterLabel: 'Email for news',
-  newsletterPlaceholder: 'name@example.com',
-  newsletterSubmit: 'Subscribe',
-  newsletterThanks: (email: string) => `Thank you. News will go to ${email}.`,
-  newsletterOther: 'Use another address',
+  newsletterTitle: 'New notes arrive on Substack.',
+  newsletterText: 'Subscribe to the newsletter: get the articles by email or in the Substack app, as you prefer.',
+  newsletterCta: 'Subscribe on Substack',
   errors: {
     name: 'Enter your name.',
     nameLong: 'The name must be shorter than 120 characters.',

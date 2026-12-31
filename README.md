@@ -32,7 +32,8 @@ Le rotte stanno in `src/server/app.ts`:
 - `GET /api/posts` legge il feed pubblico di Substack (`https://tarotitalia.substack.com/feed`), in cache per 5 minuti, e restituisce gli articoli del Diario in JSON. Il sito li mostra in `/diario` al posto degli articoli di esempio di `src/data.ts` (che restano come ripiego se Substack è vuoto o non risponde): la categoria viene dai tag Substack (`Arcani`, `Pratica`, `Diario`; altrimenti `Diario`), la copertina dall'immagine dell'articolo se c'è.
 - `POST /api/enquiries` valida il modulo di richiesta e risponde `201` con un
   riferimento, `422` con `fieldErrors` o `400` se il corpo non è un oggetto JSON.
-- `POST /api/subscribe` valida l'iscrizione alla newsletter (`201` o `422`).
+- `POST /api/subscribe` valida un'iscrizione (`201` o `422`); il sito ora non lo usa: la newsletter si gestisce su Substack (`SITE.substackSubscribe`).
+- `GET /api/share?slug=…` restituisce l'HTML di un articolo con titolo, descrizione e copertina per l'anteprima dei link. Su Vercel la rotta `/diario/:slug` viene riscritta qui; nel Worker la stessa cosa avviene in `src/worker/index.ts`.
 - Qualsiasi altra `/api/*` risponde `404` in JSON.
 
 Le stesse rotte girano in due modi:
@@ -44,7 +45,7 @@ Le stesse rotte girano in due modi:
 - **Funzione serverless Vercel** (`api/[...path].ts`): unica funzione catch-all che
   usa lo stesso `app` di Hono per tutte le rotte `/api/*`.
 
-Al momento le richieste non passano dal server: il modulo di contatto apre WhatsApp con il messaggio già scritto e un riferimento (es. `TI-ABC123`). La newsletter chiama `/api/subscribe`, che valida l'email ma non la salva. Per collegare un servizio email o un database basta modificare `src/server/app.ts`.
+Al momento le richieste non passano dal server: il modulo di contatto apre WhatsApp con il messaggio già scritto e un riferimento (es. `TI-ABC123`). Nel piè di pagina l'iscrizione rimanda alla newsletter di Substack. Per collegare un servizio email o un database basta modificare `src/server/app.ts`.
 
 ## GitHub e Vercel
 
@@ -71,7 +72,7 @@ git push -u origin HEAD:main
 ## Cosa salva il browser
 
 Tutto in `localStorage` (chiavi in `src/lib/storage.ts`): letture salvate, il
-tipo di modulo di contatto in bozza e l'iscrizione alla newsletter.
+tipo di modulo di contatto in bozza e la lingua.
 
 ## Nota su Freebuff Sites
 

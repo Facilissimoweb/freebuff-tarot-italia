@@ -12,11 +12,16 @@ import { NotFound } from './NotFound'
 
 export function Article() {
   const { slug } = useParams()
-  const { POSTS: BASE_POSTS, ARTICLE, JOURNAL, NOT_FOUND } = useContent()
+  const { POSTS: BASE_POSTS, ARTICLE, JOURNAL, NOT_FOUND, SITE } = useContent()
   const { lang } = useLang()
   const { posts: POSTS, loaded } = useJournalPosts(BASE_POSTS, lang)
   const post = POSTS.find((p) => p.slug === slug)
-  useDocumentTitle(post?.title ?? (loaded ? ARTICLE.missingTitle : undefined), post?.excerpt)
+  useDocumentTitle(
+    post?.title ?? (loaded ? ARTICLE.missingTitle : undefined),
+    post?.excerpt,
+    undefined,
+    post ? { image: post.coverImage, url: `${SITE.url}/diario/${post.slug}`, type: 'article' } : undefined,
+  )
   if (!post && !loaded) {
     return (
       <div className="container-page pt-24 md:pt-28" aria-busy="true">

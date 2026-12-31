@@ -20,6 +20,8 @@ export const SITE: {
   availability: string
   socials: readonly { label: string; href: string }[]
   substack: string
+  substackSubscribe: string
+  url: string
 } = {
   name: 'Tarot Italia dal 2012',
   logo: '/images/logo.webp',
@@ -41,6 +43,8 @@ export const SITE: {
     { label: 'Facebook', href: 'https://www.facebook.com/tarocchimacerata' },
   ],
   substack: 'https://tarotitalia.substack.com/',
+  substackSubscribe: 'https://tarotitalia.substack.com/subscribe',
+  url: 'https://tarotitalia.com',
 }
 
 /**
@@ -549,6 +553,9 @@ export const HOME = {
   aboutBody:
     'Unisco tarologia esoterica allo studio dell’ iconografia dei mazzi storici. Il mio ascolto è privo di giudizio e orientato alla ricerca di risposte pratiche, percorribili, che restituiscano al richiedente la totale libertà di azione.',
   closeDetail: 'Chiudi scheda',
+  notesLabel: 'Dal quaderno',
+  notesTitle: 'ultime note',
+  notesAction: 'Tutte le note',
 }
 
 export const WORKS = {
@@ -696,11 +703,9 @@ export const FORM = {
   openWhatsapp: 'Apri WhatsApp',
   another: 'Invia un’altra richiesta',
   networkError: 'Non riusciamo a raggiungere il server. Controlla la connessione e riprova.',
-  newsletterLabel: 'Email per le novità',
-  newsletterPlaceholder: 'nome@esempio.it',
-  newsletterSubmit: 'Iscriviti',
-  newsletterThanks: (email: string) => `Grazie. Le novità arriveranno a ${email}.`,
-  newsletterOther: 'Usa un altro indirizzo',
+  newsletterTitle: 'Le nuove note arrivano su Substack.',
+  newsletterText: 'Iscriviti alla newsletter: ricevi gli articoli per email o nell’app Substack, come preferisci.',
+  newsletterCta: 'Iscriviti su Substack',
   errors: {
     name: 'Inserisci il tuo nome.',
     nameLong: 'Il nome deve avere meno di 120 caratteri.',

@@ -1,17 +1,20 @@
 import { useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { Link } from 'react-router'
 import { ArrowUpRight, BadgeCheck, Check, X } from 'lucide-react'
-import { SectionLabel, Stat, Tag, WhatsAppIcon } from '../components/Bits'
+import { SectionLabel, Skeleton, Stat, Tag, WhatsAppIcon } from '../components/Bits'
 import { ArrowLink, whatsappBookingClass } from '../components/Button'
 import { useFocusTrap } from '../components/Overlay'
 import { HeroCarousel } from '../components/HeroCarousel'
 import { ProductRender } from '../components/ProductRender'
-import { Reveal } from '../components/Reveal'
+import { Reveal, RevealItem } from '../components/Reveal'
 import { ReviewsCarousel } from '../components/ReviewsCarousel'
 import type { Consulto } from '../data'
-import { pad } from '../lib/format'
-import { useContent } from '../lib/i18n'
+import { formatDate, pad } from '../lib/format'
+import { useContent, useLang } from '../lib/i18n'
+import { useJournalPosts } from '../lib/posts'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
+import { PostCover } from './Journal'
 
 /** Titolo di sezione: numero, etichetta, titolo grande e link a destra. */
 function SectionHead({ id, index, label, title, action }: { id: string; index: string; label: string; title: string; action: { to: string; text: string; external?: boolean } }) {
@@ -63,7 +66,10 @@ function ConsultoCard({ consulto, index, onSelect }: { consulto: Consulto; index
 }
 
 export function Home() {
-  const { CONSULTI, ABOUT, TONES, HOME, UI, whatsappBooking } = useContent()
+  const { CONSULTI, ABOUT, TONES, HOME, UI, POSTS: BASE_POSTS, whatsappBooking } = useContent()
+  const { lang } = useLang()
+  const { posts, loaded } = useJournalPosts(BASE_POSTS, lang)
+  const latest = posts.slice(0, 3)
   useDocumentTitle(undefined, HOME.metaDescription)
   const [selected, setSelected] = useState<Consulto | null>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
@@ -129,6 +135,39 @@ export function Home() {
             <Stat key={s.label} {...s} />
           ))}
         </Reveal>
+      </section>
+
+      <section className="relative z-10 bg-paper container-page pt-24 md:pt-32" aria-labelledby="notes-title">
+        <SectionHead id="notes-title" index="04" label={HOME.notesLabel} title={HOME.notesTitle} action={{ to: '/diario', text: HOME.notesAction }} />
+        {!loaded ? (
+          <ul aria-busy="true" aria-label={HOME.notesTitle} className="grid gap-x-6 gap-y-12 md:grid-cols-3">
+            {[0, 1, 2].map((i) => (
+              <li key={i}>
+                <Skeleton className="aspect-[16/10] w-full" />
+                <Skeleton className="mt-4 h-4 w-28" />
+                <Skeleton className="mt-4 h-7 w-3/4" />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <ul className="grid gap-x-6 gap-y-12 md:grid-cols-3">
+            {latest.map((p, i) => (
+              <RevealItem key={p.slug} delay={(i % 3) * 0.08}>
+                <Link to={`/diario/${p.slug}`} className="group block rounded-[var(--radius-lg)]">
+                  <div className="aspect-[16/10] overflow-hidden rounded-[var(--radius-lg)] bg-mist">
+                    <PostCover post={p} className="h-full w-full transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out-soft)] group-hover:scale-[1.03]" />
+                  </div>
+                  <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-muted">
+                    <Tag>{p.topic}</Tag>
+                    <time dateTime={p.date}>{formatDate(p.date, lang)}</time>
+                  </div>
+                  <h3 className="mt-3 text-2xl font-semibold tracking-[-0.03em] group-hover:underline group-hover:underline-offset-4">{p.title}</h3>
+                  <p className="mt-1 text-muted">{p.excerpt}</p>
+                </Link>
+              </RevealItem>
+            ))}
+          </ul>
+        )}
       </section>
       </div>
 

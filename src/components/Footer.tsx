@@ -1,12 +1,12 @@
+import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { useContent } from '../lib/i18n'
-import { ArrowLink } from './Button'
+import { ArrowLink, buttonClass } from './Button'
 import { Logo } from './Logo'
-import { NewsletterForm } from './NewsletterForm'
 
 export function Footer() {
-  const { SITE, NAV, UI } = useContent()
+  const { SITE, NAV, UI, FORM } = useContent()
   return (
     <footer className="group/footer on-dark relative mt-24 overflow-hidden border-t border-line bg-ink text-white">
       <div
@@ -28,8 +28,18 @@ export function Footer() {
           <ArrowLink to="/contatti" light className="mt-5">
             {UI.footerBook}
           </ArrowLink>
-          <div className="mt-8">
-            <NewsletterForm />
+          <div className="mt-8 max-w-sm">
+            <p className="text-sm font-medium text-white">{FORM.newsletterTitle}</p>
+            <p className="mt-1 text-sm text-white/70">{FORM.newsletterText}</p>
+            <a
+              href={SITE.substackSubscribe}
+              target="_blank"
+              rel="noreferrer"
+              className={buttonClass('substack', 'md', 'mt-4')}
+            >
+              <span>{FORM.newsletterCta}</span>
+              <ArrowUpRight className="size-4" aria-hidden />
+            </a>
           </div>
         </div>
         <nav aria-label={UI.footerNav}>

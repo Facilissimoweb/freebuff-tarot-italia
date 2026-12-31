@@ -8,7 +8,6 @@ export const KEYS = {
   appreciated: 'tarotitalia:salvate',
   worksView: 'tarotitalia:vista',
   enquiryDraft: 'tarotitalia:bozza-richiesta',
-  subscribed: 'tarotitalia:iscritto',
 } as const
 
 function read<T>(key: string, fallback: T): T {
