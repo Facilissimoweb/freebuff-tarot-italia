@@ -53,6 +53,13 @@ export function Article() {
           <p key={i}>{p}</p>
         ))}
       </div>
+      {post.url && (
+        <div className="mx-auto mt-10 max-w-2xl">
+          <ArrowLink to={post.url} external>
+            Leggi anche su Substack
+          </ArrowLink>
+        </div>
+      )}
       <aside className="mx-auto mt-20 max-w-3xl border-t border-line pt-8" aria-label={ARTICLE.othersAria}>
         <p className="text-sm text-muted">{ARTICLE.othersLabel}</p>
         <ul className="mt-4 space-y-2">

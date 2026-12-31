@@ -375,6 +375,8 @@ export type Post = {
   cover: { kind: RenderKind; tone: ToneKey; angle: number }
   /** Foto di copertina da Substack; se manca si usa la grafica astratta. */
   coverImage?: string
+  /** Indirizzo dell'articolo originale su Substack. */
+  url?: string
   body: string[]
 }
 

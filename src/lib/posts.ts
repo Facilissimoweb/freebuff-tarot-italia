@@ -35,6 +35,7 @@ function toPost(p: SubstackPost, lang: Lang): Post {
     topic: TOPIC_LABELS[lang][p.topic] ?? TOPIC_LABELS[lang].diario,
     cover: { kind: KINDS[h % KINDS.length], tone: TONES[(h >> 3) % TONES.length], angle: ANGLES[h % ANGLES.length] },
     coverImage: p.coverImage ?? undefined,
+    url: p.url,
     body: p.body,
   }
 }

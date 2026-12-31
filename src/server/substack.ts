@@ -205,6 +205,8 @@ export function parseFeed(xml: string): SubstackPost[] {
       attrValue(item, 'media:content', 'url') ??
       attrValue(item, 'media:thumbnail', 'url')
 
+    const url = /^https?:\/\//i.test(link) ? link : /^https?:\/\//i.test(guid) ? guid : `${PUBLICATION_URL}/p/${slug}`
+
     posts.push({
       slug,
       title,
@@ -213,6 +215,7 @@ export function parseFeed(xml: string): SubstackPost[] {
       readMinutes: readMinutes(body),
       topic: topicFromTags(tags),
       coverImage: cover && /^https?:\/\//i.test(cover) ? cover : null,
+      url,
       body: body.length ? body : [excerpt || title],
     })
   }

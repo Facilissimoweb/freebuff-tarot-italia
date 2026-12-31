@@ -12,5 +12,7 @@ export type SubstackPost = {
   readMinutes: number
   topic: TopicKey
   coverImage: string | null
+  /** Indirizzo dell'articolo originale su Substack. */
+  url: string
   body: string[]
 }
