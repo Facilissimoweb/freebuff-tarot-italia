@@ -5,7 +5,7 @@ import type { ArticleTranslation, SubstackPost } from '../shared/posts'
 // - Se lo slug è in src/articles.en.ts, si usa quella traduzione scritta a mano.
 // - Altrimenti il server chiede la traduzione a Groq (API compatibile OpenAI).
 //   Il risultato resta in memoria per slug e data: un articolo si traduce una
-//   volta sola. Senza GROQ_API_KEY o se Groq non risponde, l'articolo resta in
+//   volta sola. Senza TGROQ_API_KEY o se Groq non risponde, l'articolo resta in
 //   italiano.
 
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions'
@@ -22,12 +22,12 @@ const PROMPT = [
 
 const cache = new Map<string, Promise<ArticleTranslation | null>>()
 
-/** Legge GROQ_API_KEY dall'ambiente del Worker Cloudflare o della funzione Vercel. */
+/** Legge TGROQ_API_KEY dall'ambiente del Worker Cloudflare o della funzione Vercel. */
 export function groqApiKey(env: unknown): string | undefined {
-  const fromWorker = (env as { GROQ_API_KEY?: string } | undefined)?.GROQ_API_KEY
+  const fromWorker = (env as { TGROQ_API_KEY?: string } | undefined)?.TGROQ_API_KEY
   if (fromWorker) return fromWorker
   const proc = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process
-  return proc?.env?.GROQ_API_KEY
+  return proc?.env?.TGROQ_API_KEY
 }
 
 /** Traduzione inglese di un articolo: prima quella scritta a mano, poi Groq (in cache). */
