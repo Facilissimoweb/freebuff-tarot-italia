@@ -236,9 +236,9 @@ export const CONSULTI = {
 }
 
 export const ABOUT = {
-  headline: 'Cartomancer and Tarot Reader',
+  headline: 'Welcome, I am Teresa.',
   bio: [
-    'Sight, image and sign are my first language, and today they guide how I read the cards. My readings are a tool for clarity, not a verdict. The path starts from your story and grows with you, because the decisions always stay in your hands.',
+    'Sight, image and sign are my first language, and today they guide how I read the cards. My readings are a tool for clarity, not a verdict. The path starts from your story and grows with you.',
   ],
   stats: [
     { value: '10', label: 'Training paths' },

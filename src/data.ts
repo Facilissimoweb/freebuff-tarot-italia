@@ -343,9 +343,9 @@ export const ABOUT: {
   tarotTraining: readonly { year: string; title: string; detail: string }[]
   integration: readonly { year: string; title: string; detail: string }[]
 } = {
-  headline: 'Cartomante e Tarologa',
+  headline: 'Benvenuti, sono Teresa.',
   bio: [
-    'Lo sguardo, l’immagine e il segno sono il mio primo linguaggio, e oggi guidano il mio modo in cui leggo i tarocchi. I miei consulti sono lo strumento per fare chiarezza, non una sentenza. Il percorso nasce dal tuo racconto e cresce insieme a te, perché le decisioni restano sempre nelle tue mani.',
+    'Lo sguardo, l’immagine e il segno sono il mio primo linguaggio, e oggi guidano il mio modo in cui leggo i tarocchi. I miei consulti sono uno strumento per fare chiarezza, non una sentenza. Il percorso nasce dal tuo racconto e cresce insieme a te.',
   ],
   stats: [
     { value: '10', label: 'Percorsi di formazione' },
