@@ -250,9 +250,9 @@ export const ABOUT = {
   closing:
     'Training never stops: I keep studying and updating my practice as a card reader and tarot reader, because every reading asks for living tools and a fresh eye.',
   journey: [
-    { year: 'Degree', title: 'Degree in Visual Communication', detail: 'University path · image, sign and communication' },
+    { year: 'Degree', title: 'Degree in Visual Communication', detail: 'Two-year university path / image, sign and communication / Full-Stack Web Developer & Product Designer' },
     { year: 'Diploma', title: 'Diploma in Graphics', detail: 'Study path · graphics and communication' },
-    { year: 'Further study', title: 'Contemporary sculpture', detail: 'Studio and practice' },
+    { year: 'Further study', title: 'Contemporary sculpture', detail: 'Academic path with body artist Franco B / Studio and practice' },
     { year: 'Further study', title: 'Classical philosophy', detail: 'Study and research' },
   ],
   tarotTraining: [
