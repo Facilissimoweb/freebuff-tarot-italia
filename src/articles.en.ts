@@ -2,11 +2,7 @@
 // La chiave è lo slug dell'articolo (quello dell'indirizzo /diario/:slug).
 // Se uno slug non c'è, il sito mostra l'articolo in italiano.
 
-type ArticleTranslation = {
-  title: string
-  excerpt: string
-  body: string[]
-}
+import type { ArticleTranslation } from './shared/posts'
 
 export const ARTICLE_TRANSLATIONS: Record<string, ArticleTranslation> = {
   'il-alto-del-matt0': {

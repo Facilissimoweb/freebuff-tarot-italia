@@ -4,6 +4,7 @@ import { validateEnquiry, validateSubscribe, type FieldErrors } from '../shared/
 import { llmsFullResponse, llmsResponse, sitemapResponse } from './geo'
 import { sharePage } from './share'
 import { getSubstackPosts } from './substack'
+import { englishPost, groqApiKey } from './translate'
 
 // Le rotte API del sito: le usano sia il Worker Cloudflare (in locale e su
 // Freebuff Sites) sia le funzioni serverless di Vercel (cartella api/).
@@ -38,11 +39,19 @@ app.on('GET', ['/sitemap.xml', '/api/sitemap'], (c) => sitemapResponse(c.req.raw
 app.on('GET', ['/llms.txt', '/api/llms'], (c) => llmsResponse(c.req.raw))
 app.on('GET', ['/llms-full.txt', '/api/llms-full'], (c) => llmsFullResponse(c.req.raw))
 
-// Articoli del Diario pubblicati su Substack (letti dal feed pubblico).
+// Articoli del Diario pubblicati su Substack (letti dal feed pubblico), con la
+// traduzione inglese quando c'è (scritta a mano o tradotta da Groq).
 app.get('/api/posts', async (c) => {
   try {
     const posts = await getSubstackPosts()
-    return c.json({ posts }, 200, { 'cache-control': 'public, max-age=300, s-maxage=300' })
+    const apiKey = groqApiKey(c.env)
+    const localized = []
+    // In sequenza: gli articoli senza traduzione sono pochi e così non si
+    // superano i limiti di richieste al minuto di Groq.
+    for (const post of posts) {
+      localized.push({ ...post, en: await englishPost(post, apiKey) })
+    }
+    return c.json({ posts: localized }, 200, { 'cache-control': 'public, max-age=300, s-maxage=300' })
   } catch {
     return c.json({ error: 'Impossibile leggere gli articoli da Substack.' }, 502)
   }
