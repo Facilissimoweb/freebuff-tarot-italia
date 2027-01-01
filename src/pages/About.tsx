@@ -6,6 +6,28 @@ import { Reveal } from '../components/Reveal'
 import { useContent } from '../lib/i18n'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 
+type Entry = { year: string; title: string; detail: string }
+
+/** Elenco di voci di formazione: anno a sinistra, titolo e dettaglio a destra. */
+export function TrainingList({ items, wide, compact }: { items: readonly Entry[]; wide?: boolean; compact?: boolean }) {
+  return (
+    <ul className={compact ? 'mt-4 border-t border-line' : 'mt-6 border-t border-line'}>
+      {items.map((r) => (
+        <li
+          key={r.title + r.year}
+          className={`grid grid-cols-1 gap-x-4 gap-y-1 border-b border-line text-sm ${compact ? 'py-3' : 'py-4'} ${wide ? 'md:grid-cols-[8.5rem_minmax(0,1fr)]' : 'md:grid-cols-[5.5rem_minmax(0,1fr)]'}`}
+        >
+          <span className="text-muted tabular-nums">{r.year}</span>
+          <span>
+            <span className="block font-medium">{r.title}</span>
+            <span className="text-muted">{r.detail}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export function About() {
   const { ABOUT, ABOUT_PAGE, SITE } = useContent()
   useDocumentTitle(ABOUT_PAGE.metaTitle, ABOUT_PAGE.metaDescription)
@@ -43,57 +65,31 @@ export function About() {
       <section className="container-page mt-24 grid gap-12 md:grid-cols-2" aria-label={ABOUT_PAGE.journeyAria}>
         <Reveal>
           <SectionLabel index="01">{ABOUT_PAGE.journeyLabel}</SectionLabel>
-          <ol className="mt-6 border-t border-line">
-            {ABOUT.timeline.map((t) => (
-              <li key={t.years} className="grid grid-cols-1 gap-4 border-b border-line py-4 text-sm md:grid-cols-[8.5rem_minmax(0,1fr)]">
-                <span className="text-muted tabular-nums">{t.years}</span>
-                <span>
-                  <span className="block font-medium">{t.title}</span>
-                  <span className="text-muted">{t.place}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
+          <TrainingList items={ABOUT.journey} wide />
         </Reveal>
         <Reveal delay={0.1}>
-          <SectionLabel index="02">{ABOUT_PAGE.trainingLabel}</SectionLabel>
-          <ul className="mt-6 border-t border-line">
-            {ABOUT.recognition.map((r) => (
-              <li key={r.title + r.year} className="grid grid-cols-1 gap-4 border-b border-line py-4 text-sm md:grid-cols-[5rem_minmax(0,1fr)]">
-                <span className="text-muted tabular-nums">{r.year}</span>
-                <span>
-                  <span className="block font-medium">{r.title}</span>
-                  <span className="text-muted">{r.detail}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-          <h3 className="mt-12 text-sm font-medium uppercase tracking-[0.12em] text-muted">{ABOUT_PAGE.integrationLabel}</h3>
-          <ul className="mt-4 border-t border-line">
-            {ABOUT.integration.map((r) => (
-              <li key={r.title + r.year} className="grid grid-cols-1 gap-4 border-b border-line py-4 text-sm md:grid-cols-[5rem_minmax(0,1fr)]">
-                <span className="text-muted tabular-nums">{r.year}</span>
-                <span>
-                  <span className="block font-medium">{r.title}</span>
-                  <span className="text-muted">{r.detail}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
+          <SectionLabel index="02">{ABOUT_PAGE.tarotLabel}</SectionLabel>
+          <TrainingList items={ABOUT.tarotTraining} />
+        </Reveal>
+        <Reveal delay={0.15} className="md:col-span-2">
+          <SectionLabel index="03">{ABOUT_PAGE.integrationLabel}</SectionLabel>
+          <TrainingList items={ABOUT.integration} />
         </Reveal>
       </section>
 
       <section className="container-page mt-24" aria-labelledby="closing-title">
         <Reveal>
-        <SectionLabel index="03">
-          <span id="closing-title">{ABOUT_PAGE.closingLabel}</span>
-        </SectionLabel>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{ABOUT.closing}</p>
-        <div className="mt-12 flex justify-center">
-          <ButtonLink to="/contatti" size="lg" iconRight={<ArrowRight className="size-4" aria-hidden />}>
-            {ABOUT_PAGE.cta}
-          </ButtonLink>
-        </div>
+          <div className="rounded-[var(--radius-xl)] border border-line bg-mist p-8 md:p-12">
+            <SectionLabel>
+              <span id="closing-title">{ABOUT_PAGE.closingLabel}</span>
+            </SectionLabel>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{ABOUT.closing}</p>
+            <div className="mt-8">
+              <ButtonLink to="/contatti" size="lg" iconRight={<ArrowRight className="size-4" aria-hidden />}>
+                {ABOUT_PAGE.cta}
+              </ButtonLink>
+            </div>
+          </div>
         </Reveal>
       </section>
     </>

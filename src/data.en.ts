@@ -244,26 +244,26 @@ export const ABOUT = {
     'I care for your well-being with attention and discretion, joining tarot reading with holistic listening. I am a Holistic Operator under Italian Law 4/2013.',
   ],
   stats: [
-    { value: '7', label: 'Training paths' },
-    { value: 'IPHM', label: 'Accreditation' },
+    { value: '10', label: 'Training paths' },
+    { value: 'Ongoing', label: 'Continuing education' },
   ],
   closing:
-    'You can book a dedicated reading to orient the present and read future developments, in respect of free will.',
-  recognition: [
+    'Training never stops: I keep studying and updating my practice as a card reader and tarot reader, because every reading asks for living tools and a fresh eye.',
+  journey: [
     { year: 'Degree', title: 'Degree in Visual Communication', detail: 'University path · image, sign and communication' },
-    { year: '2025', title: 'Rider Waite Smith Tarot', detail: '(Mariangela Aggio) · Full training path on symbols and reading' },
-    { year: '2023/24', title: 'Accademia Nazionale del Tarocco Esoterico', detail: '(La Società dello Zolfo, Dorian Bones) · One-year study of esoteric foundations' },
+    { year: 'Diploma', title: 'Diploma in Graphics', detail: 'Study path · graphics and communication' },
+    { year: 'Further study', title: 'Contemporary sculpture', detail: 'Studio and practice' },
+    { year: 'Further study', title: 'Classical philosophy', detail: 'Study and research' },
+  ],
+  tarotTraining: [
+    { year: '2025', title: 'Card reading · Rider Waite Smith Tarot', detail: '(Mariangela Aggio) · Full training path on symbols and reading' },
+    { year: '2023/24', title: 'Esoteric Tarot · Accademia Italiana del Tarocco Esoterico', detail: '(Dorian Bones, founder) · Study of esoteric tarot with specific in-depth work on Oswald Wirth’s deck in an esoteric key' },
   ],
   integration: [
-    { year: 'Reiki II', title: 'Reiki Practitioner, level II', detail: 'Mikao Usui® lineage, M. F. Tartuferi · Energy balancing, IPHM accredited' },
-    { year: 'IPHM', title: 'Mindfulness Facilitator', detail: 'Mindfulness Educators® · Mental presence, breath and non-judgemental listening' },
-    { year: 'IPHM', title: 'Naturopath Practitioner', detail: 'Future Academy® · Holistic approach to natural well-being and balance' },
+    { year: 'Reiki II', title: 'Reiki Practitioner, level II', detail: 'Mikao Usui® lineage, M. F. Tartuferi · Energy balancing' },
+    { year: 'Training', title: 'Mindfulness Facilitator', detail: 'Mindfulness Educators® · Mental presence, breath and non-judgemental listening' },
+    { year: 'Certificate', title: 'Naturopath Practitioner', detail: 'Future Academy® · Certificate · Holistic approach to natural well-being and balance' },
     { year: 'Special.', title: 'Radiesthesia & PTAH Pendulum', detail: 'Emiliano Amici · Radiesthesia techniques and use of the PTAH pendulum' },
-  ],
-  timeline: [
-    { years: 'Further study', title: 'Contemporary sculpture', place: 'Studio and practice' },
-    { years: 'Further study', title: 'Classical philosophy', place: 'Study and research' },
-    { years: 'Today', title: 'Holistic Operator', place: 'Tarot Italia dal 2012' },
   ],
 }
 
@@ -556,10 +556,10 @@ export const ABOUT_PAGE = {
   photoAlt: 'Love and other nonsense',
   logoCaption: `Logo of ${SITE.name}`,
   journeyAria: 'Path and training',
-  journeyLabel: 'Path',
-  trainingLabel: 'Training and steps',
-  integrationLabel: 'Multidisciplinary integration',
-  closingLabel: 'From iconographic research to the individual meeting',
+  journeyLabel: 'Training and steps',
+  tarotLabel: 'Taromancy and esoteric tarot training',
+  integrationLabel: 'Multidisciplinary training',
+  closingLabel: 'Continuing education',
   cta: 'Book a reading',
 }
 

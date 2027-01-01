@@ -15,6 +15,7 @@ import { useContent, useLang } from '../lib/i18n'
 import { useJournalPosts } from '../lib/posts'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
 import { PostCover } from './Journal'
+import { TrainingList } from './About'
 
 /** Titolo di sezione: numero, etichetta, titolo grande e link a destra. */
 function SectionHead({ id, index, label, title, action }: { id: string; index: string; label: string; title: string; action: { to: string; text: string; external?: boolean } }) {
@@ -117,29 +118,12 @@ export function Home() {
           </Reveal>
           <Reveal delay={0.1} className="md:pt-10">
             <p className="max-w-xl text-xl leading-snug tracking-[-0.01em]">{HOME.aboutBody}</p>
-            <ul className="mt-6 border-t border-line">
-              {ABOUT.recognition.map((r) => (
-                <li key={r.title + r.year} className="grid grid-cols-1 gap-4 border-b border-line py-3 text-sm md:grid-cols-[5rem_minmax(0,1fr)]">
-                  <span className="text-muted tabular-nums">{r.year}</span>
-                  <span>
-                    <span className="block font-medium">{r.title}</span>
-                    <span className="text-muted">{r.detail}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <h3 className="mt-6 text-xs font-medium uppercase tracking-[0.12em] text-muted">{ABOUT_PAGE.journeyLabel}</h3>
+            <TrainingList items={ABOUT.journey} wide compact />
+            <h3 className="mt-8 text-xs font-medium uppercase tracking-[0.12em] text-muted">{ABOUT_PAGE.tarotLabel}</h3>
+            <TrainingList items={ABOUT.tarotTraining} compact />
             <h3 className="mt-8 text-xs font-medium uppercase tracking-[0.12em] text-muted">{ABOUT_PAGE.integrationLabel}</h3>
-            <ul className="mt-4 border-t border-line">
-              {ABOUT.integration.map((r) => (
-                <li key={r.title + r.year} className="grid grid-cols-1 gap-4 border-b border-line py-3 text-sm md:grid-cols-[5rem_minmax(0,1fr)]">
-                  <span className="text-muted tabular-nums">{r.year}</span>
-                  <span>
-                    <span className="block font-medium">{r.title}</span>
-                    <span className="text-muted">{r.detail}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <TrainingList items={ABOUT.integration} compact />
           </Reveal>
         </div>
         <Reveal delay={0.2} className="mt-20 grid grid-cols-2 gap-6 md:grid-cols-4">

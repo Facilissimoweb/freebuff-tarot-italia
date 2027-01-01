@@ -339,9 +339,9 @@ export const ABOUT: {
   bio: readonly string[]
   stats: readonly { value: string; label: string }[]
   closing: string
-  recognition: readonly { year: string; title: string; detail: string }[]
+  journey: readonly { year: string; title: string; detail: string }[]
+  tarotTraining: readonly { year: string; title: string; detail: string }[]
   integration: readonly { year: string; title: string; detail: string }[]
-  timeline: readonly { years: string; title: string; place: string }[]
 } = {
   headline: 'Cartomante e Tarologa',
   bio: [
@@ -351,25 +351,25 @@ export const ABOUT: {
     'Mi occupo del tuo benessere con attenzione e riservatezza, unendo la lettura dei tarocchi all’ascolto olistico. Sono Operatore Olistico ai sensi della Legge 4/2013.',
   ],
   stats: [
-    { value: '7', label: 'Percorsi di formazione' },
-    { value: 'IPHM', label: 'Accreditamento' },
+    { value: '10', label: 'Percorsi di formazione' },
+    { value: 'Continua', label: 'Formazione in aggiornamento' },
   ],
-  closing: 'Puoi prenotare un consulto dedicato per orientare il presente e leggere le evoluzioni future, con rispetto del libero arbitrio.',
-  recognition: [
+  closing: 'La formazione non si ferma: continuo a studiare e ad aggiornarmi nel mio ruolo di cartomante e tarologa, perché ogni lettura chiede strumenti vivi e uno sguardo nuovo.',
+  journey: [
     { year: 'Laurea', title: 'Laurea in Comunicazione visiva', detail: 'Percorso universitario · immagine, segno e comunicazione' },
-    { year: '2025', title: 'Tarocchi Rider Waite Smith', detail: '(Mariangela Aggio) · Percorso formativo completo su simbologia e lettura' },
-    { year: '2023/24', title: 'Accademia Nazionale del Tarocco Esoterico', detail: '(Società dello Zolfo, Dorian Bones) · Studio annuale dei fondamenti esoterici' },
+    { year: 'Diploma', title: 'Diploma in Grafica', detail: 'Percorso di studi · grafica e comunicazione' },
+    { year: 'Approfondimento', title: 'Scultura contemporanea', detail: 'Studio e pratica' },
+    { year: 'Approfondimento', title: 'Filosofia classica', detail: 'Studio e ricerca' },
+  ],
+  tarotTraining: [
+    { year: '2025', title: 'Cartomanzia · Tarocchi Rider Waite Smith', detail: '(Mariangela Aggio) · Percorso formativo completo su simbologia e lettura' },
+    { year: '2023/24', title: 'Tarocco esoterico · Accademia Italiana del Tarocco Esoterico', detail: '(Dorian Bones, fondatore) · Studio del tarocco esoterico con approfondimenti specifici in chiave esoterica sul mazzo di Oswald Wirth' },
   ],
   integration: [
-    { year: 'Reiki II', title: 'Operatore Reiki II livello', detail: 'Lignaggio Mikao Usui®, M. F. Tartuferi · Armonizzazione energetica, accreditata IPHM' },
-    { year: 'IPHM', title: 'Facilitatore Mindfulness', detail: 'Mindfulness Educators® · Presenza mentale, respiro e ascolto non giudicante' },
-    { year: 'IPHM', title: 'Operatore Naturopata', detail: 'Future Academy® · Approccio olistico al benessere naturale e all’equilibrio' },
+    { year: 'Reiki II', title: 'Operatore Reiki II livello', detail: 'Lignaggio Mikao Usui®, M. F. Tartuferi · Armonizzazione energetica' },
+    { year: 'Formazione', title: 'Facilitatore Mindfulness', detail: 'Mindfulness Educators® · Presenza mentale, respiro e ascolto non giudicante' },
+    { year: 'Attestato', title: 'Operatore Naturopata', detail: 'Future Academy® · Attestato · Approccio olistico al benessere naturale e all’equilibrio' },
     { year: 'Special.', title: 'Radiestesia & Pendolo PTAH', detail: 'Emiliano Amici · Tecniche radiestesiche e uso del pendolo PTAH' },
-  ],
-  timeline: [
-    { years: 'Approfondimento', title: 'Scultura contemporanea', place: 'Studio e pratica' },
-    { years: 'Approfondimento', title: 'Filosofia classica', place: 'Studio e ricerca' },
-    { years: 'Oggi', title: 'Operatore Olistico', place: 'Tarot Italia dal 2012' },
   ],
 }
 
@@ -591,11 +591,11 @@ export const ABOUT_PAGE = {
   photoAlt: 'Amore e altre sciocchezze',
   logoCaption: `Logo di ${SITE.name}`,
   journeyAria: 'Percorso e formazione',
-  journeyLabel: 'Percorso',
-  trainingLabel: 'Formazione e tappe',
-  integrationLabel: 'Integrazione multidisciplinare',
-  closingLabel: 'Dalla ricerca iconografica all’incontro individuale',
-  cta: 'Prenota un consulto',
+  journeyLabel: 'Formazione e tappe',
+  tarotLabel: 'Formazione cartomanzia e tarologica/esoterica',
+  integrationLabel: 'Formazione multidisciplinare',
+  closingLabel: 'Formazione continua',
+  cta: 'Prenota una lettura',
 }
 
 export const JOURNAL = {
