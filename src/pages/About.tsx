@@ -68,6 +68,18 @@ export function About() {
               </li>
             ))}
           </ul>
+          <h3 className="mt-12 text-sm font-medium uppercase tracking-[0.12em] text-muted">{ABOUT_PAGE.integrationLabel}</h3>
+          <ul className="mt-4 border-t border-line">
+            {ABOUT.integration.map((r) => (
+              <li key={r.title + r.year} className="grid grid-cols-1 gap-4 border-b border-line py-4 text-sm md:grid-cols-[5rem_minmax(0,1fr)]">
+                <span className="text-muted tabular-nums">{r.year}</span>
+                <span>
+                  <span className="block font-medium">{r.title}</span>
+                  <span className="text-muted">{r.detail}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </section>
 

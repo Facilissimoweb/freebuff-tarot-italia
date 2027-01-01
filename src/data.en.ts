@@ -238,19 +238,23 @@ export const CONSULTI = {
 export const ABOUT = {
   headline: 'Cartomancer and Tarot Reader',
   bio: [
+    'I hold a degree in Visual Communication: sight, image and sign are my first language, and today they guide my way of reading the cards too.',
     'Taking care of others is the heart of my work: I listen to you without judgement and walk with you, with respect, through a time of questions, doubts or important choices.',
     'In my readings the cards are a tool for clarity, not a verdict. The path starts from your story and grows with you, because the answers always stay in your hands.',
     'I care for your well-being with attention and discretion, joining tarot reading with holistic listening. I am a Holistic Operator under Italian Law 4/2013.',
   ],
   stats: [
-    { value: '6', label: 'Training paths' },
+    { value: '7', label: 'Training paths' },
     { value: 'IPHM', label: 'Accreditation' },
   ],
   closing:
     'You can book a dedicated reading to orient the present and read future developments, in respect of free will.',
   recognition: [
-    { year: '2025', title: 'Rider Waite Smith Tarot', detail: 'Mariangela Aggio · Full training path on symbols and reading' },
-    { year: '2023/24', title: 'Accademia Nazionale del Tarocco Esoterico', detail: 'La Società dello Zolfo, Dorian Bones · One-year study of esoteric foundations' },
+    { year: 'Degree', title: 'Degree in Visual Communication', detail: 'University path · image, sign and communication' },
+    { year: '2025', title: 'Rider Waite Smith Tarot', detail: '(Mariangela Aggio) · Full training path on symbols and reading' },
+    { year: '2023/24', title: 'Accademia Nazionale del Tarocco Esoterico', detail: '(La Società dello Zolfo, Dorian Bones) · One-year study of esoteric foundations' },
+  ],
+  integration: [
     { year: 'Reiki II', title: 'Reiki Practitioner, level II', detail: 'Mikao Usui® lineage, M. F. Tartuferi · Energy balancing, IPHM accredited' },
     { year: 'IPHM', title: 'Mindfulness Facilitator', detail: 'Mindfulness Educators® · Mental presence, breath and non-judgemental listening' },
     { year: 'IPHM', title: 'Naturopath Practitioner', detail: 'Future Academy® · Holistic approach to natural well-being and balance' },
@@ -546,7 +550,7 @@ export const WORKS = {
 export const ABOUT_PAGE = {
   metaTitle: 'About me',
   metaDescription:
-    'Who Maria Teresa Rogani is: tarot reader and holistic practitioner in Macerata, her path, method and awards.',
+    'Who Maria Teresa Rogani is: graduate in Visual Communication, tarot reader and holistic practitioner in Macerata, her path, method and awards.',
   eyebrow: 'About me · Tarot Italia dal 2012',
   signature: 'M.Teresa Rogani',
   photoAlt: 'Love and other nonsense',
@@ -554,6 +558,7 @@ export const ABOUT_PAGE = {
   journeyAria: 'Path and training',
   journeyLabel: 'Path',
   trainingLabel: 'Training and steps',
+  integrationLabel: 'Multidisciplinary integration',
   closingLabel: 'From iconographic research to the individual meeting',
   cta: 'Book a reading',
 }

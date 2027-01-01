@@ -340,22 +340,27 @@ export const ABOUT: {
   stats: readonly { value: string; label: string }[]
   closing: string
   recognition: readonly { year: string; title: string; detail: string }[]
+  integration: readonly { year: string; title: string; detail: string }[]
   timeline: readonly { years: string; title: string; place: string }[]
 } = {
   headline: 'Cartomante e Tarologa',
   bio: [
+    'Mi sono laureata in Comunicazione visiva: lo sguardo, l’immagine e il segno sono il mio primo linguaggio, e oggi guidano anche il mio modo di leggere i tarocchi.',
     'Prendermi cura dell’altro è il cuore del mio lavoro: ti ascolto senza giudizio e ti accompagno con rispetto in un momento di domande, incertezze o scelte importanti.',
     'Nei miei consulti i tarocchi sono uno strumento per fare chiarezza, non una sentenza. Il percorso nasce dal tuo racconto e cresce insieme a te, perché le risposte restano sempre nelle tue mani.',
     'Mi occupo del tuo benessere con attenzione e riservatezza, unendo la lettura dei tarocchi all’ascolto olistico. Sono Operatore Olistico ai sensi della Legge 4/2013.',
   ],
   stats: [
-    { value: '6', label: 'Percorsi di formazione' },
+    { value: '7', label: 'Percorsi di formazione' },
     { value: 'IPHM', label: 'Accreditamento' },
   ],
   closing: 'Puoi prenotare un consulto dedicato per orientare il presente e leggere le evoluzioni future, con rispetto del libero arbitrio.',
   recognition: [
-    { year: '2025', title: 'Tarocchi Rider Waite Smith', detail: 'Mariangela Aggio · Percorso formativo completo su simbologia e lettura' },
-    { year: '2023/24', title: 'Accademia Nazionale del Tarocco Esoterico', detail: 'La Società dello Zolfo, Dorian Bones · Studio annuale dei fondamenti esoterici' },
+    { year: 'Laurea', title: 'Laurea in Comunicazione visiva', detail: 'Percorso universitario · immagine, segno e comunicazione' },
+    { year: '2025', title: 'Tarocchi Rider Waite Smith', detail: '(Mariangela Aggio) · Percorso formativo completo su simbologia e lettura' },
+    { year: '2023/24', title: 'Accademia Nazionale del Tarocco Esoterico', detail: '(Società dello Zolfo, Dorian Bones) · Studio annuale dei fondamenti esoterici' },
+  ],
+  integration: [
     { year: 'Reiki II', title: 'Operatore Reiki II livello', detail: 'Lignaggio Mikao Usui®, M. F. Tartuferi · Armonizzazione energetica, accreditata IPHM' },
     { year: 'IPHM', title: 'Facilitatore Mindfulness', detail: 'Mindfulness Educators® · Presenza mentale, respiro e ascolto non giudicante' },
     { year: 'IPHM', title: 'Operatore Naturopata', detail: 'Future Academy® · Approccio olistico al benessere naturale e all’equilibrio' },
@@ -580,7 +585,7 @@ export const WORKS = {
 export const ABOUT_PAGE = {
   metaTitle: 'Chi sono',
   metaDescription:
-    'Chi è Maria Teresa Rogani, tarologa e operatrice olistica a Macerata: percorso, metodo e riconoscimenti.',
+    'Chi è Maria Teresa Rogani, laureata in Comunicazione visiva, tarologa e operatrice olistica a Macerata: percorso, metodo e riconoscimenti.',
   eyebrow: `Chi sono · ${SITE.name}`,
   signature: 'M.Teresa Rogani',
   photoAlt: 'Amore e altre sciocchezze',
@@ -588,6 +593,7 @@ export const ABOUT_PAGE = {
   journeyAria: 'Percorso e formazione',
   journeyLabel: 'Percorso',
   trainingLabel: 'Formazione e tappe',
+  integrationLabel: 'Integrazione multidisciplinare',
   closingLabel: 'Dalla ricerca iconografica all’incontro individuale',
   cta: 'Prenota un consulto',
 }
