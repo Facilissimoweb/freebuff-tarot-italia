@@ -1,5 +1,6 @@
 import { CONSULTI, SITE } from '../data'
 import type { ChatMessage } from '../shared/chat'
+import { GROQ_MODEL } from './translate'
 
 // Chat conversazionale del sito (API Groq, compatibile OpenAI).
 // La chiave si legge da CHAT_TI_GROQ_API_KEY: segreto del Worker Cloudflare
@@ -10,7 +11,6 @@ import type { ChatMessage } from '../shared/chat'
 // CONSULTI in src/data.ts, così restano allineati alle pagine del sito.
 
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions'
-const GROQ_MODEL = 'llama-3.3-70b-versatile'
 
 const tariff = (id: string) => {
   const t = CONSULTI.tariffs.find((x) => x.id === id)!
@@ -126,7 +126,8 @@ export async function chatReply(messages: ChatMessage[], apiKey: string): Promis
       body: JSON.stringify({
         model: GROQ_MODEL,
         temperature: 0.6,
-        max_tokens: 600,
+        reasoning_effort: 'low',
+        max_completion_tokens: 1024,
         messages: [{ role: 'system', content: CHAT_SYSTEM_PROMPT }, ...messages],
       }),
       signal: AbortSignal.timeout(25000),

@@ -9,7 +9,8 @@ import type { ArticleTranslation, SubstackPost } from '../shared/posts'
 //   italiano.
 
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions'
-const GROQ_MODEL = 'llama-3.3-70b-versatile'
+// Modello attivo su Groq (llama-3.3-70b-versatile è stato spento il 16 agosto 2026).
+export const GROQ_MODEL = 'openai/gpt-oss-120b'
 
 const PROMPT = [
   'Sei un traduttore editoriale. Traduci in inglese naturale e fedele il testo italiano che ricevi.',
@@ -56,6 +57,8 @@ async function translateWithGroq(post: SubstackPost, apiKey: string): Promise<Ar
       body: JSON.stringify({
         model: GROQ_MODEL,
         temperature: 0.2,
+        reasoning_effort: 'low',
+        max_completion_tokens: 4096,
         response_format: { type: 'json_object' },
         messages: [
           { role: 'system', content: PROMPT },
