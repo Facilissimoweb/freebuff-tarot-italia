@@ -19,10 +19,28 @@ bun run typecheck
   - `SITE`: nome, introduzione, contatti reali (email, telefono, WhatsApp, studio a Macerata).
   - `SERVICES`, `PROCESS`, `ENGAGEMENTS`, `ABOUT`, `POSTS`: le altre pagine.
   - `PROJECT_TYPES`, `BUDGETS`, `TIMELINES`: le scelte del modulo di contatto.
+- **`src/articles.en.ts`**: traduzioni inglesi degli articoli di Substack, per
+  slug (`title`, `excerpt`, `body`). Se uno slug non c'è, il server traduce
+  l'articolo con Groq (vedi sotto).
 - **Immagini.** Passano tutte da `PHOTOS` in `src/data.ts`. I file attuali in
   `public/images/` sono segnaposto del template: sostituiscili con foto vere e
   aggiorna gli `alt`.
 - **Pagine** in `src/pages/`, rotte in `src/App.tsx` (react-router).
+
+## Traduzioni inglesi degli articoli
+
+- Le traduzioni scritte a mano stanno in `src/articles.en.ts`: una voce per
+  slug con titolo, estratto e corpo. La chiave è lo slug dell'articolo, cioè
+  quello dell'indirizzo `/diario/:slug`.
+- Per gli articoli senza una voce nel file, il server (`src/server/translate.ts`)
+  chiede la traduzione a Groq e la tiene in memoria per slug e data: un
+  articolo si traduce una volta sola.
+- La chiave si legge da `TGROQ_API_KEY`. Su Vercel si imposta in Settings →
+  Environment Variables (Production e Preview). Sul Worker Cloudflare è un
+  segreto; in locale si può mettere in `.dev.vars` (da non committare).
+- Senza chiave, o se Groq non risponde, l'articolo resta in italiano. Una voce
+  scritta a mano in `src/articles.en.ts` vince sempre sulla traduzione
+  automatica.
 
 ## SEO, GEO e indicizzazione per le intelligenze artificiali
 
@@ -40,7 +58,7 @@ bun run typecheck
 Le rotte stanno in `src/server/app.ts`:
 
 - `GET /api/health` risponde `{ ok: true }`.
-- `GET /api/posts` legge il feed pubblico di Substack (`https://tarotitalia.substack.com/feed`), in cache per 5 minuti, e restituisce gli articoli del Diario in JSON. Il sito li mostra in `/diario` al posto degli articoli di esempio di `src/data.ts` (che restano come ripiego se Substack è vuoto o non risponde): la categoria viene dai tag Substack (`Arcani`, `Pratica`, `Diario`; altrimenti `Diario`), la copertina dall'immagine dell'articolo se c'è.
+- `GET /api/posts` legge il feed pubblico di Substack (`https://tarotitalia.substack.com/feed`), in cache per 5 minuti, e restituisce gli articoli del Diario in JSON. Il sito li mostra in `/diario` al posto degli articoli di esempio di `src/data.ts` (che restano come ripiego se Substack è vuoto o non risponde): la categoria viene dai tag Substack (`Arcani`, `Pratica`, `Diario`; altrimenti `Diario`), la copertina dall'immagine dell'articolo se c'è. Ogni articolo ha anche il campo `en` con la traduzione inglese (scritta a mano in `src/articles.en.ts` o tradotta da Groq), se disponibile.
 - `POST /api/enquiries` valida il modulo di richiesta e risponde `201` con un
   riferimento, `422` con `fieldErrors` o `400` se il corpo non è un oggetto JSON.
 - `POST /api/subscribe` valida un'iscrizione (`201` o `422`); il sito ora non lo usa: la newsletter si gestisce su Substack (`SITE.substackSubscribe`).
@@ -69,7 +87,7 @@ Al momento le richieste non passano dal server: il modulo di contatto apre Whats
   `404`, così i link rotti sono rilevabili.
 - Su Vercel gli ambienti sono automatici: ogni push su un ramo diverso da
   `main` crea un'anteprima (Preview), mentre `main` va in produzione
-  (Production). Per ora non servono variabili d'ambiente né segreti.
+  (Production). L'unica variabile d'ambiente è `TGROQ_API_KEY`, la chiave API di Groq per la traduzione automatica degli articoli: si imposta in Settings → Environment Variables e serve un nuovo deploy per attivarla. Sul Worker Cloudflare la stessa chiave si salva come segreto.
 - Comandi per pubblicare il codice in un repository nuovo (dopo aver creato il
   repository vuoto `freebuff-tarot-italia` su GitHub):
 
