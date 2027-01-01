@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 
 import type { Post, RenderKind, ToneKey } from '../data'
+import { ARTICLE_TRANSLATIONS } from '../articles.en'
 import type { SubstackPost, TopicKey } from '../shared/posts'
 import type { Lang } from './language'
 
@@ -23,20 +24,22 @@ function hash(text: string): number {
   return h
 }
 
-/** Converte un articolo di Substack nel formato del Diario. */
+/** Converte un articolo di Substack nel formato del Diario. In inglese usa la
+ * traduzione per slug se c'è; altrimenti lascia il testo italiano. */
 function toPost(p: SubstackPost, lang: Lang): Post {
   const h = hash(p.slug)
+  const en = lang === 'en' ? ARTICLE_TRANSLATIONS[p.slug] : undefined
   return {
     slug: p.slug,
-    title: p.title,
-    excerpt: p.excerpt,
+    title: en?.title ?? p.title,
+    excerpt: en?.excerpt ?? p.excerpt,
     date: p.date,
     readMinutes: p.readMinutes,
     topic: TOPIC_LABELS[lang][p.topic] ?? TOPIC_LABELS[lang].diario,
     cover: { kind: KINDS[h % KINDS.length], tone: TONES[(h >>> 3) % TONES.length], angle: ANGLES[(h >>> 5) % ANGLES.length] },
     coverImage: p.coverImage ?? undefined,
     url: p.url,
-    body: p.body,
+    body: en?.body ?? p.body,
   }
 }
 
