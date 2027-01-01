@@ -12,6 +12,7 @@ import {
   SITE,
   WORKS,
 } from '../data'
+import { LEGAL_DOCS, type LegalBlock, type LegalPath, type LegalRun } from '../shared/legal'
 import { aboutPageLd, articleLd, blogLd, contactPageLd, faqPageLd, offerCatalogLd } from '../shared/schema'
 import { articles } from './geo'
 import { DEFAULT_IMAGE, escapeHtml as esc, injectMeta } from './meta'
@@ -78,26 +79,6 @@ const faqItems = [
   ...FAQ_PAGE.homepage.map((f) => ({ category: f.category, q: f.q, a: f.a })),
   ...CONSULTI.faq.map((f) => ({ category: f.category, q: f.question, a: f.answer })),
 ]
-
-const LEGAL_PAGES = {
-  '/privacy': {
-    title: 'Informativa sulla privacy',
-    description: 'Informativa sulla privacy e sui cookie di tarotitalia.com, in conformità al GDPR.',
-    text: 'Come tratto i dati personali raccolti su tarotitalia.com, in conformità al GDPR. Per richieste scrivi a info@tarotitalia.com. Titolare: Maria Teresa Rogani — Tarot Italia, Via Crispi 37, 62100 Macerata (P.IVA 02136780430).',
-  },
-  '/termini-di-servizio': {
-    title: 'Termini di servizio',
-    description: 'Termini di servizio di Tarot Italia.',
-    text: 'Condizioni di vendita e di servizio per i consulti, i contenuti digitali e i beni di Tarot Italia. Consensi, recesso e canali di assistenza ufficiali.',
-  },
-  '/disclaimer': {
-    title: 'Disclaimer legale',
-    description: 'Disclaimer legale, deontologia e limiti del servizio olistico.',
-    text: 'Deontologia, limiti del servizio e responsabilità. Pratiche olistiche disciplinate dalla Legge 4/2013: nessuna diagnosi, nessuna terapia e nessuna sostituzione di medici, psicologi o professionisti legali.',
-  },
-} as const
-
-type LegalPath = keyof typeof LEGAL_PAGES
 
 // ---------------------------------------------------------------------------
 // Pagine
@@ -353,17 +334,40 @@ function buildFaq(): Built {
   }
 }
 
+function renderRuns(runs: readonly LegalRun[]): string {
+  return runs
+    .map((run) => {
+      if (typeof run === 'string') return esc(run)
+      if ('strong' in run) return `<strong>${esc(run.strong)}</strong>`
+      if ('code' in run) return `<code>${esc(run.code)}</code>`
+      return `<a href="${esc(run.href)}">${esc(run.label)}</a>`
+    })
+    .join('')
+}
+
+function renderBlocks(blocks: readonly LegalBlock[]): string {
+  return blocks
+    .map((block) =>
+      'p' in block
+        ? `<p>${renderRuns(block.p)}</p>`
+        : `<ul>${block.list.map((item) => `<li>${renderRuns(item)}</li>`).join('')}</ul>`,
+    )
+    .join('')
+}
+
 function buildLegal(path: LegalPath): Built {
-  const page = LEGAL_PAGES[path]
+  const doc = LEGAL_DOCS[path]
   const body = [
-    `<h1>${esc(page.title)}</h1>`,
-    p(page.text),
+    `<h1>${esc(doc.heading)}</h1>`,
+    p(doc.intro),
+    doc.lead ? renderBlocks(doc.lead) : '',
+    ...doc.sections.map((s) => `<section><h2>${esc(s.title)}</h2>${renderBlocks(s.blocks)}</section>`),
     '<p><a href="/">Torna alla home</a> · <a href="/contatti">Contatti</a></p>',
   ].join('')
   return {
     status: 200,
-    title: page.title,
-    description: page.description,
+    title: doc.title,
+    description: doc.description,
     path,
     type: 'website',
     body: wrap(body),
@@ -410,7 +414,7 @@ async function buildPage(path: string, origin: string, offline: boolean): Promis
   if (path === '/diario') return buildJournal(offline)
   if (path === '/contatti') return buildContact()
   if (path === '/faq') return buildFaq()
-  if (path in LEGAL_PAGES) return buildLegal(path as LegalPath)
+  if (path in LEGAL_DOCS) return buildLegal(path as LegalPath)
   if (path.startsWith('/diario/')) {
     const slug = path.slice('/diario/'.length)
     if (!slug.includes('/')) {

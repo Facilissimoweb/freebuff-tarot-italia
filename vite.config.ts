@@ -37,10 +37,12 @@ function prerenderHome(): Plugin {
   return {
     name: 'prerender-home',
     apply: 'build',
-    async transformIndexHtml(html) {
+    async transformIndexHtml(html, ctx) {
+      // Solo la home: arcani-maggiori.html ha già i suoi metadati.
+      if (!ctx.filename.endsWith('index.html')) return html
       const { html: out } = await renderRouteHtml(html, '/', 'https://www.tarotitalia.com', true)
       return out
-    },
+    }
   }
 }
 
