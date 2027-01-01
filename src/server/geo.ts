@@ -74,7 +74,7 @@ const STATIC_PAGES: readonly { path: string; label: string; description: string 
   { path: '/contatti', label: 'Contatti', description: CONTACT.metaDescription },
 ]
 
-const LEGAL_PATHS: readonly LegalPath[] = ['/privacy', '/termini-di-servizio', '/disclaimer']
+const LEGAL_PATHS: readonly LegalPath[] = ['/privacy', '/termini-di-servizio', '/disclaimer', '/trasparenza']
 
 // ---------------------------------------------------------------------------
 // sitemap.xml

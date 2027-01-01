@@ -20,6 +20,7 @@ const Faq = lazy(() => import('./pages/Faq').then((m) => ({ default: m.Faq })))
 const Journal = lazy(() => import('./pages/Journal').then((m) => ({ default: m.Journal })))
 const Privacy = lazy(() => import('./pages/Privacy').then((m) => ({ default: m.Privacy })))
 const Terms = lazy(() => import('./pages/Terms').then((m) => ({ default: m.Terms })))
+const Trasparenza = lazy(() => import('./pages/Trasparenza').then((m) => ({ default: m.Trasparenza })))
 const Works = lazy(() => import('./pages/Works').then((m) => ({ default: m.Works })))
 
 function ScrollToTop() {
@@ -68,6 +69,7 @@ function Pages() {
             <Route path="privacy" element={<Privacy />} />
             <Route path="termini-di-servizio" element={<Terms />} />
             <Route path="disclaimer" element={<Disclaimer />} />
+            <Route path="trasparenza" element={<Trasparenza />} />
             <Route path="faq" element={<Faq />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

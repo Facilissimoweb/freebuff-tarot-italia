@@ -113,6 +113,9 @@ export function Footer() {
             <Link to="/disclaimer" className="link-underline inline-flex min-h-10 items-center">
               {UI.disclaimerLink}
             </Link>
+            <Link to="/trasparenza" className="link-underline inline-flex min-h-10 items-center">
+              {UI.trasparenzaLink}
+            </Link>
           </nav>
         </div>
       </div>

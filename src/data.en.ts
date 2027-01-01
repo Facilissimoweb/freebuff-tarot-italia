@@ -482,6 +482,7 @@ export const UI = {
   privacyLink: 'Privacy and cookies',
   termsLink: 'Terms of service',
   disclaimerLink: 'Disclaimer',
+  trasparenzaLink: 'Transparency',
   optional: 'Optional',
   returnTop: 'Back to top of page',
   cookieAria: 'Cookie notice',

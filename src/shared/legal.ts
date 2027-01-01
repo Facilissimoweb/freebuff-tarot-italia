@@ -28,7 +28,7 @@ export type LegalDoc = {
   sections: readonly LegalSection[]
 }
 
-export type LegalPath = '/privacy' | '/termini-di-servizio' | '/disclaimer'
+export type LegalPath = '/privacy' | '/termini-di-servizio' | '/disclaimer' | '/trasparenza'
 
 const INFO_MAIL = 'info@tarotitalia.com'
 const OWNER_MAIL = 'mariateresarogani@gmail.com'
@@ -381,6 +381,66 @@ export const LEGAL_DOCS: Record<LegalPath, LegalDoc> = {
           {
             p: [
               'Tali pratiche, che non hanno carattere di prestazioni sanitarie, tendono a stimolare le risorse vitali dell’individuo attraverso metodi ed elementi naturali la cui efficacia sia stata verificata nei contesti culturali e geografici in cui le discipline sono sorgenti e si sono sviluppate. Le informazioni contenute in essi non sono a carattere medico e non vogliono in alcun modo sostituirsi a qualunque consulenza o prescrizione medica. Questo sito fornisce informazioni su argomenti riguardanti il benessere inteso in senso olistico. L’approccio olistico non si pone in contrapposizione, né in alcun modo intende sostituire la medicina tradizionale. Pertanto, è sempre richiesto di utilizzare con intelligenza e buon senso tutte le informazioni presenti su questo sito. Le informazioni contenute in questo sito non costituiscono pareri di tipo professionale, medico o giuridico e non possono in nessun caso essere utilizzate per la cura di patologie o disturbi di qualsivoglia natura. Per qualsiasi decisione o informazione riguardante lo stato di salute è necessario che la persona si rivolga al proprio medico curante o ad un’altra figura professionale autorizzata. Se credi di essere in una condizione che richiede cure mediche, psicologiche, ecc., per favore rivolgiti subito alla figura professionale di riferimento. Nessun professionista olistico può dunque sovrapporsi alle figure medico/psicologiche o ricoprirne le vesti. L’Operatore Olistico, l’Operatore del Benessere e l’Operatore Energetico possono intervenire esclusivamente per aiutare il soggetto in questione a riequilibrare il proprio sistema energetico, ma non possono in nessun caso fare diagnosi, prescrivere e/o somministrare farmaci, sostituire un medico o qualunque altra figura professionale preposta. In Italia, la professione dell’operatore olistico è regolamentata dalla legge 4/2013. I trattamenti olistici sono trattamenti di riequilibrio energetico volti al recupero ed al mantenimento del benessere e della vitalità della persona.',
+            ],
+          },
+        ],
+      },
+    ],
+  },
+
+  '/trasparenza': {
+    title: 'Trasparenza e tutela del marchio',
+    heading: 'trasparenza e tutela del marchio',
+    description: 'Trasparenza e tutela del marchio: nota ufficiale di sicurezza e prevenzione delle imitazioni di Tarot Italia.',
+    intro:
+      'Per proteggere chi si affida a Tarot Italia e la mia identità professionale, pubblico questa nota ufficiale di sicurezza, tutela del marchio e prevenzione delle imitazioni.',
+    lead: [
+      { p: ['www.tarotitalia.com • Tutela del marchio e anti-phishing'] },
+      {
+        p: [
+          'tarotitalia.com è l’unico canale ufficiale autorizzato. Non sollecito mai consulti o servizi tramite chat private o social non richiesti.',
+        ],
+      },
+    ],
+    sections: [
+      {
+        title: 'Unicità del dominio',
+        blocks: [
+          {
+            p: [
+              'tarotitalia.com è l’unico canale ufficiale autorizzato per i servizi di Tarot Italia. Ogni altra pagina, profilo o indirizzo che ne imiti il nome non è riconosciuto da me.',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Tutela del marchio',
+        blocks: [
+          {
+            p: [
+              'Il marchio «Tarot Italia» è protetto a tutela della qualità e della mia identità professionale. L’uso non autorizzato del nome, del logo o della mia immagine è contrario a questa tutela.',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Politica anti-contatti non sollecitati',
+        blocks: [
+          {
+            p: [
+              'Non contatto mai di mia sponte gli utenti tramite chat private o social per offrire consulti o servizi non richiesti. Qualsiasi proposta non preceduta da una richiesta esplicita è da considerarsi estranea a Tarot Italia.',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Segnalazioni',
+        blocks: [
+          {
+            p: [
+              'Ti invito a segnalare qualsiasi tentativo di imitazione o contatto sospetto scrivendo esclusivamente all’indirizzo email ufficiale: ',
+              ownerLink,
+              '.',
             ],
           },
         ],

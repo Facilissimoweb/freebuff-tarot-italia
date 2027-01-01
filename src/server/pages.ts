@@ -68,7 +68,7 @@ function wrap(body: string): string {
     '<footer>',
     `<p>${esc(SITE.name)} · ${esc(SITE.address.join(', '))} · ${esc(SITE.hours)}</p>`,
     `<p>Email: ${link(`mailto:${SITE.email}`, SITE.email)} · Telefono e WhatsApp: ${link(telHref, SITE.phone)}</p>`,
-    '<p><a href="/privacy">Privacy e cookie</a> · <a href="/termini-di-servizio">Termini di servizio</a> · <a href="/disclaimer">Disclaimer</a></p>',
+    '<p><a href="/privacy">Privacy e cookie</a> · <a href="/termini-di-servizio">Termini di servizio</a> · <a href="/disclaimer">Disclaimer</a> · <a href="/trasparenza">Trasparenza</a></p>',
     '</footer>',
     '</div>',
   ].join('')
