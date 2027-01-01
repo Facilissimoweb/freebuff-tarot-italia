@@ -238,10 +238,7 @@ export const CONSULTI = {
 export const ABOUT = {
   headline: 'Cartomancer and Tarot Reader',
   bio: [
-    'I hold a degree in Visual Communication: sight, image and sign are my first language, and today they guide my way of reading the cards too.',
-    'Taking care of others is the heart of my work: I listen to you without judgement and walk with you, with respect, through a time of questions, doubts or important choices.',
-    'In my readings the cards are a tool for clarity, not a verdict. The path starts from your story and grows with you, because the answers always stay in your hands.',
-    'I care for your well-being with attention and discretion, joining tarot reading with holistic listening. I am a Holistic Operator under Italian Law 4/2013.',
+    'Sight, image and sign are my first language, and today they guide how I read the cards. My readings are a tool for clarity, not a verdict. The path starts from your story and grows with you, because the decisions always stay in your hands.',
   ],
   stats: [
     { value: '10', label: 'Training paths' },

@@ -345,10 +345,7 @@ export const ABOUT: {
 } = {
   headline: 'Cartomante e Tarologa',
   bio: [
-    'Mi sono laureata in Comunicazione visiva: lo sguardo, l’immagine e il segno sono il mio primo linguaggio, e oggi guidano anche il mio modo di leggere i tarocchi.',
-    'Prendermi cura dell’altro è il cuore del mio lavoro: ti ascolto senza giudizio e ti accompagno con rispetto in un momento di domande, incertezze o scelte importanti.',
-    'Nei miei consulti i tarocchi sono uno strumento per fare chiarezza, non una sentenza. Il percorso nasce dal tuo racconto e cresce insieme a te, perché le risposte restano sempre nelle tue mani.',
-    'Mi occupo del tuo benessere con attenzione e riservatezza, unendo la lettura dei tarocchi all’ascolto olistico. Sono Operatore Olistico ai sensi della Legge 4/2013.',
+    'Lo sguardo, l’immagine e il segno sono il mio primo linguaggio, e oggi guidano il mio modo in cui leggo i tarocchi. I miei consulti sono lo strumento per fare chiarezza, non una sentenza. Il percorso nasce dal tuo racconto e cresce insieme a te, perché le decisioni restano sempre nelle tue mani.',
   ],
   stats: [
     { value: '10', label: 'Percorsi di formazione' },

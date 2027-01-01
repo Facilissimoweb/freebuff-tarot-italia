@@ -50,7 +50,7 @@ export function About() {
         </Reveal>
         <Reveal delay={0.1} className="space-y-6 md:pt-6">
           {ABOUT.bio.map((p, i) => (
-            <p key={i} className={i === 0 ? 'text-2xl leading-snug tracking-[-0.015em]' : 'max-w-xl leading-relaxed text-muted'}>
+            <p key={i} className={ABOUT.bio.length === 1 ? 'max-w-xl text-xl leading-relaxed tracking-[-0.01em]' : i === 0 ? 'text-2xl leading-snug tracking-[-0.015em]' : 'max-w-xl leading-relaxed text-muted'}>
               {p}
             </p>
           ))}
