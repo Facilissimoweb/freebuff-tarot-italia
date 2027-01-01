@@ -12,6 +12,7 @@ import {
   SITE,
   WORKS,
 } from '../data'
+import { LEGAL_DOCS, type LegalBlock, type LegalPath, type LegalRun } from '../shared/legal'
 import { getSubstackPosts } from './substack'
 
 // File per i motori di ricerca e per le intelligenze artificiali:
@@ -51,11 +52,7 @@ const STATIC_PAGES: readonly { path: string; label: string; description: string 
   { path: '/contatti', label: 'Contatti', description: CONTACT.metaDescription },
 ]
 
-const LEGAL_PAGES: readonly { path: string; label: string }[] = [
-  { path: '/privacy', label: 'Privacy e cookie' },
-  { path: '/termini-di-servizio', label: 'Termini di servizio' },
-  { path: '/disclaimer', label: 'Disclaimer' },
-]
+const LEGAL_PATHS: readonly LegalPath[] = ['/privacy', '/termini-di-servizio', '/disclaimer']
 
 // ---------------------------------------------------------------------------
 // sitemap.xml
@@ -77,7 +74,7 @@ export async function sitemapResponse(): Promise<Response> {
       (p) =>
         `<url><loc>${escapeXml(abs(`/diario/${p.slug}`))}</loc><lastmod>${escapeXml(p.date)}</lastmod></url>`,
     ),
-    ...LEGAL_PAGES.map((p) => `<url><loc>${escapeXml(abs(p.path))}</loc></url>`),
+    ...LEGAL_PATHS.map((path) => `<url><loc>${escapeXml(abs(path))}</loc></url>`),
   ]
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -150,6 +147,21 @@ export async function llmsResponse(): Promise<Response> {
 
 // ---------------------------------------------------------------------------
 // llms-full.txt
+
+// Testo semplice dei blocchi legali: i link hanno l'indirizzo tra parentesi.
+const legalRun = (run: LegalRun): string => {
+  if (typeof run === 'string') return run
+  if ('strong' in run) return run.strong
+  if ('code' in run) return run.code
+  return `${run.label} (${run.href})`
+}
+
+const legalBlocks = (blocks: readonly LegalBlock[]): string[] =>
+  blocks.flatMap((block) =>
+    'p' in block
+      ? [block.p.map(legalRun).join(''), '']
+      : [...block.list.map((item) => `- ${item.map(legalRun).join('')}`), ''],
+  )
 
 export async function llmsFullResponse(): Promise<Response> {
   const posts = await articles()
@@ -230,9 +242,19 @@ export async function llmsFullResponse(): Promise<Response> {
   for (const r of REVIEWS) {
     lines.push(`- ${r.author} (${r.date}${r.stars ? `, ${r.stars}/5` : ''}): ${r.text}`)
   }
+  lines.push('')
+
+  lines.push('## Informazioni legali')
+  for (const path of LEGAL_PATHS) {
+    const doc = LEGAL_DOCS[path]
+    lines.push(`### ${doc.title}`, `Indirizzo: ${abs(path)}. ${doc.intro}`, '')
+    if (doc.lead) lines.push(...legalBlocks(doc.lead))
+    for (const section of doc.sections) {
+      lines.push(`#### ${section.title}`, ...legalBlocks(section.blocks))
+    }
+  }
 
   lines.push(
-    '',
     '## Contatti e profili ufficiali',
     `- Email: ${SITE.email}`,
     `- Telefono e WhatsApp: ${SITE.phone}`,
