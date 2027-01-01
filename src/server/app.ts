@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
 
 import { validateEnquiry, validateSubscribe, type FieldErrors } from '../shared/validation'
+import { llmsFullResponse, llmsResponse, sitemapResponse } from './geo'
 import { sharePage } from './share'
 import { getSubstackPosts } from './substack'
 
@@ -29,6 +30,13 @@ app.get('/api/health', (c) => c.json({ ok: true }))
 // rotta /diario/:slug viene riscritta qui (vedi vercel.json), così WhatsApp e
 // gli altri programmi che leggono i link trovano titolo e copertina.
 app.get('/api/share', (c) => sharePage(c.req.raw))
+
+// File per motori di ricerca e intelligenze artificiali (SEO, GEO, AI).
+// Le rotte /sitemap.xml, /llms.txt e /llms-full.txt valgono per il Worker;
+// quelle /api/* sono gli stessi file raggiunti da Vercel con le rewrite di vercel.json.
+app.on('GET', ['/sitemap.xml', '/api/sitemap'], () => sitemapResponse())
+app.on('GET', ['/llms.txt', '/api/llms'], () => llmsResponse())
+app.on('GET', ['/llms-full.txt', '/api/llms-full'], () => llmsFullResponse())
 
 // Articoli del Diario pubblicati su Substack (letti dal feed pubblico).
 app.get('/api/posts', async (c) => {

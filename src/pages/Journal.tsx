@@ -1,5 +1,5 @@
 import { ArrowUpRight, Search } from 'lucide-react'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 
 import { EmptyState, PageHeader, Skeleton, Tag } from '../components/Bits'
@@ -13,6 +13,7 @@ import { formatDate } from '../lib/format'
 import { useContent, useLang } from '../lib/i18n'
 import { useJournalPosts } from '../lib/posts'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
+import { blogLd } from '../shared/schema'
 
 export function PostCover({ post, className }: { post: Post; className?: string }) {
   const { TONES } = useContent()
@@ -37,7 +38,8 @@ export function Journal() {
   const { POSTS: BASE_POSTS, POST_TOPICS, JOURNAL, SITE } = useContent()
   const { lang } = useLang()
   const { posts: POSTS, loaded } = useJournalPosts(BASE_POSTS, lang)
-  useDocumentTitle(JOURNAL.metaTitle, JOURNAL.metaDescription)
+  const jsonLd = useMemo(() => blogLd(SITE, JOURNAL.metaDescription), [JOURNAL, SITE])
+  useDocumentTitle(JOURNAL.metaTitle, JOURNAL.metaDescription, jsonLd)
   const [topic, setTopic] = useState<string | null>(null)
   const [query, setQuery] = useState('')
   const q = query.trim().toLowerCase()

@@ -3,6 +3,8 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 
+import { renderRouteHtml } from './src/server/pages'
+
 // @ts-expect-error il progetto non include @types/node: qui servono solo per la pagina statica in sviluppo
 import { readFileSync } from 'node:fs'
 // @ts-expect-error idem
@@ -28,8 +30,22 @@ function staticArcaniPage(): Plugin {
   }
 }
 
+// Prerender della home: scrive metadati, dati strutturati e testi dentro
+// dist/client/index.html, così anche la home è leggibile senza JavaScript
+// (per esempio sui domini Vercel, dove `/` è servita come file statico).
+function prerenderHome(): Plugin {
+  return {
+    name: 'prerender-home',
+    apply: 'build',
+    async transformIndexHtml(html) {
+      const { html: out } = await renderRouteHtml(html, '/', 'https://www.tarotitalia.com', true)
+      return out
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [staticArcaniPage(), react(), tailwindcss(), cloudflare()],
+  plugins: [staticArcaniPage(), prerenderHome(), react(), tailwindcss(), cloudflare()],
   environments: {
     client: {
       build: {

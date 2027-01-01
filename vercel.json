@@ -5,6 +5,10 @@
   "outputDirectory": "dist/client",
   "rewrites": [
     { "source": "/diario/:slug", "destination": "/api/share" },
-    { "source": "/:path((?!.*\\..*|api(?:/|$)).*)", "destination": "/index.html" }
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/llms.txt", "destination": "/api/llms" },
+    { "source": "/llms-full.txt", "destination": "/api/llms-full" },
+    { "source": "/arcani-maggiori", "destination": "/arcani-maggiori.html" },
+    { "source": "/:path((?!.*\\..*|api(?:/|$)).*)", "destination": "/api/page" }
   ]
 }

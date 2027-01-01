@@ -1,4 +1,5 @@
 import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone, SquareParking } from 'lucide-react'
+import { useMemo } from 'react'
 import { useSearchParams } from 'react-router'
 
 import { PageHeader, SectionLabel, Tag } from '../components/Bits'
@@ -8,10 +9,12 @@ import { Reveal, RevealItem } from '../components/Reveal'
 import { cx } from '../lib/cx'
 import { useContent } from '../lib/i18n'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
+import { contactPageLd } from '../shared/schema'
 
 export function Contact() {
   const { CONTACT, MAPS, PARKINGS, SITE } = useContent()
-  useDocumentTitle(CONTACT.metaTitle, CONTACT.metaDescription)
+  const jsonLd = useMemo(() => contactPageLd(SITE, CONTACT.metaDescription), [CONTACT, SITE])
+  useDocumentTitle(CONTACT.metaTitle, CONTACT.metaDescription, jsonLd)
   const [params] = useSearchParams()
   return (
     <>

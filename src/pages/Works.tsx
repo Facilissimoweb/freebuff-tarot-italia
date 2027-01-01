@@ -1,4 +1,5 @@
 import { ArrowRight, BadgeCheck, Check, ChevronDown, Clock, ShieldCheck } from 'lucide-react'
+import { useMemo } from 'react'
 
 import { PageHeader, SectionLabel, Tag, WhatsAppIcon } from '../components/Bits'
 import { ButtonLink, whatsappBookingClass } from '../components/Button'
@@ -7,10 +8,12 @@ import { Reveal, RevealItem } from '../components/Reveal'
 import { pad } from '../lib/format'
 import { useContent } from '../lib/i18n'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
+import { offerCatalogLd } from '../shared/schema'
 
 export function Works() {
-  const { CONSULTI, TONES, WORKS, UI, whatsappBooking } = useContent()
-  useDocumentTitle(WORKS.metaTitle, WORKS.metaDescription)
+  const { CONSULTI, TONES, WORKS, UI, SITE, whatsappBooking } = useContent()
+  const jsonLd = useMemo(() => offerCatalogLd(SITE, CONSULTI.tariffs), [CONSULTI, SITE])
+  useDocumentTitle(WORKS.metaTitle, WORKS.metaDescription, jsonLd)
 
   return (
     <>

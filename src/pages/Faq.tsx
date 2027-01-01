@@ -4,6 +4,7 @@ import { PageHeader } from '../components/Bits'
 import { Reveal } from '../components/Reveal'
 import { useContent } from '../lib/i18n'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
+import { faqPageLd } from '../shared/schema'
 
 type FaqItem = { category?: string; q: string; a: string }
 
@@ -16,18 +17,7 @@ export function Faq() {
     ],
     [CONSULTI, FAQ_PAGE],
   )
-  const jsonLd = useMemo(
-    () => ({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: items.map((f) => ({
-        '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a },
-      })),
-    }),
-    [items],
-  )
+  const jsonLd = useMemo(() => faqPageLd(items), [items])
   useDocumentTitle(FAQ_PAGE.metaTitle, FAQ_PAGE.metaDescription, jsonLd)
 
   return (

@@ -60,7 +60,7 @@ export function Footer() {
               </Link>
             </li>
             <li>
-              <a href="/arcani-maggiori.html" className="link-underline inline-flex min-h-10 min-w-10 items-center text-sm">
+              <a href="/arcani-maggiori" className="link-underline inline-flex min-h-10 min-w-10 items-center text-sm">
                 {UI.arcani}
               </a>
             </li>

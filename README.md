@@ -24,6 +24,17 @@ bun run typecheck
   aggiorna gli `alt`.
 - **Pagine** in `src/pages/`, rotte in `src/App.tsx` (react-router).
 
+## SEO, GEO e indicizzazione per le intelligenze artificiali
+
+- **`public/robots.txt`**: tutte le pagine pubbliche sono indicizzabili, `/api/` no. I robot delle IA (GPTBot, ClaudeBot, PerplexityBot, Google-Extended e altri) sono ammessi. Puntatore alla sitemap.
+- **`/sitemap.xml`** (rotta in `src/server/app.ts`, contenuti in `src/server/geo.ts`): elenca le pagine del sito, gli articoli del Quaderno (da Substack, con data) e le pagine legali.
+- **`/llms.txt`** e **`/llms-full.txt`**: indice sintetico e contenuti completi del sito per le IA (formato [llmstxt.org](https://llmstxt.org)), generati da `src/data.ts` e dal feed Substack.
+- **Dati strutturati JSON-LD**: in `index.html` c'è il grafo del sito (WebSite, LocalBusiness, Person); ogni pagina aggiunge i suoi (FAQPage, OfferCatalog, AboutPage, ContactPage, Blog, Article) con `useDocumentTitle`. I dati delle pagine stanno in `src/shared/schema.ts` e valgono sia per React sia per il contenuto scritto dal server.
+- **Contenuto HTML lato server** (`src/server/pages.ts`, `src/server/meta.ts`): per le pagine del sito il server scrive dentro `index.html` titolo, descrizione, canonical, dati strutturati e testi chiave (intestazione, link di navigazione, sezioni, contatti) dentro `#root`. Così i robot che non eseguono JavaScript leggono il sito; quando React parte, sostituisce quel contenuto.
+  - Worker Cloudflare (`src/worker/index.ts`): scrive le pagine a ogni richiesta.
+  - Vercel: la home è prerenderizzata in fase di build (`prerenderHome` in `vite.config.ts`); le altre rotte passano dalla rewrite catch-all verso `api/page.ts`, che usa lo stesso renderer. Gli articoli usano `api/share.ts`.
+- Su Vercel `vercel.json` riscrive `/sitemap.xml`, `/llms.txt`, `/llms-full.txt` sulle rispettive rotte `/api/*`, `/arcani-maggiori` su `/arcani-maggiori.html` e le rotte della SPA su `/api/page` (con il parametro `path`).
+
 ## API
 
 Le rotte stanno in `src/server/app.ts`:

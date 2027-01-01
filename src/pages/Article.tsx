@@ -1,4 +1,5 @@
 import { ArrowLeft } from 'lucide-react'
+import { useMemo } from 'react'
 import { Link, useParams } from 'react-router'
 
 import { Skeleton, Tag } from '../components/Bits'
@@ -8,6 +9,7 @@ import { formatDate } from '../lib/format'
 import { useContent, useLang } from '../lib/i18n'
 import { useJournalPosts } from '../lib/posts'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
+import { articleLd } from '../shared/schema'
 import { PostCover } from './Journal'
 import { NotFound } from './NotFound'
 
@@ -17,10 +19,25 @@ export function Article() {
   const { lang } = useLang()
   const { posts: POSTS, loaded } = useJournalPosts(BASE_POSTS, lang)
   const post = POSTS.find((p) => p.slug === slug)
+  const jsonLd = useMemo(
+    () =>
+      post
+        ? articleLd({
+            site: SITE,
+            url: `${SITE.url}/diario/${post.slug}`,
+            image: post.coverImage ?? `${SITE.url}/images/banner-home.webp`,
+            title: post.title,
+            excerpt: post.excerpt,
+            date: post.date,
+            language: lang === 'en' ? 'en' : 'it-IT',
+          })
+        : undefined,
+    [post, lang, SITE],
+  )
   useDocumentTitle(
     post?.title ?? (loaded ? ARTICLE.missingTitle : undefined),
     post?.excerpt,
-    undefined,
+    jsonLd,
     post ? { image: post.coverImage, url: `${SITE.url}/diario/${post.slug}`, type: 'article' } : undefined,
   )
   if (!post && !loaded) {

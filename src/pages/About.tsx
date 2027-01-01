@@ -1,10 +1,12 @@
 import { ArrowRight } from 'lucide-react'
+import { useMemo } from 'react'
 
 import { PageHeader, SectionLabel, Stat } from '../components/Bits'
 import { ButtonLink } from '../components/Button'
 import { Reveal } from '../components/Reveal'
 import { useContent } from '../lib/i18n'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
+import { aboutPageLd } from '../shared/schema'
 
 type Entry = { year: string; title: string; detail: string }
 
@@ -30,7 +32,8 @@ export function TrainingList({ items, wide, compact }: { items: readonly Entry[]
 
 export function About() {
   const { ABOUT, ABOUT_PAGE, SITE } = useContent()
-  useDocumentTitle(ABOUT_PAGE.metaTitle, ABOUT_PAGE.metaDescription)
+  const jsonLd = useMemo(() => aboutPageLd(SITE, ABOUT), [ABOUT, SITE])
+  useDocumentTitle(ABOUT_PAGE.metaTitle, ABOUT_PAGE.metaDescription, jsonLd)
   return (
     <>
       <PageHeader eyebrow={ABOUT_PAGE.eyebrow} title={ABOUT.headline}>

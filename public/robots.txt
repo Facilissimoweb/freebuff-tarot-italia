@@ -1,0 +1,27 @@
+# Tarot Italia dal 2012 — https://www.tarotitalia.com
+# Tutte le pagine pubbliche sono indicizzabili.
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Robot delle intelligenze artificiali: indicizzazione consentita.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: Bytespider
+Allow: /
+Disallow: /api/
+
+Sitemap: https://www.tarotitalia.com/sitemap.xml
