@@ -18,7 +18,7 @@ export function Chat() {
   const [messages, setMessages] = useState<Msg[]>([])
   const [input, setInput] = useState('')
   const [pending, setPending] = useState(false)
-  const [error, setError] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const nextId = useRef(1)
   const busy = useRef(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
@@ -48,7 +48,7 @@ export function Chat() {
     ]
     setMessages((m) => [...m, { id: nextId.current++, role: 'user', content: text }])
     setInput('')
-    setError(false)
+    setError(null)
     setPending(true)
     try {
       const result = await postJson<{ reply?: string }>('/api/chat', { messages: history })
@@ -56,7 +56,8 @@ export function Chat() {
       if (typeof reply === 'string' && reply) {
         setMessages((m) => [...m, { id: nextId.current++, role: 'assistant', content: reply }])
       } else {
-        setError(true)
+        // Mostra il messaggio vero del server (per esempio 503 o 429) per capire l'errore.
+        setError(result.ok ? UI.chatError : result.error || UI.chatError)
       }
     } finally {
       busy.current = false
@@ -136,7 +137,7 @@ export function Chat() {
               )}
             </div>
 
-            {error && <p role="alert" className="px-4 pb-1 text-xs text-danger">{UI.chatError}</p>}
+            {error && <p role="alert" className="px-4 pb-1 text-xs text-danger">{error}</p>}
 
             <form
               onSubmit={(e) => {
