@@ -498,7 +498,7 @@ export const UI = {
   cookieBefore:
     'This site uses only the technical cookies needed to work. It does not install profiling or analytics cookies. Read more in the ',
   cookieLink: 'privacy notice',
-  cookieAfter: '.',
+  cookieAfter: '. Chat messages are sent to Groq to generate the reply and the conversation is not saved by the site.',
   cookieOk: 'I understand',
   dotsGroup: 'Choose a reading',
   dotsShow: (label: string) => `Show ${label}`,

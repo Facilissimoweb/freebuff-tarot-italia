@@ -54,6 +54,7 @@ bun run typecheck
 - **Limite di richieste:** `POST /api/chat` accetta al massimo 20 richieste ogni 5 minuti per indirizzo IP. Oltre il limite risponde `429` con il header `Retry-After` (secondi). L’indirizzo si legge da `cf-connecting-ip`, `x-forwarded-for` o `x-real-ip`. I contatori stanno in memoria (`src/server/chat.ts`): su Cloudflare e Vercel valgono per singola istanza, quindi non sono una garanzia globale ma fermano gli abusi più semplici. Il limite controlla prima della chiave: anche le richieste senza chiave configurata contano.
 - La chiave si legge da `CHAT_TI_GROQ_API_KEY`: su Vercel in Settings → Environment Variables (Production e Preview), sul Worker Cloudflare come segreto, in locale in `.dev.vars` (da non committare). Senza chiave la chat risponde `503`.
 - La chat non salva la conversazione nel browser né in un database: i messaggi vivono solo nella pagina aperta.
+- L’informativa privacy (`/privacy`, sezione «Chat del sito» in `src/shared/legal.ts`) e il banner cookie (`cookieAfter` in `src/data.ts` e `src/data.en.ts`) spiegano che i messaggi sono inviati a Groq per generare la risposta e che il sito non salva la conversazione.
 
 ## SEO, GEO e indicizzazione per le intelligenze artificiali
 

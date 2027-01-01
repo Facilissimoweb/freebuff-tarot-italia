@@ -168,6 +168,21 @@ export const LEGAL_DOCS: Record<LegalPath, LegalDoc> = {
         ],
       },
       {
+        title: 'Chat del sito',
+        blocks: [
+          {
+            p: [
+              'Quando usi la chat del sito, i messaggi che scrivi vengono inviati a Groq, un fornitore di intelligenza artificiale con sede negli Stati Uniti, per generare la risposta. I messaggi servono solo a questo scopo e Groq li tratta secondo la propria informativa privacy (groq.com/privacy). Non scrivere nella chat dati sensibili o che non vuoi condividere.',
+            ],
+          },
+          {
+            p: [
+              'Il sito non salva la conversazione: i messaggi restano solo nella pagina aperta nel tuo browser e non vengono conservati in un database. Se chiudi o ricarichi la pagina, la conversazione si cancella. L’indirizzo IP viene usato solo per limitare il numero di richieste e resta in memoria per pochi minuti.',
+            ],
+          },
+        ],
+      },
+      {
         title: 'Cookie',
         blocks: [
           {

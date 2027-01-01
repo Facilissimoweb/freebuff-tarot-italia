@@ -534,7 +534,7 @@ export const UI = {
   cookieAria: 'Informativa cookie',
   cookieBefore: 'Questo sito utilizza solo cookie tecnici necessari al funzionamento. Non vengono installati cookie di profilazione o analisi. Maggiori dettagli nell’',
   cookieLink: 'informativa privacy',
-  cookieAfter: '.',
+  cookieAfter: '. I messaggi della chat vengono inviati a Groq per generare la risposta e la conversazione non viene salvata dal sito.',
   cookieOk: 'Ho capito',
   dotsGroup: 'Scegli una lettura',
   dotsShow: (label: string) => `Mostra ${label}`,
