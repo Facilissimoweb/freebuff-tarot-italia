@@ -356,10 +356,10 @@ export const ABOUT: {
   ],
   closing: 'La formazione non si ferma: continuo a studiare e ad aggiornarmi nel mio ruolo di cartomante e tarologa, perché ogni lettura chiede strumenti vivi e uno sguardo nuovo.',
   journey: [
-    { year: 'Laurea', title: 'Laurea in Comunicazione visiva', detail: 'Biennio universitario / immagine, segno e comunicazione / Full-Stack Web Developer & Product Designer' },
+    { year: 'Laurea', title: 'Laurea in Comunicazione visiva', detail: 'Immagine, segno e comunicazione / Full-Stack Web Developer & Product Designer' },
     { year: 'Diploma', title: 'Diploma in Grafica', detail: 'Percorso di studi · grafica e comunicazione' },
     { year: 'Approfondimento', title: 'Scultura contemporanea', detail: 'Percorso accademico con il body artist Franco B / Studio e pratica' },
-    { year: 'Approfondimento', title: 'Filosofia classica', detail: 'Studio e ricerca' },
+    { year: 'Approfondimento', title: 'Filosofia classica', detail: 'Biennio universitario / Studio e ricerca' },
   ],
   tarotTraining: [
     { year: '2025', title: 'Cartomanzia · Tarocchi Rider Waite Smith', detail: '(Mariangela Aggio) · Percorso formativo completo su simbologia e lettura' },
