@@ -25,7 +25,14 @@ import { getSubstackPosts } from './substack'
 const BASE = SITE.url.replace(/\/$/, '')
 const abs = (path: string) => `${BASE}${path}`
 
-type Entry = { slug: string; title: string; excerpt: string; date: string; body: string[] }
+type Entry = {
+  slug: string
+  title: string
+  excerpt: string
+  date: string
+  coverImage?: string | null
+  body: string[]
+}
 
 /** Articoli del Quaderno: prima Substack, come ripiego quelli di src/data.ts. */
 export async function articles(offline = false): Promise<Entry[]> {
@@ -33,13 +40,27 @@ export async function articles(offline = false): Promise<Entry[]> {
     try {
       const posts = await getSubstackPosts()
       if (posts.length) {
-        return posts.map((p) => ({ slug: p.slug, title: p.title, excerpt: p.excerpt, date: p.date, body: p.body }))
+        return posts.map((p) => ({
+          slug: p.slug,
+          title: p.title,
+          excerpt: p.excerpt,
+          date: p.date,
+          coverImage: p.coverImage,
+          body: p.body,
+        }))
       }
     } catch {
       /* Substack non raggiungibile: usa gli articoli di esempio */
     }
   }
-  return POSTS.map((p) => ({ slug: p.slug, title: p.title, excerpt: p.excerpt, date: p.date, body: p.body }))
+  return POSTS.map((p) => ({
+    slug: p.slug,
+    title: p.title,
+    excerpt: p.excerpt,
+    date: p.date,
+    coverImage: p.coverImage,
+    body: p.body,
+  }))
 }
 
 // Pagine statiche del sito, in ordine di importanza.

@@ -28,6 +28,7 @@ type Built = {
   title: string
   description: string
   path: string
+  image?: string
   type: 'website' | 'article'
   jsonLd?: Record<string, unknown>
   noindex?: boolean
@@ -256,6 +257,7 @@ async function buildArticle(slug: string, origin: string, offline: boolean): Pro
   const post = (await articles(offline)).find((a) => a.slug === slug)
   if (!post) return null
   const url = `${origin}/diario/${post.slug}`
+  const image = post.coverImage ?? `${origin}${DEFAULT_IMAGE}`
   const body = [
     `<h1>${esc(post.title)}</h1>`,
     `<p>${esc(post.date)} · ${esc(JOURNAL.eyebrow)}</p>`,
@@ -269,11 +271,12 @@ async function buildArticle(slug: string, origin: string, offline: boolean): Pro
     title: post.title,
     description: post.excerpt,
     path: `/diario/${post.slug}`,
+    image,
     type: 'article',
     jsonLd: articleLd({
       site: SITE,
       url,
-      image: `${origin}${DEFAULT_IMAGE}`,
+      image,
       title: post.title,
       excerpt: post.excerpt,
       date: post.date,
@@ -441,7 +444,7 @@ export async function renderRouteHtml(
     html: injectMeta(indexHtml, {
       title: page.title,
       description: page.description,
-      image: `${origin}${DEFAULT_IMAGE}`,
+      image: page.image ?? `${origin}${DEFAULT_IMAGE}`,
       url: `${origin}${page.path}`,
       type: page.type,
       jsonLd: page.jsonLd,
