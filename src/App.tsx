@@ -2,6 +2,7 @@ import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
 
+import { Chat } from './components/Chat'
 import { CookieBanner } from './components/CookieBanner'
 import { Footer } from './components/Footer'
 import { ReturnTop } from './components/ReturnTop'
@@ -94,6 +95,7 @@ export function App() {
             <Pages />
             <Footer />
             <ReturnTop />
+            <Chat />
             <CookieBanner />
           </div>
         </ToastProvider>

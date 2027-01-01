@@ -1,6 +1,8 @@
 import { Hono } from 'hono'
 
+import { sanitizeChatMessages } from '../shared/chat'
 import { validateEnquiry, validateSubscribe, type FieldErrors } from '../shared/validation'
+import { allowChatRequest, chatApiKey, chatReply, clientIp } from './chat'
 import { llmsFullResponse, llmsResponse, sitemapResponse } from './geo'
 import { sharePage } from './share'
 import { getSubstackPosts } from './substack'
@@ -55,6 +57,28 @@ app.get('/api/posts', async (c) => {
   } catch {
     return c.json({ error: 'Impossibile leggere gli articoli da Substack.' }, 502)
   }
+})
+
+// Chat conversazionale: riceve lo storico dei messaggi e risponde con Groq.
+app.post('/api/chat', async (c) => {
+  const body = await readBody(c.req.raw)
+  if (!body) return badJson()
+  const messages = sanitizeChatMessages(body.messages)
+  if (!messages) return Response.json({ error: 'Messaggi non validi.' }, { status: 422 })
+  // Limite per indirizzo IP: protegge la quota di Groq.
+  const limit = allowChatRequest(clientIp(c.req.raw.headers))
+  if (!limit.ok) {
+    return c.json(
+      { error: 'Troppe richieste. Riprova tra qualche minuto.' },
+      429,
+      { 'retry-after': String(limit.retryAfter) },
+    )
+  }
+  const apiKey = chatApiKey(c.env)
+  if (!apiKey) return c.json({ error: 'La chat non è ancora attiva. Riprova più tardi.' }, 503)
+  const reply = await chatReply(messages, apiKey)
+  if (!reply) return c.json({ error: 'La chat non risponde in questo momento. Riprova tra poco.' }, 502)
+  return c.json({ reply })
 })
 
 app.post('/api/enquiries', async (c) => {

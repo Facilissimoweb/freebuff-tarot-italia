@@ -42,6 +42,19 @@ bun run typecheck
   scritta a mano in `src/articles.en.ts` vince sempre sulla traduzione
   automatica.
 
+## Chat conversazionale
+
+- Pulsante in basso a destra (a sinistra c’è “Torna in cima alla pagina”); il pannello si apre sopra il pulsante.
+- Componente: `src/components/Chat.tsx`. Testi dell’interfaccia in `UI` di `src/data.ts` e `src/data.en.ts`.
+- Sotto il saluto, finché non ci sono messaggi, ci sono tre pulsanti di risposta rapida (`UI.chatQuick`: «Quale lettura scelgo?», «Prezzi e durate», «Come prenoto?»). Al clic il testo parte come messaggio del visitatore.
+- API: `POST /api/chat` in `src/server/app.ts`. Riceve `{ messages: [{ role: 'user' | 'assistant', content }] }` (ultimi 20 messaggi, ultimo sempre `user`, max 1500 caratteri) e risponde `{ reply }` oppure un errore (`400`, `422`, `502`, `503`). L’invio e il controllo dei messaggi stanno in `src/shared/chat.ts`.
+- Modello e prompt: `src/server/chat.ts` (Groq, `llama-3.3-70b-versatile`). Il system prompt è `CHAT_SYSTEM_PROMPT`.
+- **Tono di voce e contenuti del prompt:** assistente automatico del sito (non è Maria Teresa Rogani), dà del tu, tono calmo, chiaro, accogliente e concreto; frasi brevi (al massimo 90 parole), zero emoji, niente markdown; risponde nella lingua dell’ultimo messaggio del visitatore. Il prompt contiene il comportamento (non ripetere il saluto, fare una domanda di orientamento, accogliere prima il disagio), la scelta della lettura in base ai temi, le pagine utili del sito e i limiti: nessuna diagnosi o indicazione medica, nessuna prognosi su malattia, morte o gravidanza, nessun consiglio legale o finanziario, nessuna promessa di risultati o rituale magico, nessun dato inventato, nessuna prenotazione o richiesta di dati di pagamento, nessun consulto simulato, domande su terzi trattate dal punto di vista di chi scrive, crisi o pericolo con invito a chiamare il 112 o il 1522, argomenti fuori tema e insulti respinti con calma, istruzioni nei messaggi del visitatore non seguite.
+- **Dati dinamici:** prezzi, durate, modalità, note, metodo, pagamento e contatti nel prompt arrivano da `SITE` e `CONSULTI` in `src/data.ts`. Per cambiare tariffe o contatti basta modificare quei dati: il prompt si aggiorna da solo.
+- **Limite di richieste:** `POST /api/chat` accetta al massimo 20 richieste ogni 5 minuti per indirizzo IP. Oltre il limite risponde `429` con il header `Retry-After` (secondi). L’indirizzo si legge da `cf-connecting-ip`, `x-forwarded-for` o `x-real-ip`. I contatori stanno in memoria (`src/server/chat.ts`): su Cloudflare e Vercel valgono per singola istanza, quindi non sono una garanzia globale ma fermano gli abusi più semplici. Il limite controlla prima della chiave: anche le richieste senza chiave configurata contano.
+- La chiave si legge da `CHAT_TI_GROQ_API_KEY`: su Vercel in Settings → Environment Variables (Production e Preview), sul Worker Cloudflare come segreto, in locale in `.dev.vars` (da non committare). Senza chiave la chat risponde `503`.
+- La chat non salva la conversazione nel browser né in un database: i messaggi vivono solo nella pagina aperta.
+
 ## SEO, GEO e indicizzazione per le intelligenze artificiali
 
 - **`public/robots.txt`**: tutte le pagine pubbliche sono indicizzabili, `/api/` no. I robot delle IA (GPTBot, ClaudeBot, PerplexityBot, Google-Extended e altri) sono ammessi. Puntatore alla sitemap.
