@@ -49,8 +49,9 @@ export function About() {
           </figure>
         </Reveal>
         <Reveal delay={0.1} className="space-y-6 md:pt-6">
+          <h2 className="font-display text-3xl leading-tight tracking-[-0.02em] md:text-4xl">{ABOUT.greeting}</h2>
           {ABOUT.bio.map((p, i) => (
-            <p key={i} className={ABOUT.bio.length === 1 ? 'max-w-xl text-xl leading-relaxed tracking-[-0.01em]' : i === 0 ? 'text-2xl leading-snug tracking-[-0.015em]' : 'max-w-xl leading-relaxed text-muted'}>
+            <p key={i} className="max-w-xl text-lg leading-relaxed text-muted">
               {p}
             </p>
           ))}

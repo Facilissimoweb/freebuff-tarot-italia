@@ -236,7 +236,8 @@ export const CONSULTI = {
 }
 
 export const ABOUT = {
-  headline: 'Welcome, I am Teresa.',
+  headline: 'Cartomancer and Tarot Reader',
+  greeting: 'Welcome, I am Teresa.',
   bio: [
     'Sight, image and sign are my first language, and today they guide how I read the cards. My readings are a tool for clarity, not a verdict. The path starts from your story and grows with you.',
   ],

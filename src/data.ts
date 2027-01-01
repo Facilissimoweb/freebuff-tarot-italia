@@ -336,6 +336,7 @@ export const CONSULTI: {
 
 export const ABOUT: {
   headline: string
+  greeting: string
   bio: readonly string[]
   stats: readonly { value: string; label: string }[]
   closing: string
@@ -343,7 +344,8 @@ export const ABOUT: {
   tarotTraining: readonly { year: string; title: string; detail: string }[]
   integration: readonly { year: string; title: string; detail: string }[]
 } = {
-  headline: 'Benvenuti, sono Teresa.',
+  headline: 'Cartomante e Tarologa',
+  greeting: 'Benvenuti, sono Teresa.',
   bio: [
     'Lo sguardo, l’immagine e il segno sono il mio primo linguaggio, e oggi guidano il mio modo in cui leggo i tarocchi. I miei consulti sono uno strumento per fare chiarezza, non una sentenza. Il percorso nasce dal tuo racconto e cresce insieme a te.',
   ],
