@@ -15,6 +15,7 @@ import {
 import { LEGAL_DOCS, type LegalBlock, type LegalPath, type LegalRun } from '../shared/legal'
 import { aboutPageLd, articleLd, blogLd, contactPageLd, faqPageLd, offerCatalogLd } from '../shared/schema'
 import { articles } from './geo'
+import { cachedResponse } from './http'
 import { DEFAULT_IMAGE, escapeHtml as esc, injectMeta } from './meta'
 
 // Contenuto HTML lato server delle pagine del sito (SEO e GEO).
@@ -452,7 +453,7 @@ export async function renderRouteHtml(
 }
 
 /** Risposta HTML completa per una pagina del sito (usata dalla funzione Vercel). */
-export async function pageResponse(pathname: string, origin: string): Promise<Response> {
+export async function pageResponse(pathname: string, origin: string, req?: Request): Promise<Response> {
   let indexHtml: string
   try {
     const page = await fetch(new URL('/index.html', origin))
@@ -465,13 +466,18 @@ export async function pageResponse(pathname: string, origin: string): Promise<Re
     })
   }
   const { html, status } = await renderRouteHtml(indexHtml, pathname, origin)
-  return new Response(html, {
-    status,
-    headers: {
-      'content-type': 'text/html; charset=utf-8',
-      'cache-control': pathname.startsWith('/diario/')
-        ? 'public, max-age=300, s-maxage=300'
-        : 'public, max-age=600, s-maxage=600',
+  return cachedResponse(
+    html,
+    {
+      contentType: 'text/html; charset=utf-8',
+      status,
+      cacheControl:
+        status === 200
+          ? pathname.startsWith('/diario/')
+            ? 'public, max-age=300, s-maxage=300'
+            : 'public, max-age=600, s-maxage=600'
+          : undefined,
     },
-  })
+    req,
+  )
 }

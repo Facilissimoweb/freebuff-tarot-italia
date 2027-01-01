@@ -11,5 +11,5 @@ export default (req: Request) => {
   const raw = (url.searchParams.get('path') ?? '').trim()
   const fallback = url.pathname.startsWith('/api/') ? '/' : url.pathname
   const pathname = raw ? `/${raw.replace(/^\/+/, '')}` : fallback
-  return pageResponse(pathname, url.origin)
+  return pageResponse(pathname, url.origin, req)
 }

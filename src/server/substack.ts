@@ -29,6 +29,8 @@ async function fetchFeed(): Promise<SubstackPost[]> {
       accept: 'application/rss+xml, application/xml, text/xml',
       'user-agent': 'TarotItalia/1.0',
     },
+    // Se Substack non risponde in 5 secondi, il sito usa gli articoli di ripiego.
+    signal: AbortSignal.timeout(5000),
   })
   if (!res.ok) throw new Error(`Feed Substack: HTTP ${res.status}`)
   return parseFeed(await res.text())

@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
 
 import api from '../server/app'
+import { cachedResponse } from '../server/http'
 import { renderRouteHtml } from '../server/pages'
 
 // Il Worker Cloudflare che sta davanti al sito statico (usato in locale e su
@@ -38,15 +39,20 @@ app.all('*', async (c) => {
     if (shell.ok) {
       const indexHtml = await shell.text()
       const { html, status } = await renderRouteHtml(indexHtml, path, url.origin)
-      return new Response(html, {
-        status,
-        headers: {
-          'content-type': 'text/html; charset=utf-8',
-          'cache-control': path.startsWith('/diario/')
-            ? 'public, max-age=300, s-maxage=300'
-            : 'public, max-age=600, s-maxage=600',
+      return cachedResponse(
+        html,
+        {
+          contentType: 'text/html; charset=utf-8',
+          status,
+          cacheControl:
+            status === 200
+              ? path.startsWith('/diario/')
+                ? 'public, max-age=300, s-maxage=300'
+                : 'public, max-age=600, s-maxage=600'
+              : undefined,
         },
-      })
+        c.req.raw,
+      )
     }
   }
 

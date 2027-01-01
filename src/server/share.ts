@@ -1,3 +1,4 @@
+import { cachedResponse } from './http'
 import { renderRouteHtml } from './pages'
 
 const redirect = () => new Response(null, { status: 302, headers: { location: '/diario' } })
@@ -18,9 +19,14 @@ export async function sharePage(req: Request): Promise<Response> {
   }
   const html = await page.text()
   // Se l'articolo non esiste, renderRouteHtml restituisce la pagina "non trovata".
-  const { html: out } = await renderRouteHtml(html, `/diario/${slug}`, url.origin)
-  return new Response(out, {
-    status: 200,
-    headers: { 'content-type': 'text/html; charset=utf-8' },
-  })
+  const { html: out, status } = await renderRouteHtml(html, `/diario/${slug}`, url.origin)
+  return cachedResponse(
+    out,
+    {
+      contentType: 'text/html; charset=utf-8',
+      status,
+      cacheControl: status === 200 ? 'public, max-age=300, s-maxage=300' : undefined,
+    },
+    req,
+  )
 }

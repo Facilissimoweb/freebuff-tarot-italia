@@ -34,9 +34,9 @@ app.get('/api/share', (c) => sharePage(c.req.raw))
 // File per motori di ricerca e intelligenze artificiali (SEO, GEO, AI).
 // Le rotte /sitemap.xml, /llms.txt e /llms-full.txt valgono per il Worker;
 // quelle /api/* sono gli stessi file raggiunti da Vercel con le rewrite di vercel.json.
-app.on('GET', ['/sitemap.xml', '/api/sitemap'], () => sitemapResponse())
-app.on('GET', ['/llms.txt', '/api/llms'], () => llmsResponse())
-app.on('GET', ['/llms-full.txt', '/api/llms-full'], () => llmsFullResponse())
+app.on('GET', ['/sitemap.xml', '/api/sitemap'], (c) => sitemapResponse(c.req.raw))
+app.on('GET', ['/llms.txt', '/api/llms'], (c) => llmsResponse(c.req.raw))
+app.on('GET', ['/llms-full.txt', '/api/llms-full'], (c) => llmsFullResponse(c.req.raw))
 
 // Articoli del Diario pubblicati su Substack (letti dal feed pubblico).
 app.get('/api/posts', async (c) => {

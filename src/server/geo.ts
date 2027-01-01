@@ -13,6 +13,7 @@ import {
   WORKS,
 } from '../data'
 import { LEGAL_DOCS, type LegalBlock, type LegalPath, type LegalRun } from '../shared/legal'
+import { cachedResponse } from './http'
 import { getSubstackPosts } from './substack'
 
 // File per i motori di ricerca e per le intelligenze artificiali:
@@ -66,7 +67,12 @@ function escapeXml(text: string): string {
     .replace(/'/g, '&apos;')
 }
 
-export async function sitemapResponse(): Promise<Response> {
+const CACHE = 'public, max-age=3600, s-maxage=3600'
+
+/** Data di oggi in formato AAAA-MM-GG. */
+const today = () => new Date().toISOString().slice(0, 10)
+
+export async function sitemapResponse(req?: Request): Promise<Response> {
   const posts = await articles()
   const urls: string[] = [
     ...STATIC_PAGES.map((p) => `<url><loc>${escapeXml(abs(p.path))}</loc></url>`),
@@ -83,13 +89,7 @@ export async function sitemapResponse(): Promise<Response> {
     '</urlset>',
     '',
   ].join('\n')
-  return new Response(xml, {
-    status: 200,
-    headers: {
-      'content-type': 'application/xml; charset=utf-8',
-      'cache-control': 'public, max-age=3600, s-maxage=3600',
-    },
-  })
+  return cachedResponse(xml, { contentType: 'application/xml; charset=utf-8', cacheControl: CACHE }, req)
 }
 
 // ---------------------------------------------------------------------------
@@ -100,10 +100,12 @@ const socialLinks = () => [
   ...SITE.socials.map((s) => `- ${s.label}: ${s.href}`),
 ]
 
-export async function llmsResponse(): Promise<Response> {
+export async function llmsResponse(req?: Request): Promise<Response> {
   const posts = await articles()
   const lines: string[] = [
     `# ${SITE.name}`,
+    '',
+    `Ultimo aggiornamento: ${today()}.`,
     '',
     `> ${SITE.heroIntro} Studio a ${SITE.city}, in Via Crispi 37, su appuntamento; letture online in chiamata vocale in tutta Italia.`,
     '',
@@ -129,6 +131,9 @@ export async function llmsResponse(): Promise<Response> {
     '## Quaderno — articoli',
     ...posts.map((p) => `- [${p.title}](${abs(`/diario/${p.slug}`)}): ${p.excerpt} (${p.date})`),
     '',
+    '## Pagine legali',
+    ...LEGAL_PATHS.map((path) => `- [${LEGAL_DOCS[path].title}](${abs(path)}): ${LEGAL_DOCS[path].description}`),
+    '',
     '## Contatti e profili ufficiali',
     `- Email: ${SITE.email}`,
     `- Telefono e WhatsApp: ${SITE.phone}`,
@@ -136,13 +141,7 @@ export async function llmsResponse(): Promise<Response> {
     ...socialLinks(),
     '',
   ]
-  return new Response(lines.join('\n'), {
-    status: 200,
-    headers: {
-      'content-type': 'text/plain; charset=utf-8',
-      'cache-control': 'public, max-age=3600, s-maxage=3600',
-    },
-  })
+  return cachedResponse(lines.join('\n'), { contentType: 'text/plain; charset=utf-8', cacheControl: CACHE }, req)
 }
 
 // ---------------------------------------------------------------------------
@@ -163,14 +162,14 @@ const legalBlocks = (blocks: readonly LegalBlock[]): string[] =>
       : [...block.list.map((item) => `- ${item.map(legalRun).join('')}`), ''],
   )
 
-export async function llmsFullResponse(): Promise<Response> {
+export async function llmsFullResponse(req?: Request): Promise<Response> {
   const posts = await articles()
   const lines: string[] = [
     `# ${SITE.name} — contenuti completi`,
     '',
     `> ${SITE.heroIntro}`,
     '',
-    `Sito ufficiale: ${BASE}. Lingua: italiano.`,
+    `Sito ufficiale: ${BASE}. Lingua: italiano. Ultimo aggiornamento: ${today()}.`,
     '',
     '## Panoramica',
     `${SITE.name} è il sito di Maria Teresa Rogani, ${ABOUT.headline.toLowerCase()} e operatrice olistica a ${SITE.city}. ${SITE.intro} ${ABOUT.greeting} ${ABOUT.bio.join(' ')}`,
@@ -263,11 +262,5 @@ export async function llmsFullResponse(): Promise<Response> {
     '',
   )
 
-  return new Response(lines.join('\n'), {
-    status: 200,
-    headers: {
-      'content-type': 'text/plain; charset=utf-8',
-      'cache-control': 'public, max-age=3600, s-maxage=3600',
-    },
-  })
+  return cachedResponse(lines.join('\n'), { contentType: 'text/plain; charset=utf-8', cacheControl: CACHE }, req)
 }

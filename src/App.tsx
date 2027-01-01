@@ -1,5 +1,5 @@
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
 
 import { CookieBanner } from './components/CookieBanner'
@@ -8,17 +8,19 @@ import { ReturnTop } from './components/ReturnTop'
 import { Nav } from './components/Nav'
 import { ToastProvider } from './components/Toast'
 import { useContent } from './lib/i18n'
-import { About } from './pages/About'
-import { Article } from './pages/Article'
-import { Disclaimer } from './pages/Disclaimer'
-import { Faq } from './pages/Faq'
-import { Privacy } from './pages/Privacy'
-import { Terms } from './pages/Terms'
-import { Contact } from './pages/Contact'
 import { Home } from './pages/Home'
-import { Journal } from './pages/Journal'
 import { NotFound } from './pages/NotFound'
-import { Works } from './pages/Works'
+
+// Le altre pagine si caricano solo quando servono: il primo caricamento è più leggero.
+const About = lazy(() => import('./pages/About').then((m) => ({ default: m.About })))
+const Article = lazy(() => import('./pages/Article').then((m) => ({ default: m.Article })))
+const Contact = lazy(() => import('./pages/Contact').then((m) => ({ default: m.Contact })))
+const Disclaimer = lazy(() => import('./pages/Disclaimer').then((m) => ({ default: m.Disclaimer })))
+const Faq = lazy(() => import('./pages/Faq').then((m) => ({ default: m.Faq })))
+const Journal = lazy(() => import('./pages/Journal').then((m) => ({ default: m.Journal })))
+const Privacy = lazy(() => import('./pages/Privacy').then((m) => ({ default: m.Privacy })))
+const Terms = lazy(() => import('./pages/Terms').then((m) => ({ default: m.Terms })))
+const Works = lazy(() => import('./pages/Works').then((m) => ({ default: m.Works })))
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -55,19 +57,21 @@ function Pages() {
         className="flex-1"
         tabIndex={-1}
       >
-        <Routes location={location}>
-          <Route index element={<Home />} />
-          <Route path="letture" element={<Works />} />
-          <Route path="chi-sono" element={<About />} />
-          <Route path="diario" element={<Journal />} />
-          <Route path="diario/:slug" element={<Article />} />
-          <Route path="contatti" element={<Contact />} />
-          <Route path="privacy" element={<Privacy />} />
-          <Route path="termini-di-servizio" element={<Terms />} />
-          <Route path="disclaimer" element={<Disclaimer />} />
-          <Route path="faq" element={<Faq />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Suspense fallback={null}>
+          <Routes location={location}>
+            <Route index element={<Home />} />
+            <Route path="letture" element={<Works />} />
+            <Route path="chi-sono" element={<About />} />
+            <Route path="diario" element={<Journal />} />
+            <Route path="diario/:slug" element={<Article />} />
+            <Route path="contatti" element={<Contact />} />
+            <Route path="privacy" element={<Privacy />} />
+            <Route path="termini-di-servizio" element={<Terms />} />
+            <Route path="disclaimer" element={<Disclaimer />} />
+            <Route path="faq" element={<Faq />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </motion.main>
     </AnimatePresence>
   )
