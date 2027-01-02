@@ -118,9 +118,7 @@ export function Home() {
           </Reveal>
           <Reveal delay={0.1} className="md:pt-10">
             <p className="max-w-xl text-xl leading-snug tracking-[-0.01em]">{HOME.aboutBody}</p>
-            <h3 className="mt-6 text-xs font-medium uppercase tracking-[0.12em] text-muted">{ABOUT_PAGE.journeyLabel}</h3>
-            <TrainingList items={ABOUT.journey} wide compact />
-            <h3 className="mt-8 text-xs font-medium uppercase tracking-[0.12em] text-muted">{ABOUT_PAGE.tarotLabel}</h3>
+            <h3 className="mt-6 text-xs font-medium uppercase tracking-[0.12em] text-muted">{ABOUT_PAGE.tarotLabel}</h3>
             <TrainingList items={ABOUT.tarotTraining} compact />
             <h3 className="mt-8 text-xs font-medium uppercase tracking-[0.12em] text-muted">{ABOUT_PAGE.integrationLabel}</h3>
             <TrainingList items={ABOUT.integration} compact />
