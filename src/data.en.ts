@@ -531,6 +531,7 @@ export const HOME = {
   aboutSubtitle: 'M.Teresa Rogani',
   aboutBody:
     'I join esoteric tarology with the study of the iconography of historic decks. My listening has no judgement and looks for practical, workable answers that give the person back full freedom to act.',
+  aboutAction: 'FULL BIO',
   closeDetail: 'Close details',
   notesLabel: 'From the notebook',
   notesTitle: 'latest notes',

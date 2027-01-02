@@ -567,6 +567,7 @@ export const HOME = {
   aboutSubtitle: 'M.Teresa Rogani',
   aboutBody:
     'Unisco tarologia esoterica allo studio dell’ iconografia dei mazzi storici. Il mio ascolto è privo di giudizio e orientato alla ricerca di risposte pratiche, percorribili, che restituiscano al richiedente la totale libertà di azione.',
+  aboutAction: 'BIO COMPLETA',
   closeDetail: 'Chiudi scheda',
   notesLabel: 'Dal quaderno',
   notesTitle: 'ultime note',

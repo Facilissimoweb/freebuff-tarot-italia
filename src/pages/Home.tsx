@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router'
-import { ArrowUpRight, BadgeCheck, Check, X } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, BadgeCheck, Check, X } from 'lucide-react'
 import { SectionLabel, Skeleton, Stat, Tag, WhatsAppIcon } from '../components/Bits'
-import { ArrowLink, whatsappBookingClass } from '../components/Button'
+import { ArrowLink, ButtonLink, whatsappBookingClass } from '../components/Button'
 import { useFocusTrap } from '../components/Overlay'
 import { HeroCarousel } from '../components/HeroCarousel'
 import { ProductRender } from '../components/ProductRender'
@@ -128,6 +128,11 @@ export function Home() {
           {ABOUT.stats.map((s) => (
             <Stat key={s.label} {...s} />
           ))}
+        </Reveal>
+        <Reveal delay={0.25} className="mt-12">
+          <ButtonLink to="/chi-sono" variant="outline" size="md" className="uppercase tracking-[0.12em]" iconRight={<ArrowRight className="size-4" aria-hidden />}>
+            {HOME.aboutAction}
+          </ButtonLink>
         </Reveal>
       </section>
 
